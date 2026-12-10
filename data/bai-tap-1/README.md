@@ -4,7 +4,7 @@ Trang kết quả có ba mục:
 
 - **Giả định 1 · Pha đọc từ trạng thái thị trường**: áp dụng các nội dung (i)–(vi) của Buổi 1 lên dữ liệu tuần trong `data/btc_weekly.csv`. Các phần dưới đây mô tả mục này.
 - **Giả định 2 · Cú sốc cung và ví lớn**: giá bị đẩy bởi cú sốc cung ngoại sinh và việc coin lâu năm / ví lớn dịch chuyển. Mục này kiểm tra giả định bằng (A) nghiên cứu sự kiện, (B) Hotelling T² kèm kiểm định hoán vị, (C) nhân quả Granger theo tuần. Dữ liệu lấy từ `data/nguon/` (GitHub Actions tải tự động) và `data/su_kien/su_kien.csv`; xem phần cuối README này.
-- **Giả định 3 · Lãi suất, dòng tiền và tổ chức lớn**: chu kỳ do lãi suất Mỹ, thanh khoản USD và hành vi các tổ chức lớn chi phối. Kiểm tra bằng (A) nghiên cứu sự kiện quanh 32 lần Fed đổi lãi suất, (B) tương quan chính tắc giữa khối vĩ mô và khối crypto, (C) Granger, (D) dấu vết của tổ chức lớn (Tether in tiền, dòng ETF, funding rate).
+- **Giả định 3 · Lãi suất, dòng tiền và tổ chức lớn**: chu kỳ do lãi suất Mỹ, thanh khoản USD và hành vi các tổ chức lớn chi phối. Kiểm tra bằng (A) nghiên cứu sự kiện quanh 32 lần Fed đổi lãi suất, (B) tương quan chính tắc giữa khối vĩ mô và khối crypto, (C) Granger, (D) dấu vết của tổ chức lớn (Tether in tiền, dòng ETF, funding rate), (E) kiểm định ở tần suất năm, bao trọn các chu kỳ giá.
 
 Nguồn dữ liệu được mô tả trong `data/README.md`.
 
@@ -15,10 +15,11 @@ Nguồn dữ liệu được mô tả trong `data/README.md`.
 | `phan_tich.py` | Tính toán Giả định 1, ghi `ket_qua.json`, rồi gọi `dung_trang.py` |
 | `phan_tich_gd2.py` | Tính toán Giả định 2, ghi `ket_qua_gd2.json`, rồi gọi `dung_trang.py` |
 | `phan_tich_gd3.py` | Tính toán Giả định 3, ghi `ket_qua_gd3.json`, rồi gọi `dung_trang.py` |
-| `dung_trang.py` | Dựng `index.html` từ `giao_dien.html` và ba file kết quả |
+| `phan_tich_gd3_nam.py` | Giả định 3 mục (E), theo năm: ghi `ket_qua_gd3_nam.json`, rồi gọi `dung_trang.py` |
+| `dung_trang.py` | Dựng `index.html` từ `giao_dien.html` và các file kết quả |
 | `giao_dien.html` | Khuôn giao diện, chưa có số liệu |
 | `index.html` | Trang kết quả đã nhúng sẵn số liệu. Mở trực tiếp bằng trình duyệt, không cần máy chủ |
-| `ket_qua.json`, `ket_qua_gd2.json`, `ket_qua_gd3.json` | Mọi con số của từng giả định, dạng JSON |
+| `ket_qua.json`, `ket_qua_gd2.json`, `ket_qua_gd3.json`, `ket_qua_gd3_nam.json` | Mọi con số của từng giả định, dạng JSON |
 
 Chạy lại (cần `numpy`, `pandas`, `scipy`, `scikit-learn`):
 
@@ -27,6 +28,7 @@ python data/prepare_btc.py
 python data/bai-tap-1/phan_tich.py
 python data/bai-tap-1/phan_tich_gd2.py
 python data/bai-tap-1/phan_tich_gd3.py
+python data/bai-tap-1/phan_tich_gd3_nam.py
 ```
 
 Trang có các tab giống trang “Thực chiến”: chọn khung Tuần/Tháng, chọn khoảng thời gian, đổi giao diện sáng/tối. Trạng thái được ghi trên địa chỉ trang, ví dụ `index.html#pc&k=M&r=5`.
@@ -79,3 +81,22 @@ Không phải khuyến nghị đầu tư.
 - **(C) Granger**: không biến vĩ mô nào dẫn trước lợi suất BTC một cách vững. Riêng Δ funding có p = 0,014, nhưng sau winsorize p = 0,051. Chiều ngược lại thì rõ hơn: giá → USDT (p < 0,001), giá → funding (p = 0,003).
 - **(D) Tổ chức lớn**: USDT được in sau khi giá đã tăng (+1,3% trong 3 ngày trước), và 7 ngày sau giá không tăng hơn bình thường, nên không thấy dấu hiệu Griffin–Shams. Với ETF (dữ liệu ngày), chiều giá → dòng ETF (F = 54,4) mạnh hơn chiều dòng ETF → giá (F = 13,8). Funding cực đoan không báo trước lợi suất 7 ngày (p = 0,90).
 - **Kết luận**: vĩ mô và dòng tiền chuyển động cùng BTC trong cùng tuần nhưng không dẫn trước; các “tổ chức lớn” chủ yếu đi theo giá. Thao túng không thể chứng minh hay bác bỏ bằng dữ liệu công khai, chỉ kiểm tra được các dấu vết đã biết.
+
+### Giả định 3, mục (E): theo năm, bao trọn chu kỳ
+
+Có 3 chu kỳ trọn từ đáy đến đáy: 18/11/2011 → 14/01/2015 → 15/12/2018 → 09/11/2022. Chu kỳ thứ tư (đỉnh 06/10/2025) chưa kết thúc. Thanh khoản toàn cầu = tổng tài sản Fed + ECB + BOJ, quy ra USD.
+
+- **(E2) Hồi quy 12 tháng trên dữ liệu tuần chồng lấn**, p tính bằng dịch vòng ≥ 104 tuần:
+  - Không biến vĩ mô nào báo trước lợi suất BTC 12 tháng tới, ở cả mẫu 2 chu kỳ, 3 chu kỳ và toàn bộ.
+  - Lãi suất Fed và lợi suất 2 năm có p Newey–West dưới 0,05, nhưng p dịch từ 0,56 đến 0,70. Đây là trùng hợp giữa hai chuỗi có xu hướng chậm.
+  - Cùng kỳ, chỉ USD đi cùng BTC một cách có ý nghĩa (ρ = −0,51 trên toàn bộ mẫu).
+- **(E3) So sánh theo pha** (hoán vị chính xác 4 pha tăng và 4 pha giảm, 70 cách chia, p nhỏ nhất có thể là 0,029):
+  - USD (p = 0,029) và Nasdaq (p = 0,029) khác biệt giữa hai loại pha. Thanh khoản toàn cầu chưa khác biệt (+8,4 so với −3,1 %/năm, p = 0,11).
+  - Pha tăng 11/2022 → 10/2025 xảy ra khi thanh khoản toàn cầu giảm 6,5 %/năm.
+  - Mỗi pha tăng đều chứa một lần halving, nên không tách được tác động của halving khỏi tác động của vĩ mô.
+- **Tương quan có trễ:** không thấy độ trễ ổn định nào. Nhận định "BTC đi sau M2 toàn cầu 10–12 tuần" không được ủng hộ (p = 0,74 sau khi tính việc dò ±52 trễ).
+- **(E4) Wavelet coherence** giữa BTC và thanh khoản toàn cầu:
+  - Ở chu kỳ 2–4 năm, chỉ 10% số ô vượt ngưỡng 95%.
+  - Các ô này dồn vào một vùng duy nhất, 07/2019 – 02/2023, ở chu kỳ khoảng 3 năm, tức giai đoạn bơm thanh khoản thời COVID rồi thắt chặt 2022.
+- **(E5) Nasdaq 1971–2026** (khoảng 14 chu kỳ lãi suất): vĩ mô không dự báo được lợi suất 12 tháng. Quan hệ cùng kỳ với lãi suất và USD chỉ xuất hiện trong giai đoạn 2011–2026.
+- **Kết luận:** dữ liệu năm không ủng hộ giả thuyết "chu kỳ BTC do vĩ mô dẫn dắt". Với chỉ 3 chu kỳ, kết luận đúng là "không đủ bằng chứng", không phải "đã bác bỏ".

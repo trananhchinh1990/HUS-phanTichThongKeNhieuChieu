@@ -164,7 +164,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:10px}
 <div class="grid" id="ov3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
 <div class="verdict" id="verdict3"></div>
 <div class="bar">
- <div class="seg tabs" id="tabs3"><button data-t="q3" class="on">Tổng quan</button><button data-t="ls">(A) Lãi suất Fed</button><button data-t="cc">(B) Tương quan chính tắc</button><button data-t="gr3">(C) Granger</button><button data-t="tt">(D) Tổ chức lớn</button><button data-t="ng3">Nguồn & phương pháp</button></div>
+ <div class="seg tabs" id="tabs3"><button data-t="q3" class="on">Tổng quan</button><button data-t="ls">(A) Lãi suất Fed</button><button data-t="cc">(B) Tương quan chính tắc</button><button data-t="gr3">(C) Granger</button><button data-t="tt">(D) Tổ chức lớn</button><button data-t="nam">(E) Theo năm</button><button data-t="ng3">Nguồn & phương pháp</button></div>
 </div>
 <section id="q3">
  <div class="card"><h2>BTC, thanh khoản ròng của Fed và cung stablecoin (thang log, 100 = tuần đầu 2020)</h2><div class="leg"><i style="background:var(--acc)"></i>Giá BTC<i style="background:var(--good)"></i>Thanh khoản ròng = tài sản Fed − TGA − repo ngược<i style="background:var(--acc2)"></i>Tổng cung stablecoin</div><svg class="chart" id="c3-idx"></svg><div class="say" id="say3-idx"></div></div>
@@ -189,12 +189,24 @@ footer{color:var(--mut);font-size:12.5px;margin-top:10px}
  <div class="card"><h2>(D2) Dòng tiền ETF: dẫn giá hay đi theo giá?</h2><div class="kpis" id="tt-etf"></div><div class="say" id="say-etf"></div></div>
  <div class="card"><h2>(D3) Đòn bẩy cực đoan có báo trước đảo chiều (dấu hiệu “săn thanh lý”)?</h2><div class="kpis" id="tt-fund"></div><div class="say" id="say-fund"></div></div>
 </section>
+<section id="nam" style="display:none">
+ <div class="card"><h2>(E) Kiểm định ở tần suất năm, bao trọn các chu kỳ</h2><div class="note" id="nam-intro"></div><div class="kpis" id="nam-kpi"></div></div>
+ <div class="card"><h2>Giá BTC và các pha (nền xám: pha tăng, vạch tím: halving)</h2><svg class="chart" id="c-nam-gia"></svg>
+  <h3>Tăng trưởng 12 tháng của thanh khoản (%)</h3><div class="leg"><i style="background:var(--acc)"></i>Thanh khoản toàn cầu (Fed + ECB + BOJ, quy USD)<i style="background:var(--good)"></i>Tổng tài sản Fed<i style="background:var(--acc2)"></i>M2 Mỹ</div><svg class="chart" id="c-nam-yoy"></svg></div>
+ <div class="card"><h2>(E3) Điều kiện vĩ mô trong từng pha</h2><div class="note">Tốc độ thay đổi tính theo log, quy về %/năm; lãi suất là thay đổi cả pha (điểm %). p: hoán vị chính xác nhãn tăng/giảm của các pha (<span id="nam-sohv"></span> cách chia, p nhỏ nhất có thể là <span id="nam-pmin"></span>).</div><div class="tw"><table id="t-nam-pha"></table></div><h3>So sánh pha tăng với pha giảm</h3><div class="tw"><table id="t-nam-kiem"></table></div><div class="say" id="say-nam-pha"></div></div>
+ <div class="card"><h2>(E2) Hồi quy 12 tháng trên dữ liệu tuần chồng lấn</h2><div class="note"><b>Dự báo:</b> lợi suất BTC từ tuần t đến t + 52 theo thay đổi 12 tháng của biến vĩ mô đã biết tại t. <b>Cùng kỳ:</b> lợi suất 52 tuần qua theo thay đổi cùng 52 tuần. β: lợi suất (điểm %) ứng với 1 độ lệch chuẩn của biến. p NW: sai số Newey–West trễ 52. p dịch: so ρ thật với ρ khi dịch vòng biến vĩ mô ≥ 104 tuần (giữ nguyên tự tương quan của cả hai chuỗi, nên không bị “hồi quy giả” như p NW).</div>
+  <div class="bar"><div class="seg" id="nam-mau"></div></div><div class="tw"><table id="t-nam-hq"></table></div><div class="say" id="say-nam-hq"></div></div>
+ <div class="card"><h2>Tương quan có trễ: vĩ mô dẫn trước BTC bao nhiêu tuần?</h2><div class="note">corr(lợi suất 12 tháng của BTC tại t, thay đổi 12 tháng của biến tại t − L). L &gt; 0: vĩ mô đi trước. Đường đứt: dải 95% của tương quan khi dịch vòng (thanh khoản toàn cầu).</div><div class="leg"><i style="background:var(--acc)"></i>Thanh khoản toàn cầu<i style="background:var(--acc2)"></i>Lợi suất 2 năm<i style="background:var(--good)"></i>Chỉ số USD DXY<i style="background:var(--mut)"></i>Dải 95% khi dịch vòng</div><svg class="chart" id="c-nam-tre"></svg><div class="tw"><table id="t-nam-tre"></table></div><div class="say" id="say-nam-tre"></div></div>
+ <div class="card"><h2>(E4) Wavelet coherence: đồng pha ở chu kỳ nào, vào thời gian nào?</h2><div class="note" id="nam-wv-note"></div><div class="bar"><div class="seg" id="nam-wv"></div></div><svg class="chart" id="c-nam-wv"></svg><div class="kpis" id="nam-wv-kpi"></div><div class="say" id="say-nam-wv"></div></div>
+ <div class="card"><h2>(E5) Mượn chu kỳ từ Nasdaq (dữ liệu tháng)</h2><div class="note" id="nam-ndq-note"></div><div class="tw"><table id="t-nam-ndq"></table></div><div class="say" id="say-nam-ndq"></div></div>
+ <div class="card"><h2>Kết luận mục (E)</h2><div class="say" id="say-nam"></div></div>
+</section>
 <section id="ng3" style="display:none"><div class="card abs" id="ng3-body"></div></section>
 </div>
 <footer>Tạo tự động bởi <code>phan_tich.py</code> (Giả định 1, từ <code>data/btc_weekly.csv</code>) , <code>phan_tich_gd2.py</code> (Giả định 2, từ <code>data/nguon/</code> và <code>data/su_kien/</code>) và <code>phan_tich_gd3.py</code> (Giả định 3, từ <code>data/nguon/</code>). Không phải khuyến nghị đầu tư.</footer>
 </div>
 <div class="tip" id="tip"></div>
-<script>const KQ=/*__KET_QUA__*/null;const KQ2=/*__KET_QUA_2__*/null;const KQ3=/*__KET_QUA_3__*/null;</script>
+<script>const KQ=/*__KET_QUA__*/null;const KQ2=/*__KET_QUA_2__*/null;const KQ3=/*__KET_QUA_3__*/null;const KQ3N=/*__KET_QUA_3N__*/null;</script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nf=(v,d=0)=>v==null||!isFinite(v)?"–":v.toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -206,7 +218,7 @@ const CKC=["var(--mut)","var(--acc)","var(--acc2)","var(--good)","var(--c4)"];
 const pfx=v=>(v>0?"+":"")+nf(v,2);
 
 /* ---------- khung thời gian ---------- */
-const keyOf=(s,tf)=>tf=="W"?s:s.slice(0,7),kLabel=(k,tf)=>tf=="R"?"Ngày "+(+k>0?"+":"")+k:tf=="D"?dmy(k):tf=="W"?"Tuần đến "+dmy(k):ym(k);
+const keyOf=(s,tf)=>tf=="W"?s:s.slice(0,7),kLabel=(k,tf)=>tf=="L"?"Trễ "+k+" tuần":tf=="R"?"Ngày "+(+k>0?"+":"")+k:tf=="D"?dmy(k):tf=="W"?"Tuần đến "+dmy(k):ym(k);
 function agg(dates,vals,tf,years=0){let i0=0;if(years){const l=new Date(dates[dates.length-1]);l.setFullYear(l.getFullYear()-years);const c=l.toISOString().slice(0,10);while(i0<dates.length&&dates[i0]<c)i0++}
  const x=[],v=[];let ck=null,lv=null;for(let i=i0;i<dates.length;i++){const k=keyOf(dates[i],tf);if(k!==ck){if(ck!=null){x.push(ck);v.push(lv)}ck=k;lv=null}if(vals[i]!=null)lv=vals[i]}if(ck!=null){x.push(ck);v.push(lv)}return{x,v}}
 function cycBands(x){const c=agg(C.ngay,C.chu_ky,TF,RG).v,out=[];let s=0;for(let i=1;i<=c.length;i++)if(i==c.length||c[i]!=c[s]){if(c[s]%2==0)out.push([s,i-1]);s=i}return out}
@@ -230,7 +242,7 @@ function chart(el,{x,series,bands=[],hlines=[],vlines=[],log=false,fmt=v=>nf(v),
  for(const l of vlines)s+=`<line x1="${X(l.i)}" x2="${X(l.i)}" y1="${m.t}" y2="${m.t+ih}" stroke="${l.c||"var(--mut)"}" stroke-width="1.3" stroke-dasharray="${l.d||"4 3"}"/>`+(l.t?`<text x="${X(l.i)+3}" y="${m.t+10}" style="fill:${l.c||"var(--mut)"}">${l.t}</text>`:"");
  for(const l of hlines)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" stroke="${l.c||"var(--mut)"}" stroke-dasharray="5 4"/>`+(l.t?`<text x="${m.l+4}" y="${Y(l.y)-4}" style="fill:${l.c||"var(--mut)"}">${l.t}</text>`:"");
  for(const se of series){let d="",pen=false;se.v.forEach((v,i)=>{if(v==null||!isFinite(v)||(log&&v<=0)){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
-  s+=`<path d="${d}" fill="none" stroke="${se.c||"var(--acc)"}" stroke-width="${se.w||1.8}" stroke-linejoin="round"/>`}
+  s+=`<path d="${d}" fill="none" stroke="${se.c||"var(--acc)"}" stroke-width="${se.w||1.8}" stroke-linejoin="round"${se.d?` stroke-dasharray="${se.d}"`:""}/>`}
  s+=`<line class="cur" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" visibility="hidden"/>`;el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s;
  const tip=$("#tip"),cur=el.querySelector(".cur");
  const mv=(cx,cy)=>{const r=el.getBoundingClientRect(),px=(cx-r.left)/r.width*w,i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/iw*(n-1))));cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.setAttribute("visibility","visible");
@@ -364,7 +376,7 @@ function drawCharts(){
  if(TAB=="ck")bars($("#c-cos"),{labels:P.chu_ky.flatMap(c=>["PC1","PC2","PC3"].map(p=>p+"·"+c.chu_ky)),vals:P.chu_ky.flatMap(c=>c.cos),fmt:v=>nf(v,2),c:i=>CKC[P.chu_ky[Math.floor(i/3)].chu_ky],h:240});
  if(TAB=="pl"){const pl=K.phan_lop,x=pl.ngay_thu,pr=pl.k2.pc.xs_thu.map(p=>p[1]*100),ix=Object.fromEntries(C.ngay.map((d,i)=>[d,i])),act=x.map(d=>(Math.exp(C.fwd[ix[d]])-1)*100);
   chart($("#c-prob"),{x,series:[{n:"Xác suất tăng",v:pr},{n:"Lợi suất 13 tuần",v:act,c:"var(--acc2)"}],hlines:[{y:50,t:"50%"},{y:0}],fmt:v=>nf(v,0)+"%",tf:"W"})}}
-const TABS1=["tq","dt","ch","pc","ck","nt","pl","ng"],TABS2=["q2","sk","t2","gr","ng2"],TABS3=["q3","ls","cc","gr3","tt","ng3"],ALL=[...TABS1,...TABS2,...TABS3];
+const TABS1=["tq","dt","ch","pc","ck","nt","pl","ng"],TABS2=["q2","sk","t2","gr","ng2"],TABS3=["q3","ls","cc","gr3","tt","nam","ng3"],ALL=[...TABS1,...TABS2,...TABS3];
 const gOf=t=>TABS2.includes(t)?"2":TABS3.includes(t)?"3":"1",draw=()=>({1:drawCharts,2:drawCharts2,3:drawCharts3})[gOf(TAB)]();
 function setTab(t){TAB=t;const g=gOf(t);["1","2","3"].forEach(k=>$("#gd"+k).style.display=k==g?"":"none");$$("#gdsw button").forEach(b=>b.classList.toggle("on",b.dataset.g==g));
  $$("#tabs button,#tabs2 button,#tabs3 button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));ALL.forEach(id=>$("#"+id).style.display=id==t?"":"none");
@@ -502,7 +514,7 @@ function renderStatic3(){
  <h3>Chạy lại</h3><div class="say"><code>python data/bai-tap-1/phan_tich_gd3.py</code></div>`;
 }
 function drawCharts3(){
- if(!K3)return;const ch=K3.chuoi,i0=ch.gia.findIndex(v=>v!=null),idx=a=>{const b=a.find(v=>v!=null&&v>0);return a.map(v=>v==null||v<=0?null:v/b*100)};
+ if(!K3)return;drawNam();const ch=K3.chuoi,i0=ch.gia.findIndex(v=>v!=null),idx=a=>{const b=a.find(v=>v!=null&&v>0);return a.map(v=>v==null||v<=0?null:v/b*100)};
  const wk=d=>ch.ngay.findIndex(x=>x>=d),vl=K3.lai_suat.su_kien.filter(e=>e.ngay>=ch.ngay[0]).map(e=>({i:wk(e.ngay),c:e.loai=="tang"?"var(--bad)":"var(--good)",d:"2 3"})).filter(v=>v.i>=0);
  if(TAB=="q3"){chart($("#c3-idx"),{x:ch.ngay,series:[{n:"BTC",v:idx(ch.gia)},{n:"Thanh khoản ròng",v:idx(ch.nl),c:"var(--good)"},{n:"Stablecoin",v:idx(ch.st),c:"var(--acc2)"}],log:true,fmt:v=>nf(v),tf:"W"});
   const nl=ch.nl.filter(v=>v!=null);$("#say3-idx").innerHTML=`Thanh khoản ròng của Fed dao động trong khoảng ${nf(Math.min(...nl)/1e3,1)} – ${nf(Math.max(...nl)/1e3,1)} nghìn tỷ USD. Nhìn bằng mắt, đợt bơm thanh khoản 2020–2021 đi cùng đợt tăng giá lớn; nhưng từ 2022 thanh khoản gần như đi ngang trong khi BTC vẫn tăng giảm mạnh. Các kiểm định ở tab (B), (C) kiểm tra xem quan hệ này có hệ thống hay không.`;
@@ -514,6 +526,85 @@ function bars2(el,{labels,vals,c,h=260}){const W0=Math.round(el.getBoundingClien
  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v,0)}%</text>`;
  vals.forEach((v,i)=>{s+=`<rect x="${m.l+i*bw+bw*.15}" y="${Math.min(Y(v),Y(0))}" width="${bw*.7}" height="${Math.abs(Y(v)-Y(0))}" fill="${c(i)}" opacity=".8"><title>${labels[i]}: ${pcs(v)}</title></rect>`;if(i%Math.ceil(n/(w<560?8:16))==0)s+=`<text x="${m.l+i*bw+bw/2}" y="${h-14}" text-anchor="middle">${labels[i]}</text>`});
  s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/>`;el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s}
+
+/* ================= GIẢ ĐỊNH 3 · (E) THEO NĂM ================= */
+const KN=KQ3N;let NAM_MAU="ba_chu_ky",NAM_WV="gl";
+const TMAU={ba_chu_ky:"3 chu kỳ",hai_chu_ky:"2 chu kỳ",toan_bo:"Toàn bộ"};
+function renderNam(){
+ if(!KN){$("#nam").innerHTML='<div class="card">Chưa có kết quả mục (E) (chạy <code>phan_tich_gd3_nam.py</code>).</div>';return}
+ const M=KN.meta,P=KN.pha,H=KN.hoi_quy,T=KN.tre,WV=KN.wavelet.cap,ND=KN.nasdaq,X=M.ten_x;
+ const nTB=H.toan_bo.gl.toi.n;
+ $("#nam-intro").innerHTML=`Theo năm, BTC chỉ có khoảng ${Math.round((new Date(M.den)-new Date(M.day[0]))/3.156e10)} quan sát không chồng nhau, và ba chu kỳ trọn từ đáy đến đáy: ${M.day.map(dmy).join(" → ")}. Coi mỗi chu kỳ là một quan sát thì không kiểm định nào đạt mức 5%. Mục này dùng năm cách bù lại: <b>(E1)</b> cắt mẫu đúng từ đáy đến đáy để số pha tăng và giảm cân bằng; <b>(E2)</b> hồi quy lợi suất 12 tháng trên dữ liệu tuần chồng lấn, với p tính bằng dịch vòng; <b>(E3)</b> so sánh theo pha và tương quan có trễ; <b>(E4)</b> wavelet coherence; <b>(E5)</b> kiểm định cùng cơ chế trên Nasdaq từ 1971. Thanh khoản toàn cầu = tổng tài sản Fed + ECB + BOJ, quy ra USD theo tỷ giá.`;
+ $("#nam-kpi").innerHTML=[[M.day.length-1,"chu kỳ trọn (đáy → đáy)"],[M.dinh.length,"đỉnh: "+M.dinh.map(ym).join(", ")],[nTB,"tuần trong hồi quy dự báo (toàn bộ mẫu)"],[ND.so_lan_doi_chieu,"lần Fed đổi chiều lãi suất từ 1971: Nasdaq có nhiều chu kỳ hơn hẳn"]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join("");
+ /* pha */
+ $("#nam-sohv").textContent=P.kiem.gl.so_hv;$("#nam-pmin").textContent=nf(P.kiem.gl.p_min,3);
+ const COT=[["gl","Thanh khoản toàn cầu","%/n"],["fed","Tài sản Fed","%/n"],["m2","M2","%/n"],["effr","Lãi suất Fed","đ%"],["ls2","Lợi suất 2 năm","đ%"],["dxy","USD (DXY)","%/n"],["ndq","Nasdaq","%/n"]];
+ $("#t-nam-pha").innerHTML=`<tr><th class="l">Pha</th><th>Tháng</th><th>BTC</th>${COT.map(c=>`<th>${c[1]}<br><span class="mut" style="font-weight:400">${c[2]=="đ%"?"điểm %":"%/năm"}</span></th>`).join("")}<th class="hide-sm">Halving</th></tr>`+
+  P.pha.map(e=>`<tr${e.loai=="tang"?' style="background:var(--band)"':""}><td class="l"><span style="color:${e.loai=="tang"?"var(--good)":"var(--bad)"}">${e.loai=="tang"?"▲ Tăng":"▼ Giảm"}</span> ${ym(e.tu)} → ${e.do_dang?"nay (chưa xong)":ym(e.den)}</td><td>${nf(e.thang,0)}</td><td>${pcs(e.btc).replace(/,\d%/,"%")}</td>${COT.map(c=>`<td>${c[2]=="đ%"?pfx(e[c[0]]):pcs(e[c[0]])}</td>`).join("")}<td class="hide-sm mut">${e.halving.map(dmy).join(", ")}</td></tr>`).join("");
+ $("#t-nam-kiem").innerHTML=`<tr><th class="l">Biến</th><th>TB ${P.n_tang} pha tăng</th><th>TB ${P.n_giam} pha giảm</th><th>Hiệu</th><th>p hoán vị</th></tr>`+COT.map(([k,t,u])=>{const q=P.kiem[k],f=u=="đ%"?pfx:pcs;return`<tr><td class="l">${t}</td><td>${f(q.tb_tang)}</td><td>${f(q.tb_giam)}</td><td>${f(q.hieu)}</td><td${sig(q.p)}>${fp(q.p)}</td></tr>`}).join("");
+ const pk=P.kiem,ph=P.pha.filter(e=>e.loai=="tang"),phNguoc=ph.filter(e=>e.gl<0);
+ $("#say-nam-pha").innerHTML=`Chỉ <b>USD</b> và <b>Nasdaq</b> khác biệt giữa pha tăng và pha giảm ở mức p nhỏ nhất có thể (${fp(pk.dxy.p)}): pha tăng đi cùng USD yếu (${pcs(pk.dxy.tb_tang)}/năm so với ${pcs(pk.dxy.tb_giam)}/năm) và Nasdaq tăng. Thanh khoản toàn cầu trung bình tăng ${pcs(pk.gl.tb_tang)}/năm trong pha tăng và ${pcs(pk.gl.tb_giam)}/năm trong pha giảm, nhưng chênh lệch này chưa có ý nghĩa (p = ${fp(pk.gl.p)}). ${phNguoc.length?`Phản ví dụ rõ nhất: pha tăng ${phNguoc.map(e=>ym(e.tu)+" → "+ym(e.den)).join(", ")} xảy ra khi thanh khoản toàn cầu <b>giảm</b> ${pcs(phNguoc[0].gl)}/năm và Fed thu hẹp bảng cân đối.`:""} Mỗi pha tăng đều chứa một lần halving, nên với ${P.n_tang} pha không tách được tác động của halving khỏi tác động của vĩ mô.`;
+ /* hồi quy */
+ $("#nam-mau").innerHTML=Object.entries(TMAU).map(([k,t])=>`<button data-m="${k}" class="${k==NAM_MAU?"on":""}">${t}: ${ym(M.mau[k][0])} → ${ym(M.mau[k][1])}</button>`).join("");
+ $("#nam-mau").onclick=e=>{const b=e.target.closest("button");if(!b)return;NAM_MAU=b.dataset.m;renderNam();drawNam()};
+ const hq=H[NAM_MAU],o=k=>hq[k];
+ $("#t-nam-hq").innerHTML=`<tr><th class="l" rowspan="2">Thay đổi 12 tháng của</th><th colspan="5">Dự báo 52 tuần tới</th><th colspan="4">Cùng 52 tuần</th></tr><tr><th>n</th><th>β</th><th>ρ</th><th>p NW</th><th>p dịch</th><th>β</th><th>ρ</th><th>p NW</th><th>p dịch</th></tr>`+
+  Object.keys(X).map(k=>{const a=o(k).toi,b=o(k).cung,c=(q,f)=>q?f(q):"–";return`<tr><td class="l">${X[k]}</td><td>${c(a,q=>q.n)}</td><td>${c(a,q=>pfx(q.beta))}</td><td>${c(a,q=>nf(q.rho,2))}</td><td class="mut">${c(a,q=>fp(q.p_nw))}</td><td${a?sig(a.p_dich):""}>${c(a,q=>fp(q.p_dich))}</td><td>${c(b,q=>pfx(q.beta))}</td><td>${c(b,q=>nf(q.rho,2))}</td><td class="mut">${c(b,q=>fp(q.p_nw))}</td><td${b?sig(b.p_dich):""}>${c(b,q=>fp(q.p_dich))}</td></tr>`}).join("");
+ const nwSai=Object.keys(X).filter(k=>o(k).toi&&o(k).toi.p_nw<.05&&o(k).toi.p_dich>=.05),dbV=Object.keys(X).filter(k=>o(k).toi&&o(k).toi.p_dich<.05),cungV=Object.keys(X).filter(k=>o(k).cung&&o(k).cung.p_dich<.05);
+ $("#say-nam-hq").innerHTML=`<b>Dự báo:</b> ${dbV.length?"có ý nghĩa với "+dbV.map(k=>X[k]).join(", "):"không biến nào báo trước được lợi suất BTC 12 tháng tới (mọi p dịch ≥ 0,05)"}. ${nwSai.length?`Lưu ý ${nwSai.map(k=>X[k].toLowerCase()).join(", ")} có p Newey–West dưới 0,05 nhưng p dịch lớn: hai chuỗi đều có xu hướng chậm nên trùng nhau ngẫu nhiên; sai số Newey–West với ~${Math.round(hq.gl.toi.n/52)} năm dữ liệu quá lạc quan. `:""}<b>Cùng kỳ:</b> ${cungV.length?cungV.map(k=>`${X[k]} (ρ = ${nf(o(k).cung.rho,2)})`).join(", ")+" đi cùng BTC":"không biến nào đi cùng BTC một cách có ý nghĩa"}. Biến thanh khoản ròng Mỹ chỉ có từ 2016 nên không đủ cho hồi quy dự báo ở mẫu 2 và 3 chu kỳ.`;
+ /* trễ */
+ const TV=[["gl","Thanh khoản toàn cầu"],["fed","Tài sản Fed"],["m2","M2"],["ls2","Lợi suất 2 năm"],["effr","Lãi suất Fed"],["dxy","USD (DXY)"]].filter(([k])=>T[k]);
+ $("#t-nam-tre").innerHTML=`<tr><th class="l">Biến</th><th>ρ cùng lúc (L = 0)</th><th>p</th><th>Trễ có |ρ| lớn nhất</th><th>ρ ở đó</th><th>p đã tính cho việc dò ±52 trễ</th></tr>`+TV.map(([k,t])=>{const q=T[k];return`<tr><td class="l">${t}</td><td>${nf(q.c0,2)}</td><td${sig(q.p0)}>${fp(q.p0)}</td><td>${q.tre_max>0?"+":""}${q.tre_max} tuần</td><td>${nf(q.c_max,2)}</td><td${sig(q.p_max)}>${fp(q.p_max)}</td></tr>`}).join("");
+ $("#say-nam-tre").innerHTML=`Tương quan với thanh khoản toàn cầu đạt cao nhất ở trễ ${T.gl.tre_max} tuần (ρ = ${nf(T.gl.c_max,2)}), gần như cùng lúc, và không có ý nghĩa khi đã tính việc dò nhiều độ trễ (p = ${fp(T.gl.p_max)}). Nhận định phổ biến “BTC đi sau M2 toàn cầu khoảng 10–12 tuần” không được dữ liệu này ủng hộ. Chỉ USD có tương quan cùng lúc vượt dải 95% (ρ = ${nf(T.dxy.c0,2)}, p = ${fp(T.dxy.p0)}).`;
+ /* wavelet */
+ $("#nam-wv").innerHTML=[["gl","BTC và thanh khoản toàn cầu"],["ls2","BTC và lợi suất 2 năm"]].map(([k,t])=>`<button data-w="${k}" class="${k==NAM_WV?"on":""}">${t}</button>`).join("");
+ $("#nam-wv").onclick=e=>{const b=e.target.closest("button");if(!b)return;NAM_WV=b.dataset.w;renderNam();drawNam()};
+ const wv=WV[NAM_WV],xh=KN.wavelet.xu_huong;
+ $("#nam-wv-note").innerHTML=`Chuỗi BTC: độ lệch của log giá khỏi xu hướng luỹ thừa <span class="m">log₁₀P = ${nf(xh.a,2)} + ${nf(xh.b,2)}·log₁₀(số ngày từ 03/01/2009)</span>, để bỏ phần tăng do số người dùng tăng. ${NAM_WV=="gl"?"Thanh khoản toàn cầu: log, bỏ xu hướng tuyến tính.":"Lợi suất 2 năm: giữ nguyên mức."} Trục ngang: thời gian; trục dọc: độ dài chu kỳ. Màu đậm: coherence cao. Ô viền đậm: vượt ngưỡng 95% (mô phỏng ${M.n_mc} cặp AR(1) có cùng hệ số tự tương quan ${wv.ar1.map(v=>nf(v,3)).join(" và ")}). Vùng mờ: chịu ảnh hưởng biên (cone of influence), không đáng tin. Mũi tên trong ô: → cùng pha, ← ngược pha, ↑ BTC đi trước, ↓ biến vĩ mô đi trước.`;
+ const d=wv.dai_2_4;
+ $("#nam-wv-kpi").innerHTML=`<div class="kpi"><b>${nf(d.R2_tb,2)}</b><span>coherence trung bình ở chu kỳ 2–4 năm (trong vùng tin cậy)</span></div><div class="kpi"><b>${nf(d.ty_le_sig*100,0)}%</b><span>số ô chu kỳ 2–4 năm vượt ngưỡng 95% (ngẫu nhiên: ~5%)</span></div><div class="kpi"><b>${d.sig_tu?ym(d.sig_tu)+" – "+ym(d.sig_den):"không có"}</b><span>thời gian của vùng vượt ngưỡng ở chu kỳ 2–4 năm${d.sig_tu?` (chu kỳ ${nf(d.sig_ck[0],1)}–${nf(d.sig_ck[1],1)} năm; lệch pha ${nf(d.sig_pha_do,0)}°, ${Math.abs(d.sig_pha_do)>135?"tức gần như ngược pha: biến vĩ mô lên thì BTC xuống":`tức ${d.sig_dan_tuan>0?"BTC đi trước":"biến vĩ mô đi trước"} khoảng ${nf(Math.abs(d.sig_dan_tuan),0)} tuần`})`:""}</span></div>`;
+ $("#say-nam-wv").innerHTML=`Hai chuỗi đều trơn và bền vững (hệ số tự tương quan bậc 1 gần 1), nên coherence cao xuất hiện cả khi không có quan hệ thật; vì vậy ngưỡng 95% ở đây lên tới ${nf(Math.min(...wv.nguong),2)}–${nf(Math.max(...wv.nguong),2)}. Ở chu kỳ 2–4 năm, ${nf(d.ty_le_sig*100,0)}% số ô vượt ngưỡng, ${d.ty_le_sig>.15?"nhiều hơn mức ngẫu nhiên":"chỉ nhỉnh hơn mức 5% kỳ vọng khi không có quan hệ"}.${d.sig_tu?` Các ô vượt ngưỡng dồn vào một vùng duy nhất, ${ym(d.sig_tu)} – ${ym(d.sig_den)}: đúng giai đoạn bơm thanh khoản thời COVID rồi thắt chặt 2022. Nghĩa là sự đồng pha ở chu kỳ nhiều năm đến từ một giai đoạn, không lặp lại qua các chu kỳ.`:""} Với chuỗi 16 năm, chu kỳ 4 năm chỉ nằm trọn trong vùng tin cậy ở khoảng giữa mẫu, nên đây là bằng chứng yếu, chỉ mang tính mô tả.`;
+ /* nasdaq */
+ const NK=ND.kq,VN={effr:"Lãi suất Fed",ls2:"Lợi suất 2 năm",m2:"M2 Mỹ",dxy:"USD (DXY)",fed:"Tài sản Fed (từ 2003)"};
+ $("#nam-ndq-note").innerHTML=`Cùng phương pháp như (E2) trên dữ liệu tháng: lợi suất 12 tháng tới / cùng 12 tháng theo thay đổi 12 tháng của biến vĩ mô; p dịch: dịch vòng ≥ 24 tháng. Nasdaq có dữ liệu từ ${ym(ND.ndq_tu)}, trải qua khoảng ${Math.round(ND.so_lan_doi_chieu/2)} chu kỳ thắt / nới của Fed. Liên kết BTC – Nasdaq theo 12 tháng từ 2011: ρ = ${nf(ND.lien_ket.rho,2)}, p dịch = ${fp(ND.lien_ket.p_dich)}.`;
+ const cel=q=>q?`<td>${pfx(q.beta)}</td><td${sig(q.p_dich)}>${fp(q.p_dich)}</td>`:"<td>–</td><td>–</td>";
+ $("#t-nam-ndq").innerHTML=`<tr><th class="l" rowspan="3">Thay đổi 12 tháng của</th><th colspan="4">Nasdaq ${ND.ndq_tu.slice(0,4)}–2026</th><th colspan="4">Nasdaq 2011–2026</th><th colspan="4">BTC 2011–2026</th></tr><tr>${"<th colspan=2>Dự báo</th><th colspan=2>Cùng kỳ</th>".repeat(3)}</tr><tr>${"<th>β</th><th>p dịch</th>".repeat(6)}</tr>`+
+  Object.keys(VN).map(k=>`<tr><td class="l">${VN[k]}</td>${cel(NK.ndq.dai[k].toi)}${cel(NK.ndq.dai[k].cung)}${cel(NK.ndq.btc_ky[k].toi)}${cel(NK.ndq.btc_ky[k].cung)}${cel(NK.btc.dai[k].toi)}${cel(NK.btc.dai[k].cung)}</tr>`).join("");
+ const dai=Object.keys(VN).filter(k=>NK.ndq.dai[k].toi&&NK.ndq.dai[k].toi.p_dich<.05),ky=Object.keys(VN).filter(k=>NK.ndq.btc_ky[k].cung&&NK.ndq.btc_ky[k].cung.p_dich<.05);
+ $("#say-nam-ndq").innerHTML=`Trên mẫu dài của Nasdaq, ${dai.length?dai.map(k=>VN[k]).join(", ")+" báo trước được lợi suất 12 tháng":"không biến vĩ mô nào báo trước được lợi suất 12 tháng"}, và cả quan hệ cùng kỳ cũng không có ý nghĩa. Nhưng trong giai đoạn 2011–2026, Nasdaq lại đi cùng ${ky.map(k=>VN[k].toLowerCase()).join(", ")} rất rõ. Như vậy quan hệ “lãi suất / USD đi cùng tài sản rủi ro” là đặc trưng của giai đoạn này (QE, lạm phát 2022), không phải quy luật dài hạn. Kênh gián tiếp “vĩ mô → Nasdaq → BTC” vì thế không kéo dài được mẫu như mong đợi: mượn thêm chu kỳ của Nasdaq chỉ cho thấy vĩ mô cũng không dự báo được Nasdaq.`;
+ $("#say-nam").innerHTML=`Ở tần suất năm, kết luận của Giả định 3 không đổi. Vĩ mô và BTC <b>đi cùng nhau</b> qua kênh USD và tài sản rủi ro (rõ nhất ở so sánh theo pha và hồi quy cùng kỳ). Nhưng không biến nào <b>báo trước</b> lợi suất năm tới, kể cả thanh khoản toàn cầu, và không thấy độ trễ ổn định nào. Pha tăng 2022–2025 xảy ra khi thanh khoản thu hẹp là phản ví dụ trực tiếp cho giả thuyết “chu kỳ BTC = chu kỳ thanh khoản”. Giới hạn cơ bản vẫn là cỡ mẫu: ba chu kỳ trọn, trùng với ba lần halving. Mọi kết luận ở tần suất năm nên được viết là “dữ liệu không ủng hộ”, không phải “đã bác bỏ”.`;
+}
+function drawNam(){
+ if(!KN||TAB!="nam")return;const ch=KN.chuoi,M=KN.meta,P=KN.pha;
+ const wi=d=>{const i=ch.ngay.findIndex(x=>x>=d);return i<0?ch.ngay.length-1:i};
+ const bands=P.pha.filter(e=>e.loai=="tang").map(e=>[wi(e.tu),wi(e.den)]),hv=M.halving.map(h=>({i:wi(h),c:"var(--c4)",d:"3 3"}));
+ chart($("#c-nam-gia"),{x:ch.ngay,series:[{n:"Giá BTC",v:ch.gia}],bands,vlines:hv,log:true,fmt:v=>v<1?nf(v,1):nf(v),tf:"W",h:280});
+ chart($("#c-nam-yoy"),{x:ch.ngay,series:[{n:"Thanh khoản toàn cầu",v:ch.gl_yoy},{n:"Tài sản Fed",v:ch.fed_yoy,c:"var(--good)",w:1.3},{n:"M2",v:ch.m2_yoy,c:"var(--acc2)",w:1.3}],bands,hlines:[{y:0}],fmt:v=>nf(v,0)+"%",tf:"W",h:240});
+ const T=KN.tre,lags=T.gl.ccf.map((_,i)=>String(i-52));
+ chart($("#c-nam-tre"),{x:lags,series:[{n:"Thanh khoản toàn cầu",v:T.gl.ccf},{n:"Lợi suất 2 năm",v:T.ls2.ccf,c:"var(--acc2)"},{n:"USD",v:T.dxy.ccf,c:"var(--good)"},{n:"+95%",v:T.gl.bien,c:"var(--mut)",w:1,d:"4 3"},{n:"−95%",v:T.gl.bien.map(v=>-v),c:"var(--mut)",w:1,d:"4 3"}],hlines:[{y:0}],vlines:[{i:52}],fmt:v=>nf(v,2),tf:"L",xlab:(k,i)=>(+k)%13==0?k:null,h:260});
+ wvPlot($("#c-nam-wv"),KN.wavelet.cap[NAM_WV]);
+}
+function wvPlot(el,wv){
+ const W0=Math.round(el.getBoundingClientRect().width)||820,w=Math.max(300,W0),sm=w<560,h=sm?260:340,m={l:sm?50:56,r:8,t:10,b:26},iw=w-m.l-m.r,ih=h-m.t-m.b;
+ const nt=wv.ngay.length,ns=wv.chu_ky.length,cw=iw/nt,chh=ih/ns,Y=j=>m.t+ih-(j+1)*chh;let s="";
+ for(let j=0;j<ns;j++)for(let t=0;t<nt;t++){const v=wv.R2[j][t];if(v==null)continue;const ngoai=wv.chu_ky[j]>wv.coi[t];
+  const rx=Math.round(m.l+t*cw),ry=Math.round(Y(j));s+=`<rect x="${rx}" y="${ry}" width="${Math.round(m.l+(t+1)*cw)-rx}" height="${Math.round(Y(j)+chh)-ry}" shape-rendering="crispEdges" fill="rgb(var(--pos))" fill-opacity="${(ngoai?v*.18:v*.85).toFixed(2)}"><title>${dmy(wv.ngay[t])} · chu kỳ ${nf(wv.chu_ky[j]/52,1)} năm · R² = ${nf(v,2)}${wv.sig[j][t]?" (vượt 95%)":""}</title></rect>`}
+ // viền vùng vượt ngưỡng: vẽ cạnh giữa ô sig và ô không sig
+ let e="";for(let j=0;j<ns;j++)for(let t=0;t<nt;t++){if(!wv.sig[j][t]||wv.chu_ky[j]>wv.coi[t])continue;const x0=m.l+t*cw,y0=Y(j);
+  if(t==0||!wv.sig[j][t-1])e+=`M${x0},${y0}v${chh}`;if(t==nt-1||!wv.sig[j][t+1])e+=`M${x0+cw},${y0}v${chh}`;if(j==ns-1||!wv.sig[j+1][t])e+=`M${x0},${y0}h${cw}`;if(j==0||!wv.sig[j-1][t])e+=`M${x0},${y0+chh}h${cw}`}
+ s+=`<path d="${e}" stroke="var(--ink)" stroke-width="1.4" fill="none"/>`;
+ // mũi tên pha (thưa)
+ const st=Math.max(1,Math.round(nt/(sm?14:28))),sj=Math.max(1,Math.round(ns/8));
+ for(let j=Math.floor(sj/2);j<ns;j+=sj)for(let t=Math.floor(st/2);t<nt;t+=st){if(!wv.sig[j][t]||wv.chu_ky[j]>wv.coi[t])continue;const a=wv.pha[j][t],cx=m.l+(t+.5)*cw,cy=Y(j)+chh/2,L=Math.min(9,cw*st*.4);
+  const dx=Math.cos(a)*L,dy=-Math.sin(a)*L;s+=`<line x1="${(cx-dx).toFixed(1)}" y1="${(cy-dy).toFixed(1)}" x2="${(cx+dx).toFixed(1)}" y2="${(cy+dy).toFixed(1)}" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#mt)"/>`}
+ // đường COI
+ let c="";wv.coi.forEach((v,t)=>{const lg=Math.log2(Math.max(v,wv.chu_ky[0]*.5)),j=(lg-Math.log2(wv.chu_ky[0]))/((Math.log2(wv.chu_ky[ns-1])-Math.log2(wv.chu_ky[0]))/(ns-1));c+=(t?"L":"M")+(m.l+(t+.5)*cw).toFixed(1)+","+Math.max(m.t,Math.min(m.t+ih,m.t+ih-(j+.5)*chh)).toFixed(1)});
+ s+=`<path d="${c}" stroke="var(--mut)" stroke-dasharray="4 3" fill="none"/>`;
+ for(const yr of[.5,1,2,3,4,5]){const p=yr*52;if(p<wv.chu_ky[0]||p>wv.chu_ky[ns-1])continue;const j=(Math.log2(p)-Math.log2(wv.chu_ky[0]))/((Math.log2(wv.chu_ky[ns-1])-Math.log2(wv.chu_ky[0]))/(ns-1)),y=m.t+ih-(j+.5)*chh;
+  s+=`<text x="${m.l-6}" y="${y+4}" text-anchor="end">${nf(yr,yr<1?1:0)} năm</text>`}
+ let prev="";wv.ngay.forEach((d,t)=>{const y=d.slice(0,4);if(y!=prev&&(+y)%(sm?4:2)==0)s+=`<text x="${m.l+t*cw}" y="${h-8}" text-anchor="middle">${y}</text>`;prev=y});
+ el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=`<defs><marker id="mt" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L6,3L0,6z" fill="var(--ink)"/></marker></defs>`+s;
+}
 /* ---------- sáng / tối ---------- */
 const THEMES=[["","◐ Tự động"],["light","☀ Sáng"],["dark","☾ Tối"]];
 function paintTheme(){const t=document.documentElement.dataset.theme||"";$("#theme").textContent=THEMES.find(x=>x[0]==t)[1]}
@@ -531,7 +622,7 @@ $$("#rg button").forEach(b=>b.onclick=()=>{RG=+b.dataset.v;$$("#rg button").forE
  if(p.r!=null&&["0","1","3","5","10"].includes(p.r)){RG=+p.r;$$("#rg button").forEach(x=>x.classList.toggle("on",x.dataset.v==p.r))}
  TAB=ALL.includes(h[0])?h[0]:"tq";if(p.e)EV=p.e})();
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,200)});
-renderStatic();renderStatic2();renderStatic3();setTab(TAB);
+renderStatic();renderStatic2();renderStatic3();renderNam();setTab(TAB);
 </script>
 </body>
 </html>
