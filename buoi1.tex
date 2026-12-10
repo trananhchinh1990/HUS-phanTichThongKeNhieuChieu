@@ -164,6 +164,30 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         \end{center}
 \end{enumerate}
 
+\subsubsection*{Mục đích}
+
+\begin{itemize}
+  \item Để việc \emph{học} trên dữ liệu là ``chính xác'' $\longrightarrow$ xác định mô hình là ``phù hợp''.
+  \item Để xây dựng hàm likelihood.
+\end{itemize}
+
+\textbf{Chia dữ liệu} thành phần học và phần thử, không giao nhau:
+\[
+D=D_{\text{học}}\cup D_{\text{thử}},\qquad
+\varnothing=D_{\text{học}}\cap D_{\text{thử}}.
+\]
+\[
+\begin{array}{ccc}
+D_{\text{học}} & & D_{\text{thử}}\\
+\downarrow & & \downarrow\\
+\hat{y} & & \hat{y}
+\end{array}
+\]
+Làm nhiều lần để lấy
+\[
+\bar{Y}-\varepsilon<\hat{y}<\bar{Y}+\varepsilon \qquad (\beta).
+\]
+
 \begin{dexuat}[title={Đề xuất bổ sung: ứng dụng của hạng, vectơ riêng, vết ma trận}]
 Cả ba công cụ áp dụng cho ma trận hiệp phương sai $\Sigma=\Var(\vect{X})$
 ($k\times k$, đối xứng, nửa xác định dương), phục vụ phân tích thành phần chính (PCA)
@@ -226,5 +250,8 @@ với các cột $\vect{e}_1,\dots,\vect{e}_k$ của $P$ là các vectơ riêng 
 Ở mục (iv), ô thứ hai trên cùng của sơ đồ không đọc rõ chỉ số, tạm ghi là $PC_m$;
 hướng các mũi tên giữa $F_1$, $F_2$, $F_\ell$ vẽ theo ảnh, cần đối chiếu vở.
 Hai hình ở mục (v) chỉ minh hoạ dáng hình trên bảng, không phải số liệu thật.
+Ở phần Mục đích: bảng ghi vế trái là ``$\bar{Y}+\varepsilon$'', đã sửa thành
+$\bar{Y}-\varepsilon$ để bất đẳng thức có nghĩa; ký hiệu $\beta$ ghi bên dưới không có
+chú thích (có thể là mức xác suất), cần đối chiếu vở.
 Ở mục (ii), dòng ``Đặc điểm và cách ph\dots'' bị che trong ảnh chụp bảng, cần bổ sung từ vở.
 \end{dexuat}
