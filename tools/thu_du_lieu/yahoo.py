@@ -1,4 +1,4 @@
-"""Tải giá đóng cửa hằng ngày của các chỉ số thị trường làm biến kiểm soát (thay cho FRED khi FRED chặn máy GitHub).
+"""Tải giá (từ 1971 nếu Yahoo có) đóng cửa hằng ngày của các chỉ số thị trường làm biến kiểm soát (thay cho FRED khi FRED chặn máy GitHub).
 
 Nguồn: Yahoo Finance chart API công khai, không cần key.
 Chạy: python tools/thu_du_lieu/yahoo.py
@@ -29,7 +29,7 @@ def main():
     for ma in MA:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ma}"
         try:
-            r = requests.get(url, params={"period1": 1262304000, "period2": int(time.time()), "interval": "1d"},
+            r = requests.get(url, params={"period1": 31536000, "period2": int(time.time()), "interval": "1d"},
                              headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
             res = r.json()["chart"]["result"][0]
         except Exception as e:  # noqa: BLE001

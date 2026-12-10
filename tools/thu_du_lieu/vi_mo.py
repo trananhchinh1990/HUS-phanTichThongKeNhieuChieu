@@ -163,6 +163,28 @@ def tu_fred_hoac_dbnomics(ma_fred, ten, mo_ta, dbn_dataset, mau_ten):
     luu(ten, s, mo_ta + f" (DBnomics FED/{dbn_dataset}/{x['series_code']})")
 
 
+# Chuỗi dài lấy thẳng từ ALFRED (kho lưu bản của FRED; FRED chặn máy GitHub nhưng ALFRED thì không)
+ALFRED = {
+    "ECBASSETSW": ("ecb_tong_tai_san", "Tổng tài sản Eurosystem (ECB), triệu EUR, tuần"),
+    "JPNASSETS": ("boj_tong_tai_san", "Tổng tài sản Ngân hàng Trung ương Nhật (BOJ), trăm triệu yên, tháng"),
+    "DEXUSEU": ("usd_moi_eur", "Tỷ giá USD/EUR, ngày"),
+    "DEXJPUS": ("jpy_moi_usd", "Tỷ giá JPY/USD, ngày"),
+    "FEDFUNDS": ("lai_suat_fed_thang", "Lãi suất quỹ liên bang hiệu dụng, %, trung bình tháng (từ 1954)"),
+    "GS2": ("ls_2n_thang", "Lợi suất trái phiếu Mỹ 2 năm, %, trung bình tháng (từ 1976)"),
+    "GS10": ("ls_10n_thang", "Lợi suất trái phiếu Mỹ 10 năm, %, trung bình tháng (từ 1953)"),
+}
+
+
+def alfred(ma, ten, mo_ta):
+    r = requests.get(f"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={ma}", headers=UA, timeout=60)
+    if r.status_code != 200 or not r.text[:40].lower().startswith(("observation_date", "date")):
+        print(f"{ten}: ALFRED {ma} HTTP {r.status_code}")
+        return
+    s = pd.read_csv(io.StringIO(r.text), na_values=["."])
+    s = s.set_index(pd.to_datetime(s.iloc[:, 0])).iloc[:, -1]
+    luu(ten, pd.to_numeric(s, errors="coerce"), mo_ta + f" (ALFRED {ma})")
+
+
 def defillama():
     for sid, ten, mo_ta in ((None, "stablecoin_tong", "Tổng cung stablecoin neo USD, tỷ USD"),
                             (1, "usdt", "Cung USDT (Tether), tỷ USD"), (2, "usdc", "Cung USDC, tỷ USD")):
@@ -188,6 +210,11 @@ def main():
             tu_fred_hoac_dbnomics(*args)
         except Exception as e:  # noqa: BLE001
             print(f"{args[1]}: lỗi {e.__class__.__name__}: {e}")
+    for ma, (ten, mo_ta) in ALFRED.items():
+        try:
+            alfred(ma, ten, mo_ta)
+        except Exception as e:  # noqa: BLE001
+            print(f"{ten}: lỗi {e.__class__.__name__}: {e}")
     cu = {}
     f = OUT / "mo_ta.md"
     if f.exists():
