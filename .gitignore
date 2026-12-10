@@ -1,0 +1,9 @@
+# File tạm khi biên dịch LaTeX (main.pdf vẫn được lưu trong repo)
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
