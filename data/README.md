@@ -91,7 +91,8 @@ Workflow GitHub Actions `.github/workflows/thu-du-lieu.yml` chạy mỗi sáng t
 | Coin Metrics Community | `coinmetrics_btc.csv`, `coinmetrics_eth.csv` | 31 chỉ số miễn phí (giá, địa chỉ, giao dịch, dòng sàn…) | BTC từ 2009, ETH từ 2015 |
 | BGeometrics (bitcoin-data.com) | `bgeometrics/*.csv` | Số lượng và lượng BTC của nhóm ví >10k, 1k–10k, 100–1k BTC; Coin Days Destroyed; HODL waves; SOPR; dòng ETF; thanh lý phái sinh | 4 năm gần nhất (gói miễn phí); mỗi lần chạy gộp thêm dữ liệu mới, nên chuỗi dài dần |
 | Yahoo Finance | `thi_truong.csv` | Nasdaq, S&P 500, VIX, DXY, lợi suất 10 năm, vàng (biến kiểm soát) | từ 2010 |
-| FRED | `fred.csv` | M2, bảng cân đối Fed… | Hiện FRED chặn máy chủ GitHub nên chưa có file này |
+| Vĩ mô Mỹ (`tools/thu_du_lieu/vi_mo.py`) | `vi_mo/*.csv` | Lãi suất Fed (EFFR, biên mục tiêu) và repo ngược: NY Fed; số dư TGA và lợi suất trái phiếu 3 tháng, 2 năm, 10 năm: Bộ Tài chính Mỹ; tổng tài sản Fed (WALCL) và M2: ALFRED (kho lưu bản của Fed St. Louis); cung stablecoin, USDT, USDC: DefiLlama | Lãi suất từ 2010, TGA từ 2015, stablecoin từ 2017 (chỉ đáng tin từ 2020: trước đó DefiLlama chưa tính USDT trên Omni) |
+| FRED | `fred.csv` | M2, bảng cân đối Fed… | FRED chặn máy chủ GitHub; WALCL và M2 đã lấy qua ALFRED ở dòng trên |
 
 Lưu ý khi đọc "ví lớn": số liệu tính theo **địa chỉ**, không theo **chủ thể**. Ví lạnh của sàn và của quỹ ETF thường nằm trong nhóm >10k BTC. Vì vậy, một lần sàn gom coin về một địa chỉ có thể trông như "cá voi mua".
 

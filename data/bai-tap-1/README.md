@@ -1,9 +1,10 @@
-# Bài tập 1: chu kỳ Bitcoin dưới hai giả định
+# Bài tập 1: chu kỳ Bitcoin dưới ba giả định
 
-Trang kết quả có hai mục:
+Trang kết quả có ba mục:
 
 - **Giả định 1 · Pha đọc từ trạng thái thị trường**: áp dụng các nội dung (i)–(vi) của Buổi 1 lên dữ liệu tuần trong `data/btc_weekly.csv`. Các phần dưới đây mô tả mục này.
 - **Giả định 2 · Cú sốc cung và ví lớn**: giá bị đẩy bởi cú sốc cung ngoại sinh và việc coin lâu năm / ví lớn dịch chuyển. Mục này kiểm tra giả định bằng (A) nghiên cứu sự kiện, (B) Hotelling T² kèm kiểm định hoán vị, (C) nhân quả Granger theo tuần. Dữ liệu lấy từ `data/nguon/` (GitHub Actions tải tự động) và `data/su_kien/su_kien.csv`; xem phần cuối README này.
+- **Giả định 3 · Lãi suất, dòng tiền và tổ chức lớn**: chu kỳ do lãi suất Mỹ, thanh khoản USD và hành vi các tổ chức lớn chi phối. Kiểm tra bằng (A) nghiên cứu sự kiện quanh 32 lần Fed đổi lãi suất, (B) tương quan chính tắc giữa khối vĩ mô và khối crypto, (C) Granger, (D) dấu vết của tổ chức lớn (Tether in tiền, dòng ETF, funding rate).
 
 Nguồn dữ liệu được mô tả trong `data/README.md`.
 
@@ -13,10 +14,11 @@ Nguồn dữ liệu được mô tả trong `data/README.md`.
 |---|---|
 | `phan_tich.py` | Tính toán Giả định 1, ghi `ket_qua.json`, rồi gọi `dung_trang.py` |
 | `phan_tich_gd2.py` | Tính toán Giả định 2, ghi `ket_qua_gd2.json`, rồi gọi `dung_trang.py` |
-| `dung_trang.py` | Dựng `index.html` từ `giao_dien.html` và hai file kết quả |
+| `phan_tich_gd3.py` | Tính toán Giả định 3, ghi `ket_qua_gd3.json`, rồi gọi `dung_trang.py` |
+| `dung_trang.py` | Dựng `index.html` từ `giao_dien.html` và ba file kết quả |
 | `giao_dien.html` | Khuôn giao diện, chưa có số liệu |
 | `index.html` | Trang kết quả đã nhúng sẵn số liệu. Mở trực tiếp bằng trình duyệt, không cần máy chủ |
-| `ket_qua.json`, `ket_qua_gd2.json` | Mọi con số của từng giả định, dạng JSON |
+| `ket_qua.json`, `ket_qua_gd2.json`, `ket_qua_gd3.json` | Mọi con số của từng giả định, dạng JSON |
 
 Chạy lại (cần `numpy`, `pandas`, `scipy`, `scikit-learn`):
 
@@ -24,6 +26,7 @@ Chạy lại (cần `numpy`, `pandas`, `scipy`, `scikit-learn`):
 python data/prepare_btc.py
 python data/bai-tap-1/phan_tich.py
 python data/bai-tap-1/phan_tich_gd2.py
+python data/bai-tap-1/phan_tich_gd3.py
 ```
 
 Trang có các tab giống trang “Thực chiến”: chọn khung Tuần/Tháng, chọn khoảng thời gian, đổi giao diện sáng/tối. Trạng thái được ghi trên địa chỉ trang, ví dụ `index.html#pc&k=M&r=5`.
@@ -68,3 +71,11 @@ Không phải khuyến nghị đầu tư.
   - Kết quả duy nhất có p nhỏ (Δ tỷ trọng cung ≥ 1 năm tuổi) mất ý nghĩa sau khi winsorize.
   - Chiều ngược lại có ý nghĩa: giá → dòng vào sàn (toàn lịch sử, p = 0,001).
 - **Hạn chế.** Dữ liệu ví lớn / CDD miễn phí chỉ có từ 12/2022, nên chưa nghiên cứu được ảnh hưởng lên độ dài chu kỳ. Ví lớn được tính theo địa chỉ, không theo chủ thể.
+
+## Giả định 3: tóm tắt kết quả (dữ liệu đến 09/12/2026)
+
+- **(A) Lãi suất Fed**: 32 lần đổi lãi suất (21 tăng, 11 giảm), 12/2015 – 09/2026. CAR trung bình của BTC từ ngày 0 đến +5 là −0,8% (p = 0,67); từ ngày 0 đến +20 là −3,6% (p = 0,27). Tăng và giảm không khác nhau. Không có phản ứng bất thường, nhiều khả năng vì thị trường đã định giá trước.
+- **(B) CCA theo tuần, 2020–2026 (n = 362)**: cùng tuần ρ₁ = 0,49 (Bartlett p < 0,0001; p hoán vị 0,0005). Cặp này gồm lợi suất Nasdaq (+0,95) và USD (−0,54) ở phía vĩ mô, lợi suất BTC (+0,97) ở phía crypto. Cặp 2 (ρ₂ = 0,21, p = 0,008) nối thanh khoản Fed và lợi suất 10 năm với cung stablecoin. Khi cho vĩ mô đi trước một tuần, ρ₁ = 0,19 (p = 0,36), tức là không còn khả năng dự báo.
+- **(C) Granger**: không biến vĩ mô nào dẫn trước lợi suất BTC một cách vững. Riêng Δ funding có p = 0,014, nhưng sau winsorize p = 0,051. Chiều ngược lại thì rõ hơn: giá → USDT (p < 0,001), giá → funding (p = 0,003).
+- **(D) Tổ chức lớn**: USDT được in sau khi giá đã tăng (+1,3% trong 3 ngày trước), và 7 ngày sau giá không tăng hơn bình thường, nên không thấy dấu hiệu Griffin–Shams. Với ETF (dữ liệu ngày), chiều giá → dòng ETF (F = 54,4) mạnh hơn chiều dòng ETF → giá (F = 13,8). Funding cực đoan không báo trước lợi suất 7 ngày (p = 0,90).
+- **Kết luận**: vĩ mô và dòng tiền chuyển động cùng BTC trong cùng tuần nhưng không dẫn trước; các “tổ chức lớn” chủ yếu đi theo giá. Thao túng không thể chứng minh hay bác bỏ bằng dữ liệu công khai, chỉ kiểm tra được các dấu vết đã biết.

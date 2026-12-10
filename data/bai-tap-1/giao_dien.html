@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bài tập 1: chu kỳ Bitcoin dưới hai giả định</title>
+<title>Bài tập 1: chu kỳ Bitcoin dưới ba giả định</title>
 <meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -44,7 +44,7 @@ td.l{white-space:normal;min-width:150px}tr:hover td{background:var(--soft)}td.h{
 .warnbox{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:8px}
 .abs{font-size:14.5px}.abs ol,.abs ul{padding-left:20px;margin:6px 0}.abs li{margin:4px 0}
 footer{color:var(--mut);font-size:12.5px;margin-top:10px}
-.gdsw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}.gdsw button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
+.gdsw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 14px}.gdsw button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
 .gdsw button b{display:block;font-size:15.5px}.gdsw button span{font-size:13px;color:var(--ink2)}.gdsw button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--soft)}
 .gia-thuyet{border-left:6px solid var(--acc)}.ev{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ev button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;cursor:pointer}.ev button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-style:italic}
@@ -59,10 +59,10 @@ footer{color:var(--mut);font-size:12.5px;margin-top:10px}
 <div class="wrap">
 <header>
  <button class="btn theme" id="theme" title="Đổi giao diện sáng / tối"></button>
- <h1 style="padding-right:150px">Bài tập 1: chu kỳ Bitcoin dưới hai giả định</h1>
- <div class="sub">Môn Phân tích thống kê nhiều chiều. Cùng một câu hỏi “điều gì quyết định chu kỳ giá Bitcoin?”, xét theo hai giả định khác nhau về cơ chế, mỗi giả định kiểm tra bằng các công cụ nhiều chiều phù hợp.</div>
+ <h1 style="padding-right:150px">Bài tập 1: chu kỳ Bitcoin dưới ba giả định</h1>
+ <div class="sub">Môn Phân tích thống kê nhiều chiều. Cùng một câu hỏi “điều gì quyết định chu kỳ giá Bitcoin?”, xét theo ba giả định khác nhau về cơ chế, mỗi giả định kiểm tra bằng các công cụ nhiều chiều phù hợp.</div>
 </header>
-<div class="gdsw" id="gdsw"><button data-g="1" class="on"><b>Giả định 1 · Pha đọc từ trạng thái thị trường</b><span>Trạng thái định giá, đà giá, hoạt động mạng tạo thành các “pha” lặp lại; nhận diện pha thì dự báo được xu hướng.</span></button><button data-g="2"><b>Giả định 2 · Cú sốc cung và ví lớn</b><span>Giá bị đẩy bởi cú sốc cung ngoại sinh và việc coin lâu năm / ví lớn dịch chuyển, không phải bởi “pha” của đường giá.</span></button></div>
+<div class="gdsw" id="gdsw"><button data-g="1" class="on"><b>Giả định 1 · Pha đọc từ trạng thái thị trường</b><span>Trạng thái định giá, đà giá, hoạt động mạng tạo thành các “pha” lặp lại; nhận diện pha thì dự báo được xu hướng.</span></button><button data-g="2"><b>Giả định 2 · Cú sốc cung và ví lớn</b><span>Giá bị đẩy bởi cú sốc cung ngoại sinh và việc coin lâu năm / ví lớn dịch chuyển, không phải bởi “pha” của đường giá.</span></button><button data-g="3"><b>Giả định 3 · Lãi suất, dòng tiền và tổ chức lớn</b><span>Chu kỳ do lãi suất Mỹ, thanh khoản USD và hành vi của các tổ chức lớn (stablecoin, ETF, đòn bẩy) chi phối.</span></button></div>
 
 <div id="gd1">
 <div class="card gia-thuyet"><h2>Giả định 1</h2><div class="note">Ba câu hỏi: trạng thái thị trường cần mấy thành phần để mô tả? Cấu trúc đó có giữ nguyên qua các chu kỳ halving không? Các thành phần có giúp dự báo xu hướng 13 tuần tới không? <a href="#ng" data-go="ng">Cách làm ↓</a></div><div class="note" id="asof"></div></div>
@@ -159,10 +159,42 @@ footer{color:var(--mut);font-size:12.5px;margin-top:10px}
 </section>
 <section id="ng2" style="display:none"><div class="card abs" id="ng2-body"></div></section>
 </div>
-<footer>Tạo tự động bởi <code>phan_tich.py</code> (Giả định 1, từ <code>data/btc_weekly.csv</code>) và <code>phan_tich_gd2.py</code> (Giả định 2, từ <code>data/nguon/</code> và <code>data/su_kien/</code>). Không phải khuyến nghị đầu tư.</footer>
+<div id="gd3" style="display:none">
+<div class="card gia-thuyet"><h2>Giả định 3</h2><div class="note">Nếu chu kỳ do <b>lãi suất Mỹ</b>, <b>dòng tiền USD</b> và <b>các tổ chức lớn</b> quyết định, thì: (A) giá phải phản ứng khi Fed đổi lãi suất; (B) khối biến vĩ mô và khối biến crypto phải có tương quan chính tắc, nhất là khi vĩ mô <i>đi trước</i>; (C) các biến vĩ mô / dòng tiền phải dẫn trước lợi suất; (D) nếu tổ chức lớn “dẫn dắt” hay thao túng, phải thấy dấu vết thống kê của họ. <a href="#ng3" data-go="ng3">Cách làm ↓</a></div><div class="note" id="asof3"></div></div>
+<div class="grid" id="ov3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+<div class="verdict" id="verdict3"></div>
+<div class="bar">
+ <div class="seg tabs" id="tabs3"><button data-t="q3" class="on">Tổng quan</button><button data-t="ls">(A) Lãi suất Fed</button><button data-t="cc">(B) Tương quan chính tắc</button><button data-t="gr3">(C) Granger</button><button data-t="tt">(D) Tổ chức lớn</button><button data-t="ng3">Nguồn & phương pháp</button></div>
+</div>
+<section id="q3">
+ <div class="card"><h2>BTC, thanh khoản ròng của Fed và cung stablecoin (thang log, 100 = tuần đầu 2020)</h2><div class="leg"><i style="background:var(--acc)"></i>Giá BTC<i style="background:var(--good)"></i>Thanh khoản ròng = tài sản Fed − TGA − repo ngược<i style="background:var(--acc2)"></i>Tổng cung stablecoin</div><svg class="chart" id="c3-idx"></svg><div class="say" id="say3-idx"></div></div>
+ <div class="card"><h2>Lãi suất Mỹ (%) và các lần Fed đổi lãi suất</h2><div class="leg"><i style="background:var(--ink)"></i>Lãi suất Fed (EFFR)<i style="background:var(--acc2)"></i>Lợi suất 2 năm<i style="background:var(--c4)"></i>Lợi suất 10 năm · vạch đỏ: tăng, vạch xanh: giảm</div><svg class="chart" id="c3-ls"></svg></div>
+</section>
+<section id="ls" style="display:none">
+ <div class="card"><h2>Lợi suất bất thường tích luỹ của BTC quanh ngày Fed công bố đổi lãi suất</h2><div class="note" id="ls-note"></div><div class="tw"><table id="t-ls"></table></div><div class="say" id="say-ls"></div></div>
+ <div class="card"><h2>CAR 0 → +5 ngày của từng lần đổi lãi suất</h2><div class="leg"><i class="pt" style="background:var(--bad)"></i>Tăng lãi suất<i class="pt" style="background:var(--good)"></i>Giảm lãi suất</div><svg class="chart" id="c-ls"></svg></div>
+ <div class="card"><h2>Danh sách sự kiện</h2><div class="tw"><table id="t-ls-ds"></table></div></div>
+</section>
+<section id="cc" style="display:none">
+ <div class="card abs"><h2>Phân tích tương quan chính tắc (CCA)</h2><div class="note">Tìm tổ hợp tuyến tính <span class="m">U = a<sup>T</sup>X</span> của khối vĩ mô và <span class="m">V = b<sup>T</sup>Y</span> của khối crypto sao cho corr(U, V) = ρ lớn nhất; rồi cặp thứ hai không tương quan với cặp thứ nhất… Các ρ<sub>k</sub> là căn bậc hai các trị riêng của <span class="m">S<sub>XX</sub><sup>−1</sup>S<sub>XY</sub>S<sub>YY</sub><sup>−1</sup>S<sub>YX</sub></span>. Kiểm định Bartlett cho <span class="m">H<sub>0</sub>: ρ<sub>k+1</sub> = … = 0</span>: <span class="m">−(n − 1 − (p+q+1)/2) Σ<sub>i&gt;k</sub> ln(1 − ρ<sub>i</sub>²) ~ χ²<sub>(p−k)(q−k)</sub></span>. Dữ liệu tuần (thứ Tư đến thứ Tư, khớp ngày công bố bảng cân đối Fed).</div>
+  <div class="grid" id="cc-grid"></div><div class="say" id="say-cc"></div></div>
+ <div class="card"><h2>Ma trận tương quan R của 8 biến (cùng tuần)</h2><div class="tw"><table id="t-cc-R"></table></div></div>
+</section>
+<section id="gr3" style="display:none">
+ <div class="card"><h2>Biến vĩ mô / dòng tiền / tổ chức có dẫn trước lợi suất BTC không?</h2><div class="note">Cách làm như Giả định 2: VAR(p) theo tuần cho (r<sub>BTC</sub>, X, r<sub>Nasdaq</sub>), p theo BIC; kiểm định F hai chiều; độ vững bằng winsorize 2,5% / 97,5% và Spearman.</div><div class="tw"><table id="t-gr3"></table></div><div class="say" id="say-gr3"></div></div>
+</section>
+<section id="tt" style="display:none">
+ <div class="card"><h2>Thao túng có quan sát được không?</h2><div class="note">Không có dữ liệu công khai nào ghi “lệnh thao túng”. Điều kiểm tra được là các <b>dấu vết</b> mà giới nghiên cứu đã đề xuất: nếu có, ta sẽ thấy các mẫu hình thống kê dưới đây. Không thấy dấu vết không chứng minh là không có thao túng.</div></div>
+ <div class="card"><h2>(D1) Tether in tiền để đỡ / bơm giá?</h2><div class="kpis" id="tt-teth"></div><div class="say" id="say-teth"></div></div>
+ <div class="card"><h2>(D2) Dòng tiền ETF: dẫn giá hay đi theo giá?</h2><div class="kpis" id="tt-etf"></div><div class="say" id="say-etf"></div></div>
+ <div class="card"><h2>(D3) Đòn bẩy cực đoan có báo trước đảo chiều (dấu hiệu “săn thanh lý”)?</h2><div class="kpis" id="tt-fund"></div><div class="say" id="say-fund"></div></div>
+</section>
+<section id="ng3" style="display:none"><div class="card abs" id="ng3-body"></div></section>
+</div>
+<footer>Tạo tự động bởi <code>phan_tich.py</code> (Giả định 1, từ <code>data/btc_weekly.csv</code>) , <code>phan_tich_gd2.py</code> (Giả định 2, từ <code>data/nguon/</code> và <code>data/su_kien/</code>) và <code>phan_tich_gd3.py</code> (Giả định 3, từ <code>data/nguon/</code>). Không phải khuyến nghị đầu tư.</footer>
 </div>
 <div class="tip" id="tip"></div>
-<script>const KQ=/*__KET_QUA__*/null;const KQ2=/*__KET_QUA_2__*/null;</script>
+<script>const KQ=/*__KET_QUA__*/null;const KQ2=/*__KET_QUA_2__*/null;const KQ3=/*__KET_QUA_3__*/null;</script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nf=(v,d=0)=>v==null||!isFinite(v)?"–":v.toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -332,11 +364,12 @@ function drawCharts(){
  if(TAB=="ck")bars($("#c-cos"),{labels:P.chu_ky.flatMap(c=>["PC1","PC2","PC3"].map(p=>p+"·"+c.chu_ky)),vals:P.chu_ky.flatMap(c=>c.cos),fmt:v=>nf(v,2),c:i=>CKC[P.chu_ky[Math.floor(i/3)].chu_ky],h:240});
  if(TAB=="pl"){const pl=K.phan_lop,x=pl.ngay_thu,pr=pl.k2.pc.xs_thu.map(p=>p[1]*100),ix=Object.fromEntries(C.ngay.map((d,i)=>[d,i])),act=x.map(d=>(Math.exp(C.fwd[ix[d]])-1)*100);
   chart($("#c-prob"),{x,series:[{n:"Xác suất tăng",v:pr},{n:"Lợi suất 13 tuần",v:act,c:"var(--acc2)"}],hlines:[{y:50,t:"50%"},{y:0}],fmt:v=>nf(v,0)+"%",tf:"W"})}}
-const TABS1=["tq","dt","ch","pc","ck","nt","pl","ng"],TABS2=["q2","sk","t2","gr","ng2"];
-function setTab(t){TAB=t;const g2=TABS2.includes(t);$("#gd1").style.display=g2?"none":"";$("#gd2").style.display=g2?"":"none";$$("#gdsw button").forEach(b=>b.classList.toggle("on",b.dataset.g==(g2?"2":"1")));
- $$("#tabs button,#tabs2 button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));[...TABS1,...TABS2].forEach(id=>$("#"+id).style.display=id==t?"":"none");
- const tb=$(`#tabs button[data-t=${t}],#tabs2 button[data-t=${t}]`);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"center"});
- $("#tfbox").style.display=t=="tq"||t=="pc"?"":"none";saveURL();g2?drawCharts2():drawCharts()}
+const TABS1=["tq","dt","ch","pc","ck","nt","pl","ng"],TABS2=["q2","sk","t2","gr","ng2"],TABS3=["q3","ls","cc","gr3","tt","ng3"],ALL=[...TABS1,...TABS2,...TABS3];
+const gOf=t=>TABS2.includes(t)?"2":TABS3.includes(t)?"3":"1",draw=()=>({1:drawCharts,2:drawCharts2,3:drawCharts3})[gOf(TAB)]();
+function setTab(t){TAB=t;const g=gOf(t);["1","2","3"].forEach(k=>$("#gd"+k).style.display=k==g?"":"none");$$("#gdsw button").forEach(b=>b.classList.toggle("on",b.dataset.g==g));
+ $$("#tabs button,#tabs2 button,#tabs3 button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));ALL.forEach(id=>$("#"+id).style.display=id==t?"":"none");
+ const tb=$(`#tabs button[data-t=${t}],#tabs2 button[data-t=${t}],#tabs3 button[data-t=${t}]`);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"center"});
+ $("#tfbox").style.display=t=="tq"||t=="pc"?"":"none";saveURL();draw()}
 function saveURL(){history.replaceState(null,"","#"+TAB+"&k="+TF+"&r="+RG+(TAB=="sk"?"&e="+EV:""))}
 
 /* ================= GIẢ ĐỊNH 2 ================= */
@@ -412,6 +445,75 @@ function drawCharts2(){
    chart($("#c-ev-flow"),{x,series:[{n:"Dòng ròng vào sàn",v:o.netflow_cum,c:"var(--acc2)"},...(o.whale_cum?[{n:"Δ ví ≥ 1.000",v:o.whale_cum,c:"var(--good)"}]:[])],vlines:[{i:i0}],hlines:[{y:0}],fmt:v=>nf(v,0),tf:"R",xlab:xl,h:220})}
   else $("#ev-note").innerHTML+=` <span class="mut">Sự kiện này trước ${dmy(K2.meta.tu_onchain)} nên không có số liệu ví lớn / CDD.</span>`;
   const e0=SK.find(x=>x.nhom=="ban");chart($("#c-car-gop"),{x:rel(e0.ngay_rel),series:[{n:"CAR trung bình",v:K2.gop.car_path,c:"var(--bad)",w:2.2},...SK.filter(x=>x.nhom=="ban").map(x=>({n:x.nhan,v:x.car_path,c:"var(--mut)",w:1}))],vlines:[{i:e0.ngay_rel.indexOf(0)}],hlines:[{y:0}],fmt:v=>pcs(v),tf:"R",xlab:xl,h:260})}}
+/* ================= GIẢ ĐỊNH 3 ================= */
+const K3=KQ3;
+const CS3={truoc:"−5 → −1",n1:"0 → +1",n5:"0 → +5",n20:"0 → +20"};
+function grTable(rows){return`<tr><th class="l">Biến X</th><th class="hide-sm">Giai đoạn</th><th>n tuần</th><th>p trễ</th><th>X → giá: p</th><th>sau winsorize</th><th>ρ Spearman (p)</th><th>giá → X: p</th><th>sau winsorize</th></tr>`+rows.map(g=>`<tr><td class="l">${g.ten}</td><td class="hide-sm">${dmy(g.tu)} – ${dmy(g.den)}</td><td>${g.n}</td><td>${g.p}</td><td${sig(g.x_r.p)}>${fp(g.x_r.p)}</td><td${sig(g.x_r.p_winsor)}>${fp(g.x_r.p_winsor)}</td><td>${nf(g.x_r.rho,2)} (${fp(g.x_r.p_rho)})</td><td${sig(g.r_x.p)}>${fp(g.r_x.p)}</td><td${sig(g.r_x.p_winsor)}>${fp(g.r_x.p_winsor)}</td></tr>`).join("")}
+function renderStatic3(){
+ if(!K3){$("#gd3").innerHTML='<div class="card">Chưa có kết quả Giả định 3 (chạy <code>phan_tich_gd3.py</code>).</div>';return}
+ const A=K3.lai_suat,B=K3.cca,C=K3.granger,D=K3.thao_tung,cu=B.ket_qua.cung_tuan,dt=B.ket_qua.dan_truoc,BX=B.bien_x,BY=B.bien_y;
+ const tA=A.tong.tat_ca,robust=C.filter(g=>g.x_r.p<.05&&g.x_r.p_winsor<.05),frag=C.filter(g=>g.x_r.p<.05&&!(g.x_r.p_winsor<.05)),rev=C.filter(g=>g.r_x.p<.05||g.r_x.p_winsor<.05);
+ const topX=j=>BX.map((b,i)=>[b.ten,cu.tai_x[i][j]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2),topY=j=>BY.map((b,i)=>[b.ten,cu.tai_y[i][j]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,1);
+ const fm=([t,v])=>`${t} (${pfx(v)})`;
+ $("#asof3").innerHTML=`Dữ liệu đến <b>${dmy(K3.meta.den)}</b>. Lãi suất Fed, repo ngược: NY Fed; TGA, lợi suất trái phiếu: Bộ Tài chính Mỹ; tài sản Fed, M2: ALFRED (Fed St. Louis); stablecoin: DefiLlama; ETF, funding: BGeometrics; Nasdaq, DXY: Yahoo Finance.`;
+ const E=D.etf,T=D.tether,F=D.funding;
+ $("#ov3").innerHTML=[
+  [tA.n20.p<.05||tA.n5.p<.05?"good":"bad","(A) Lãi suất Fed",tA.n5.p<.05||tA.n20.p<.05?"Có phản ứng":"BTC không phản ứng rõ",`${tA.n} lần Fed đổi lãi suất (${A.tong.tang.n} tăng, ${A.tong.giam.n} giảm). CAR trung bình 0 → +5 ngày: ${pcs(tA.n5.tb)} (p = ${fp(tA.n5.p)}); 0 → +20: ${pcs(tA.n20.tb)} (p = ${fp(tA.n20.p)}). Tăng và giảm không khác nhau (p = ${fp(A.hieu.n20.p)}).`],
+  [dt.bartlett[0].p<.05?"good":"warn","(B) Dòng tiền vĩ mô",`Cùng chiều, không dẫn trước`,`Cùng tuần: ρ<sub>1</sub> = ${nf(cu.rho[0],2)} (p ${fp(cu.bartlett[0].p)}), chủ yếu do ${topX(0).map(fm).join(" và ")}. Vĩ mô tuần trước với crypto tuần này: ρ<sub>1</sub> = ${nf(dt.rho[0],2)} (p = ${fp(dt.bartlett[0].p)}).`],
+  [robust.length?"good":"bad","(C) Dẫn trước lợi suất?",robust.length?robust.map(g=>g.ten).join(", "):"Không biến vĩ mô nào",`Trong ${C.length} biến (thanh khoản Fed, lãi suất, lợi suất, USD, stablecoin, ETF, funding), ${robust.length?robust.length+" biến dẫn trước vững":"không biến nào dẫn trước lợi suất BTC một cách vững"}${frag.length?"; "+frag.map(g=>g.ten).join(", ")+" có p < 0,05 nhưng không vững":""}.`],
+  ["warn","(D) Tổ chức lớn","Đi theo giá nhiều hơn dẫn giá",`${T?`Tether in tiền sau khi giá <i>tăng</i> (${pcs(T.truoc.tb)} 3 ngày trước), không thấy “bơm” sau đó. `:""}${E?`ETF: giá → dòng ETF (F = ${nf(E.r_etf.F,1)}) mạnh hơn dòng ETF → giá (F = ${nf(E.etf_r.F,1)}).`:""}`]
+ ].map(([c,l,v,e])=>`<div class="card ov ${c}"><div class="lab">${l}</div><div class="val">${v}</div><div class="exp">${e}</div></div>`).join("");
+ $("#verdict3").innerHTML=`<b>Kết luận chính:</b> BTC <b>chuyển động cùng</b> thị trường rủi ro trong cùng tuần (đi cùng Nasdaq, ngược chiều đồng USD). Nhưng lãi suất, thanh khoản Fed và stablecoin <b>không báo trước</b> được lợi suất tuần sau, và giá cũng không phản ứng bất thường quanh các quyết định lãi suất (thị trường đã định giá trước). Với các “tổ chức lớn”: không thấy dấu vết Tether bơm giá; dòng tiền ETF chủ yếu <b>đi theo</b> giá. Vậy ở dữ liệu tuần, giả định “vĩ mô / tổ chức dẫn dắt chu kỳ” chỉ được ủng hộ ở dạng <i>đồng chuyển động</i>, không phải <i>dẫn trước</i>. Tác động của vĩ mô (nếu có) có thể nằm ở tần suất thấp hơn (quý, năm) mà vài năm dữ liệu chưa đủ để kiểm định.`;
+ /* (A) */
+ $("#ls-note").innerHTML=`Ngày 0 = ngày FOMC công bố (ngày trước ngày lãi suất mới có hiệu lực theo NY Fed). Mô hình điều chỉnh theo trung bình: <span class="m">AR<sub>t</sub> = r<sub>t</sub> − r̄</span>, r̄ là lợi suất trung bình trên cửa sổ [−180, −31]. Kiểm định t theo mẫu các sự kiện (mỗi sự kiện là một quan sát). Cột “Nasdaq” để so: cùng cách tính cho Nasdaq.`;
+ const rowA=(t,g)=>`<tr><td class="l">${t} (n = ${g.n})</td>${Object.keys(CS3).map(k=>`<td${sig(g[k].p)}>${pcs(g[k].tb)}<br><span class="mut" style="font-size:11.5px">p ${fp(g[k].p)} · ${g[k].duong}/${g.n} dương</span></td><td class="hide-sm mut">${pcs(g[k].tb_ndq)}</td>`).join("")}</tr>`;
+ $("#t-ls").innerHTML=`<tr><th class="l">Nhóm</th>${Object.values(CS3).map(v=>`<th>BTC ${v}</th><th class="hide-sm">Nasdaq</th>`).join("")}</tr>`+rowA("Tăng lãi suất",A.tong.tang)+rowA("Giảm lãi suất",A.tong.giam)+rowA("Tất cả",A.tong.tat_ca)+`<tr><td class="l">Hiệu tăng − giảm (Welch)</td>${Object.keys(CS3).map(k=>`<td${sig(A.hieu[k].p)}>${pcs(A.hieu[k].hieu)}<br><span class="mut" style="font-size:11.5px">p ${fp(A.hieu[k].p)}</span></td><td class="hide-sm"></td>`).join("")}</tr>`;
+ $("#say-ls").innerHTML=`<b>Cách đọc:</b> không cửa sổ nào có CAR trung bình khác 0 ở mức 5%, và số sự kiện có CAR dương gần một nửa. Lý do hợp lý nhất: các quyết định của Fed hầu như luôn được thị trường dự đoán trước qua hợp đồng tương lai lãi suất, nên tại ngày công bố không còn “bất ngờ” để giá phản ứng. Muốn tách phần bất ngờ cần dữ liệu hợp đồng tương lai lãi suất Fed (không có miễn phí); khi đó có thể làm lại theo cách của Kuttner (2001).`;
+ $("#t-ls-ds").innerHTML=`<tr><th class="l">Ngày công bố</th><th>Thay đổi (điểm cơ bản)</th><th>Biên trên mới</th>${Object.values(CS3).map(v=>`<th>CAR ${v}</th>`).join("")}<th class="hide-sm">Nasdaq 0 → +5</th></tr>`+A.su_kien.map(e=>`<tr><td class="l"><span style="color:${e.loai=="tang"?"var(--bad)":"var(--good)"}">●</span> ${dmy(e.ngay)}${e.khan_cap?' <span class="mut">(khẩn cấp)</span>':""}</td><td>${e.thay_doi>0?"+":""}${e.thay_doi}</td><td>${nf(e.muc_moi,2)}%</td>${Object.keys(CS3).map(k=>`<td${Math.abs(e[k].t)>1.96?' style="font-weight:700"':""}>${pcs(e[k].car)}</td>`).join("")}<td class="hide-sm mut">${pcs(e.n5.ndq)}</td></tr>`).join("");
+ /* (B) */
+ const ccT=(k,ten)=>{const v=B.ket_qua[k];return`<div><h3>${ten}</h3><div class="note">n = ${v.n} tuần, ${dmy(v.tu)} – ${dmy(v.den)}</div><div class="tw"><table><tr><th class="l">Cặp k</th><th>ρ<sub>k</sub></th><th>Bartlett χ² (bậc tự do)</th><th>p</th></tr>${v.rho.map((r_,j)=>`<tr><td class="l">${j+1}</td><td><b>${nf(r_,3)}</b></td><td>${nf(v.bartlett[j].chi2,1)} (${v.bartlett[j].df})</td><td${sig(v.bartlett[j].p)}>${fp(v.bartlett[j].p)}</td></tr>`).join("")}<tr><td class="l mut" colspan="4">p hoán vị (dịch vòng khối 13 tuần) cho ρ<sub>1</sub>: ${fp(v.p_hv_rho1)}</td></tr></table></div>
+  <h3>Tải chính tắc: corr(biến, U<sub>k</sub>) và corr(biến, V<sub>k</sub>)</h3><div class="tw"><table><tr><th class="l">Biến</th>${v.rho.map((_,j)=>`<th>k = ${j+1}</th>`).join("")}</tr>${BX.map((b,i)=>`<tr><td class="l">X: ${b.ten}</td>${v.tai_x[i].map(x=>heat(x)).join("")}</tr>`).join("")}${BY.map((b,i)=>`<tr><td class="l">Y: ${b.ten}</td>${v.tai_y[i].map(x=>heat(x)).join("")}</tr>`).join("")}</table></div></div>`};
+ $("#cc-grid").innerHTML=ccT("cung_tuan","Cùng tuần: X<sub>t</sub> với Y<sub>t</sub>")+ccT("dan_truoc","Dẫn trước: X<sub>t−1</sub> với Y<sub>t</sub>");
+ $("#say-cc").innerHTML=`<b>Cặp thứ nhất cùng tuần</b> (ρ<sub>1</sub> = ${nf(cu.rho[0],2)}): phía vĩ mô chủ yếu là ${topX(0).map(fm).join(", ")}; phía crypto là ${topY(0).map(fm).join(", ")}. Nghĩa là: tuần Nasdaq tăng và USD yếu thì BTC tăng, BTC hành xử như một tài sản rủi ro. ${cu.bartlett[1].p<.05?`<b>Cặp thứ hai</b> (ρ<sub>2</sub> = ${nf(cu.rho[1],2)}, p = ${fp(cu.bartlett[1].p)}) nối ${topX(1).map(fm).join(", ")} với ${topY(1).map(fm).join(", ")}. `:""}<b>Khi cho vĩ mô đi trước một tuần</b>, mọi ρ<sub>k</sub> gần 0 và không có ý nghĩa (p = ${fp(dt.bartlett[0].p)}): thông tin vĩ mô đã được phản ánh vào giá ngay trong tuần, không để lại khả năng dự báo. ${Math.abs(cu.tai_x[0][0])<.3?`Thanh khoản ròng của Fed không tải vào cặp thứ nhất (${pfx(cu.tai_x[0][0])}): nó không phải kênh chính đi cùng giá BTC theo tuần; nó chỉ xuất hiện ở cặp thứ hai, cùng với cung stablecoin.`:""}`;
+ const vn=[...BX,...BY];
+ $("#t-cc-R").innerHTML=`<tr><th></th>${vn.map((_,j)=>`<th>${j<BX.length?"X":"Y"}<sub>${j<BX.length?j+1:j-BX.length+1}</sub></th>`).join("")}</tr>`+cu.R.map((row,i)=>`<tr><td class="l"><b>${i<BX.length?"X":"Y"}<sub>${i<BX.length?i+1:i-BX.length+1}</sub></b> <span class="hide-sm">${vn[i].ten}</span></td>${row.map(v=>heat(v)).join("")}</tr>`).join("");
+ /* (C) */
+ $("#t-gr3").innerHTML=grTable(C);
+ $("#say-gr3").innerHTML=`${robust.length?"Dẫn trước vững: "+robust.map(g=>g.ten).join(", ")+". ":"Không biến nào dẫn trước lợi suất BTC một cách vững. "}${frag.length?frag.map(g=>`${g.ten}: p = ${fp(g.x_r.p)} nhưng sau winsorize p = ${fp(g.x_r.p_winsor)}`).join("; ")+". ":""}${rev.length?"Chiều ngược lại (giá → X) có ý nghĩa với: "+rev.map(g=>`${g.ten} (p = ${fp(Math.min(g.r_x.p,g.r_x.p_winsor??1))})`).join(", ")+": giá tăng kéo theo đòn bẩy và tiền vào stablecoin, tức là các biến “dòng tiền” này phản ứng theo giá. ":""}Với ${C.length*2} kiểm định, ngưỡng Bonferroni là ${nf(.05/(C.length*2),4)}.`;
+ /* (D) */
+ if(T){$("#tt-teth").innerHTML=`<div class="kpi"><b>${T.n_in}</b><span>ngày “in mạnh” USDT (tăng ≥ ${nf(T.nguong,2)} tỷ USD/ngày, top 5%), ${dmy(T.tu)} – ${dmy(T.den)}</span></div><div class="kpi"><b>${pcs(T.truoc.tb)}</b><span>lợi suất BTC 3 ngày <i>trước</i> khi in (mọi ngày: ${pcs(T.truoc.tb_moi_ngay)})</span></div><div class="kpi"><b>${pcs(T.sau.tb)}</b><span>lợi suất BTC 7 ngày <i>sau</i> khi in (mọi ngày: ${pcs(T.sau.tb_moi_ngay)}; p một phía = ${fp(T.sau.p)})</span></div>`;
+  $("#say-teth").innerHTML=`Griffin & Shams (2020, <i>Journal of Finance</i>, “Is Bitcoin Really Untethered?”) thấy trong giai đoạn 2017–2018: USDT được in ra sau khi giá giảm, rồi giá tăng, phù hợp với việc dùng USDT mới in để đỡ giá. Nếu cơ chế đó còn hoạt động, ta phải thấy lợi suất trước khi in <i>âm</i> và sau khi in <i>dương bất thường</i>. Dữ liệu ${T.tu.slice(0,4)}–${T.den.slice(0,4)} cho kết quả ngược lại: USDT được in sau khi giá đã <b>tăng</b> (${pcs(T.truoc.tb)} so với ${pcs(T.truoc.tb_moi_ngay)} thường ngày), và 7 ngày sau giá không tăng hơn bình thường (khoảng 95% của trung bình ngẫu nhiên: ${pcs(T.phan_bo_sau[0])} đến ${pcs(T.phan_bo_sau[2])}). Mẫu hình phù hợp với “cầu tăng thì in thêm” hơn là “in để bơm giá”. p được tính bằng cách rút ngẫu nhiên ${nf(K3.meta.n_hv)} lần cùng số ngày.`}
+ if(E){$("#tt-etf").innerHTML=`<div class="kpi"><b>${nf(E.cung_ngay.rho,2)}</b><span>tương quan cùng ngày giữa dòng ETF và lợi suất BTC (${E.n} phiên)</span></div><div class="kpi"><b>F = ${nf(E.r_etf.F,1)}</b><span>giá hôm trước → dòng ETF hôm sau (p ${fp(E.r_etf.p)})</span></div><div class="kpi"><b>F = ${nf(E.etf_r.F,1)}</b><span>dòng ETF hôm trước → giá hôm sau (p ${fp(E.etf_r.p)}, hệ số ${pfx(E.etf_r.he_so)}% / nghìn BTC)</span></div>`;
+  $("#say-etf").innerHTML=`Cả hai chiều đều có ý nghĩa ở dữ liệu ngày, nhưng chiều <b>giá → dòng ETF</b> mạnh hơn rõ rệt: nhà đầu tư ETF chủ yếu mua sau khi giá đã tăng (đuổi theo xu hướng). Chiều ngược lại nhỏ (mỗi nghìn BTC chảy vào ETF đi kèm lợi suất hôm sau khoảng ${pfx(E.etf_r.he_so)}%) và ở dữ liệu tuần thì mất ý nghĩa (tab C). Lưu ý: dòng ETF của một phiên được công bố sau khi phiên Mỹ đóng cửa, trùng một phần với ngày giá UTC, nên phần “cùng ngày” không tách được nhân quả.`}
+ if(F){$("#tt-fund").innerHTML=`<div class="kpi"><b>${pcs(F.fwd_cao)}</b><span>lợi suất 7 ngày sau khi funding ở top 10% (≥ ${nf(F.nguong_cao,1)}%/năm)</span></div><div class="kpi"><b>${pcs(F.fwd_thap)}</b><span>lợi suất 7 ngày sau khi funding ở đáy 10% (≤ ${nf(F.nguong_thap,1)}%/năm)</span></div><div class="kpi"><b>${fp(F.p_hai_phia)}</b><span>p của chênh lệch ${pcs(F.chenh)} (dịch vòng chuỗi funding 5.000 lần)</span></div>`;
+  $("#say-fund").innerHTML=`Nếu “cá mập” thường săn thanh lý phe đòn bẩy đông người, thì sau những ngày funding rất cao (phe mua dùng đòn bẩy quá nhiều) giá phải hay giảm, và ngược lại. Dữ liệu ${dmy(F.tu)} – ${dmy(F.den)} không cho thấy điều đó: chênh lệch lợi suất 7 ngày giữa hai nhóm chỉ ${pcs(F.chenh)}, không khác 0. Thanh lý dây chuyền vẫn xảy ra (ví dụ 10/10/2025 ở Giả định 2) nhưng không dự báo được từ funding.`}
+ $("#ng3-body").innerHTML=`<h2>Nguồn dữ liệu và phương pháp (Giả định 3)</h2>
+ <h3>Dữ liệu (thư mục <code>data/nguon/</code>, tải tự động bằng GitHub Actions)</h3><ul>
+ <li><b>Lãi suất:</b> EFFR và biên mục tiêu (NY Fed Markets API); lợi suất trái phiếu 3 tháng, 2 năm, 10 năm (Bộ Tài chính Mỹ). Ngày Fed đổi lãi suất được suy ra khi biên trên của mục tiêu thay đổi.</li>
+ <li><b>Thanh khoản ròng của Fed</b> = tổng tài sản Fed (WALCL, thứ Tư, qua ALFRED) − số dư TGA (Bộ Tài chính, Daily Treasury Statement) − repo ngược qua đêm (NY Fed). Đây là thước đo “dòng tiền USD trong hệ thống” phổ biến trong giới phân tích.</li>
+ <li><b>Stablecoin:</b> tổng cung stablecoin neo USD, USDT, USDC (DefiLlama); chỉ dùng từ 2020 vì trước đó DefiLlama chưa tính USDT phát hành trên Omni nên số liệu thấp hơn thực tế. <b>ETF, funding:</b> BGeometrics. <b>Nasdaq, DXY:</b> Yahoo Finance.</li></ul>
+ <h3>Các bước</h3><ol><li><b>(A)</b> Nghiên cứu sự kiện, mô hình điều chỉnh theo trung bình, kiểm định t theo mẫu sự kiện; so tăng với giảm bằng t Welch.</li>
+ <li><b>(B)</b> Tương quan chính tắc giữa X (5 biến vĩ mô) và Y (3 biến crypto), chuẩn hoá từng biến; kiểm định Bartlett; p hoán vị bằng dịch vòng Y theo khối 13 tuần (giữ tự tương quan). Làm hai lần: cùng tuần và X trễ một tuần.</li>
+ <li><b>(C)</b> Granger như Giả định 2.</li>
+ <li><b>(D)</b> D1: kiểm định hoán vị (rút ngẫu nhiên ngày); D2: VAR theo phiên giao dịch ETF (r<sub>BTC</sub>, dòng ETF, r<sub>Nasdaq</sub>); D3: chênh lệch lợi suất 7 ngày giữa hai đuôi funding, p bằng dịch vòng.</li></ol>
+ <h3>Hạn chế</h3><ul><li>Dữ liệu tuần có thể bỏ sót tác động chậm của vĩ mô (vài quý); phần có stablecoin (từ 2020) chỉ phủ khoảng một chu kỳ rưỡi.</li>
+ <li>“Thao túng” không đo trực tiếp được; các kiểm định chỉ tìm dấu vết đã biết. Dữ liệu sổ lệnh, ví của từng tổ chức không có miễn phí.</li>
+ <li>Không tách được phần “bất ngờ” của quyết định lãi suất.</li></ul>
+ <h3>Chạy lại</h3><div class="say"><code>python data/bai-tap-1/phan_tich_gd3.py</code></div>`;
+}
+function drawCharts3(){
+ if(!K3)return;const ch=K3.chuoi,i0=ch.gia.findIndex(v=>v!=null),idx=a=>{const b=a.find(v=>v!=null&&v>0);return a.map(v=>v==null||v<=0?null:v/b*100)};
+ const wk=d=>ch.ngay.findIndex(x=>x>=d),vl=K3.lai_suat.su_kien.filter(e=>e.ngay>=ch.ngay[0]).map(e=>({i:wk(e.ngay),c:e.loai=="tang"?"var(--bad)":"var(--good)",d:"2 3"})).filter(v=>v.i>=0);
+ if(TAB=="q3"){chart($("#c3-idx"),{x:ch.ngay,series:[{n:"BTC",v:idx(ch.gia)},{n:"Thanh khoản ròng",v:idx(ch.nl),c:"var(--good)"},{n:"Stablecoin",v:idx(ch.st),c:"var(--acc2)"}],log:true,fmt:v=>nf(v),tf:"W"});
+  const nl=ch.nl.filter(v=>v!=null);$("#say3-idx").innerHTML=`Thanh khoản ròng của Fed dao động trong khoảng ${nf(Math.min(...nl)/1e3,1)} – ${nf(Math.max(...nl)/1e3,1)} nghìn tỷ USD. Nhìn bằng mắt, đợt bơm thanh khoản 2020–2021 đi cùng đợt tăng giá lớn; nhưng từ 2022 thanh khoản gần như đi ngang trong khi BTC vẫn tăng giảm mạnh. Các kiểm định ở tab (B), (C) kiểm tra xem quan hệ này có hệ thống hay không.`;
+  chart($("#c3-ls"),{x:ch.ngay,series:[{n:"EFFR",v:ch.effr,c:"var(--ink)"},{n:"2 năm",v:ch.ls2,c:"var(--acc2)",w:1.4},{n:"10 năm",v:ch.ls10,c:"var(--c4)",w:1.4}],vlines:vl,fmt:v=>nf(v,2)+"%",tf:"W",h:260})}
+ if(TAB=="ls"){const S=K3.lai_suat.su_kien;bars2($("#c-ls"),{labels:S.map(e=>e.ngay.slice(2,7).replace("-","/")),vals:S.map(e=>e.n5.car),c:i=>S[i].loai=="tang"?"var(--bad)":"var(--good)"})}}
+/* cột có giá trị âm */
+function bars2(el,{labels,vals,c,h=260}){const W0=Math.round(el.getBoundingClientRect().width)||560,w=Math.max(280,W0),m={l:44,r:8,t:12,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b,n=vals.length;
+ const lo=Math.min(0,...vals)*1.1,hi=Math.max(0,...vals)*1.1,Y=v=>m.t+(hi-v)/(hi-lo)*ih,bw=iw/n;let s="";const st=niceStep((hi-lo)/5);
+ for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v,0)}%</text>`;
+ vals.forEach((v,i)=>{s+=`<rect x="${m.l+i*bw+bw*.15}" y="${Math.min(Y(v),Y(0))}" width="${bw*.7}" height="${Math.abs(Y(v)-Y(0))}" fill="${c(i)}" opacity=".8"><title>${labels[i]}: ${pcs(v)}</title></rect>`;if(i%Math.ceil(n/(w<560?8:16))==0)s+=`<text x="${m.l+i*bw+bw/2}" y="${h-14}" text-anchor="middle">${labels[i]}</text>`});
+ s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/>`;el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s}
 /* ---------- sáng / tối ---------- */
 const THEMES=[["","◐ Tự động"],["light","☀ Sáng"],["dark","☾ Tối"]];
 function paintTheme(){const t=document.documentElement.dataset.theme||"";$("#theme").textContent=THEMES.find(x=>x[0]==t)[1]}
@@ -419,17 +521,17 @@ $("#theme").onclick=()=>{const t=document.documentElement.dataset.theme||"",i=(T
  if(n)document.documentElement.dataset.theme=n;else delete document.documentElement.dataset.theme;try{n?localStorage.setItem("theme",n):localStorage.removeItem("theme")}catch(e){}paintTheme()};
 paintTheme();
 
-$$("#tabs button,#tabs2 button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
-$$("#gdsw button").forEach(b=>b.onclick=()=>setTab(b.dataset.g=="2"?"q2":"tq"));
+$$("#tabs button,#tabs2 button,#tabs3 button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$$("#gdsw button").forEach(b=>b.onclick=()=>setTab({1:"tq",2:"q2",3:"q3"}[b.dataset.g]));
 $$("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();setTab(a.dataset.go)});
 $$("#tf button").forEach(b=>b.onclick=()=>{TF=b.dataset.v;$$("#tf button").forEach(x=>x.classList.toggle("on",x==b));saveURL();drawCharts()});
 $$("#rg button").forEach(b=>b.onclick=()=>{RG=+b.dataset.v;$$("#rg button").forEach(x=>x.classList.toggle("on",x==b));saveURL();drawCharts()});
 (()=>{const h=location.hash.slice(1).split("&"),p=Object.fromEntries(h.slice(1).map(x=>x.split("=")));
  if(p.k&&"WM".includes(p.k)){TF=p.k;$$("#tf button").forEach(x=>x.classList.toggle("on",x.dataset.v==TF))}
  if(p.r!=null&&["0","1","3","5","10"].includes(p.r)){RG=+p.r;$$("#rg button").forEach(x=>x.classList.toggle("on",x.dataset.v==p.r))}
- TAB=[...TABS1,...TABS2].includes(h[0])?h[0]:"tq";if(p.e)EV=p.e})();
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>TABS2.includes(TAB)?drawCharts2():drawCharts(),200)});
-renderStatic();renderStatic2();setTab(TAB);
+ TAB=ALL.includes(h[0])?h[0]:"tq";if(p.e)EV=p.e})();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,200)});
+renderStatic();renderStatic2();renderStatic3();setTab(TAB);
 </script>
 </body>
 </html>
