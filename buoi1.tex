@@ -1,6 +1,6 @@
 \section{Buổi 1: Giới thiệu môn học}
 
-\emph{Ngày học: 10/12/2026. Nội dung chép từ bảng; các chỗ chưa đọc rõ
+\emph{Ngày học: 10/12/2026. Nội dung chép từ bảng và vở; các chỗ sửa hoặc chưa rõ
 được đánh dấu trong hộp màu cam.}
 
 %====================================================================
@@ -72,121 +72,187 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
 
 \textbf{Các nội dung chính của môn học:}
 \begin{enumerate}[label=(\roman*)]
+%--------------------------------------------------------------------
   \item \textbf{Các đặc trưng của $\vect{X}$:}
         $\E(\vect{X})=\vect{\mu}$, \quad $\Var(\vect{X})=\Sigma_{k\times k}$.
+%--------------------------------------------------------------------
   \item \textbf{Phân phối chuẩn nhiều chiều:}
         $\vect{X}\sim\Nm[k]{\vect{\mu}}{\Sigma}$, \quad $\vect{X}\in\R^k$.\\
-        Đặc điểm và cách ph\dots
-  \item \textbf{Sử dụng đặc trưng của ma trận:}
+        Đặc điểm và cách phát hiện.
+%--------------------------------------------------------------------
+  \item \textbf{Sử dụng đặc trưng của ma trận.}
+
+        \begin{center}
+        \begin{tikzpicture}[>=stealth,scale=0.8]
+          % Hình 1: một chiều
+          \draw[->] (-0.3,0) -- (4,0) node[below] {$\R$} node[above] {$X_1$};
+          \draw[->] (0,-0.8) -- (0,1.2) node[left] {$X_2$};
+          \fill (1.6,0) circle (1.5pt) node[below] {$\E X$};
+          \draw (1.1,0.15) -- (1.1,-0.15) (2.1,0.15) -- (2.1,-0.15);
+          \draw[->] (1.6,0) -- (1.9,0.6) node[above] {$\delta X$};
+        \end{tikzpicture}
+        \hspace{1cm}
+        \begin{tikzpicture}[>=stealth,scale=0.8]
+          % Hình 2: VD hai chiều
+          \draw[->] (-0.3,0) -- (4,0) node[below] {$X_1$};
+          \draw[->] (0,-0.3) -- (0,2.6) node[left] {$X_2$};
+          \draw[dashed] (0,1.8) node[left] {$\E X_2$} -- (2.2,1.8) -- (2.2,0) node[below] {$\E X_1$};
+          \fill (2.2,1.8) circle (1.5pt) node[above right] {$\E\vect{X}$};
+          \node at (2,-0.9) {\small VD: $\vect{X}=(X_1,X_2)\T$};
+        \end{tikzpicture}
+        \hspace{1cm}
+        \begin{tikzpicture}[>=stealth,scale=0.8]
+          % Hình 3: VD trục nghiêng góc alpha
+          \draw[->] (-0.3,0) -- (3.5,0);
+          \draw[->] (0,0) -- (1.6,2.6);
+          \draw (0.6,0) arc (0:58:0.6);
+          \node at (0.85,0.3) {$\alpha$};
+          \node at (1.6,-0.9) {\small VD};
+        \end{tikzpicture}
+        \end{center}
+
+        $\Rightarrow$ Chiếu $\perp$ hay chiếu theo trục có góc $\alpha$
+        $\Rightarrow$ dữ liệu không thay đổi.
+
+        $\Rightarrow$ Sử dụng đặc trưng của ma trận:
         \begin{itemize}[nosep]
-          \item hạng (rank);
-          \item vectơ riêng, trị riêng;
-          \item vết ma trận.
+          \item hạng (rank) $=$ vectơ riêng;
+          \item vectơ riêng, trị riêng: $A\vect{x}=\lambda\vect{x}$;
+          \item vết của ma trận $\langle$tập các giá trị riêng$\rangle$.
         \end{itemize}
-        $\Rightarrow$ Phân tích thành phần chính và phân tích nhân tố:
+        $\Rightarrow$ \textbf{Phân tích thành phần chính} và ưu/nhược điểm:
         \[
         \vect{X}=\begin{pmatrix}X_1\\ \vdots\\ X_k\end{pmatrix}
         \ \Longrightarrow\
-        PC=\begin{pmatrix}PC_1\\ \vdots\\ PC_m\end{pmatrix}.
+        PC=\begin{pmatrix}PC_1\\ \vdots\\ PC_m\end{pmatrix},\qquad m\ll k,
         \]
+        \[
+        PC_j=\vect{e}_j\T\vect{X}=\ell_{j1}X_1+\dots+\ell_{jk}X_k,
+        \qquad PC_j=g(\vect{X})+\delta .
+        \]
+        $m$ thành phần của vectơ mới độc lập với nhau.
+%--------------------------------------------------------------------
   \item \textbf{Phân tích nhân tố:}
         \[
         \vect{X}=\begin{pmatrix}X_1\\ \vdots\\ X_k\end{pmatrix}
         \ \Longrightarrow\
         \vect{F}=\begin{pmatrix}F_1\\ \vdots\\ F_\ell\end{pmatrix}
-        \ \text{sao cho}\qquad \ell\le m,
+        \qquad (\ell\ll m)
         \]
-        với $i=\overline{1,k}$:
+        sao cho với $i=\overline{1,k}$:
         \[
         \begin{aligned}
-        X_i &= L_i\,\vect{F}+\delta_i
-             = L_{i1}F_1+\dots+L_{i\ell}F_\ell+\delta_i,\\
-        X_i &= g(\vect{F})+\delta_i .
+        X_i &= L_i\,\vect{F},\\
+        X_i &= g(\vect{F})+\delta_i = L_{i1}F_1+\dots+L_{i\ell}F_\ell+\delta_i .
         \end{aligned}
         \]
-        Ngoài ra: $\vect{X}=\E\vect{X}+\vect{\varepsilon}$, \quad
-        $\vect{\varepsilon}\sim N\big(\vect{0},\Var(\vect{X})\big)$.
 
-        \textit{Sơ đồ trên bảng (vẽ lại phỏng theo bảng):}
+        \textit{Sơ đồ (SEM):}
         \begin{center}
         \begin{tikzpicture}[>=stealth,
             bx/.style={draw,rectangle,minimum width=9mm,minimum height=6mm},
             el/.style={draw,ellipse,minimum width=12mm,minimum height=7mm}]
-          \node[bx] (pc1) at (1.8,3.2) {$PC_1$};
+          \node[bx,thick] (pc1) at (1.8,3.2) {$PC_1$};
           \node     at (3.6,3.2) {$\dots$};
-          \node[bx] (pcm) at (5.4,3.2) {$PC_m$};
+          \node[bx,thick] (pc2) at (5.4,3.2) {$PC_2$};
           \node[draw,circle] (e1) at (-0.6,2.6) {$\varepsilon_1$};
           \node[bx] (x1) at (0.6,1.6) {$X_1$};
           \node[bx] (x2) at (2.6,1.6) {$X_2$};
           \node     at (4.0,1.6) {$\dots$};
           \node[bx] (xk) at (5.4,1.6) {$X_k$};
           \node[el] (f1) at (1.2,0) {$F_1$};
+          \node     at (3.0,0) {$\dots\dots$};
           \node[el] (fl) at (4.8,0) {$F_\ell$};
-          \node[el] (f2) at (3.0,-1.3) {$F_2$};
+          \node[el] (f2) at (3.0,-1.4) {$F_2$};
           \draw[->] (e1) -- (x1);
-          \draw[->] (pc1) -- (x1);
-          \draw[->] (pc1) -- (x2);
-          \draw[->] (pc1) -- (xk);
+          \draw[->] (x1) -- (pc1);
+          \draw[->] (x2) -- (pc1);
+          \draw[->] (xk) -- (pc1);
           \draw[->] (f1) -- (x1);
-          \draw[->] (f1) -- (x2);
+          \draw[->,red] (f1) -- (x2);
           \draw[->] (fl) -- (x1);
           \draw[->] (fl) -- (xk);
-          \draw[->,dashed] (f1) -- (fl);
+          \draw[->] (f1) to[bend right=15] (fl);
+          \draw[->] (fl) to[bend left=20] (f2);
           \draw[->] (f2) to[bend left=20] (f1);
-          \draw[->] (f2) to[bend right=20] (fl);
         \end{tikzpicture}
         \end{center}
-  \item \textbf{Phân lớp dữ liệu $D$ của $\vect{X}=(X_1,\dots,X_k)\T$.}
-        Hình trên bảng: histogram của dữ liệu, và hàm mật độ $f(x)$ có hai đỉnh
-        (hai lớp).
+        \emph{Phân biệt 2 phương pháp} (phân tích thành phần chính và phân tích nhân tố).
+
+        Ngoài ra: $\vect{X}=\E\vect{X}+\vect{\varepsilon}$, \quad
+        $\vect{\varepsilon}\sim N\big(\vect{0},\Var(\vect{X})\big)$.
+%--------------------------------------------------------------------
+  \item \textbf{Phân lớp dữ liệu $D$ của $\vect{X}=(X_1,\dots,X_k)\T$} \ (\emph{tự học}).
         \begin{center}
         \begin{tikzpicture}
-          \begin{axis}[width=0.45\linewidth,height=4cm,axis lines=left,
-              xtick=\empty,ytick=\empty,ymin=0,xlabel={$x$},
-              title={\small Histogram của dữ liệu}]
-            \addplot[ybar interval,fill=blue!15,draw=blue!60!black]
-              coordinates {(-3,0.03)(-2.5,0.08)(-2,0.18)(-1.5,0.30)(-1,0.26)
-                           (-0.5,0.14)(0,0.12)(0.5,0.22)(1,0.32)(1.5,0.24)
-                           (2,0.12)(2.5,0.05)(3,0.05)};
+          \begin{axis}[width=0.42\linewidth,height=4cm,axis lines=left,
+              xtick=\empty,ytick=\empty,ymin=0,xlabel={$x$}]
+            \addplot[ybar interval,fill=blue!10,draw=black]
+              coordinates {(-2,0.12)(-1.5,0.33)(-1,0.40)(0,0.24)(0.5,0.13)(1,0.07)(1.5,0.07)};
+            \addplot[thick,domain=-2.5:2.5,samples=80]
+              {0.38*exp(-(x+0.6)^2/(2*0.55))};
           \end{axis}
-        \end{tikzpicture}\hfill
+        \end{tikzpicture}%
+        \raisebox{1.5cm}{$\xrightarrow[\text{có thể sẽ như}]{\text{zoom}}$}%
         \begin{tikzpicture}
-          \begin{axis}[width=0.45\linewidth,height=4cm,axis lines=left,
-              xtick=\empty,ytick=\empty,ymin=0,ymax=0.38,xlabel={$x$},
-              title={\small Hàm mật độ $f(x)$}]
-            \addplot[thick,domain=-4:4,samples=120]
-              {0.5*exp(-(x+1.3)^2/(2*0.45))/sqrt(2*pi*0.45)
-              +0.5*exp(-(x-1.3)^2/(2*0.45))/sqrt(2*pi*0.45)};
-            \draw[dashed] (axis cs:-1.3,0) -- (axis cs:-1.3,0.30);
-            \draw[dashed] (axis cs:1.3,0) -- (axis cs:1.3,0.30);
+          \begin{axis}[width=0.42\linewidth,height=4cm,axis lines=left,
+              xtick={-1.2,0,1.3},xticklabels={$D_2$,$D_3$,$D_1$},
+              ytick=\empty,ymin=0,ymax=0.45,xlabel={$x$}]
+            \addplot[thick,domain=-3.5:3.5,samples=120]
+              {0.42*exp(-(x+1.2)^2/(2*0.5))/sqrt(2*pi*0.5)
+              +0.58*exp(-(x-1.3)^2/(2*0.45))/sqrt(2*pi*0.45)};
+            \draw[dashed] (axis cs:-1.2,0) -- (axis cs:-1.2,0.25);
+            \draw[dashed] (axis cs:0,0) -- (axis cs:0,0.12);
+            \draw[dashed] (axis cs:1.3,0) -- (axis cs:1.3,0.36);
           \end{axis}
         \end{tikzpicture}
         \end{center}
+
+        \textbf{Mục đích:}
+        \begin{itemize}[nosep]
+          \item Để việc học trên dữ liệu là chính xác.
+          \item Để việc xác định mô hình là phù hợp.
+          \item Để xây dựng hàm likelihood.
+          \item Chia dữ liệu (làm nhiều lần để lấy $\beta$):
+                \[
+                D=D_{\text{học}}\cup D_{\text{thử}},\qquad
+                \underbrace{D_{\text{học}}}_{\hat g}\cap\underbrace{D_{\text{thử}}}_{\hat y}=\varnothing,
+                \]
+                \[
+                Y=g(\vect{X})+\varepsilon,\qquad
+                \bar Y-\varepsilon<\hat y<\bar Y+\varepsilon
+                \ \longrightarrow\ \text{khoảng tin cậy } \beta .
+                \]
+        \end{itemize}
+        $\to$ Phân phối của $\vect{X}, Y$ trên tập học phải giống trên tập thử.
+%--------------------------------------------------------------------
+  \item \textbf{Một số mô hình thống kê nhiều chiều:}
+        \[
+        Y=g(\vect{X})+\varepsilon=\E(Y)+\varepsilon .
+        \]
+        Dữ liệu $D$:
+        \begin{center}
+        \begin{tabular}{c|cccc|c}
+        $Y$ & $X_1$ & $X_2$ & $\dots$ & $X_k$ & \\ \hline
+        $y_1$ & $x_{11}$ & $x_{12}$ & $\dots$ & $x_{1k}$ & \\
+        $\vdots$ & $\vdots$ & $\vdots$ & & $\vdots$ & \\
+        $y_n$ & $x_{n1}$ & $x_{n2}$ & $\dots$ & $x_{nk}$ & \\ \hline
+        $y_{n+1}$ & $x_{n+1,1}$ & $x_{n+1,2}$ & $\dots$ & $x_{n+1,k}$ & $\hat y_{n+1}$\\
+        $y_N$ & $x_{N1}$ & $x_{N2}$ & $\dots$ & $x_{Nk}$ & $\hat y_N$
+        \end{tabular}
+        \end{center}
+        \[
+        \Rightarrow\ g(\vect{X})=\E(Y\mid\vect{X}),\quad
+        \text{khi đó }\Var\ \sigma_\varepsilon^2 \text{ là nhỏ nhất},\qquad
+        \varepsilon\sim N(0,\sigma_\varepsilon^2).
+        \]
+        $Y$ là biến gắn nhãn, nhận giá trị trong $\{1,\dots,K\}$:
+        \begin{itemize}[nosep]
+          \item $K=2$: $Y\sim B(1,p)$;
+          \item $K>2$: $Y\sim P(K;p_1,\dots,p_K)$ $\to$ phân phối đa thức
+                $\hookrightarrow$ hồi quy logistic.
+        \end{itemize}
 \end{enumerate}
-
-\subsubsection*{Mục đích}
-
-\begin{itemize}
-  \item Để việc \emph{học} trên dữ liệu là ``chính xác'' $\longrightarrow$ xác định mô hình là ``phù hợp''.
-  \item Để xây dựng hàm likelihood.
-\end{itemize}
-
-\textbf{Chia dữ liệu} thành phần học và phần thử, không giao nhau:
-\[
-D=D_{\text{học}}\cup D_{\text{thử}},\qquad
-\varnothing=D_{\text{học}}\cap D_{\text{thử}}.
-\]
-\[
-\begin{array}{ccc}
-D_{\text{học}} & & D_{\text{thử}}\\
-\downarrow & & \downarrow\\
-\hat{y} & & \hat{y}
-\end{array}
-\]
-Làm nhiều lần để lấy
-\[
-\bar{Y}-\varepsilon<\hat{y}<\bar{Y}+\varepsilon \qquad (\beta).
-\]
 
 \begin{dexuat}[title={Đề xuất bổ sung: ứng dụng của hạng, vectơ riêng, vết ma trận}]
 Cả ba công cụ áp dụng cho ma trận hiệp phương sai $\Sigma=\Var(\vect{X})$
@@ -246,12 +312,23 @@ với các cột $\vect{e}_1,\dots,\vect{e}_k$ của $P$ là các vectơ riêng 
 \end{itemize}
 \end{dexuat}
 
-\begin{dexuat}[title={Chưa đọc rõ}]
-Ở mục (iv), ô thứ hai trên cùng của sơ đồ không đọc rõ chỉ số, tạm ghi là $PC_m$;
-hướng các mũi tên giữa $F_1$, $F_2$, $F_\ell$ vẽ theo ảnh, cần đối chiếu vở.
-Hai hình ở mục (v) chỉ minh hoạ dáng hình trên bảng, không phải số liệu thật.
-Ở phần Mục đích: bảng ghi vế trái là ``$\bar{Y}+\varepsilon$'', đã sửa thành
-$\bar{Y}-\varepsilon$ để bất đẳng thức có nghĩa; ký hiệu $\beta$ ghi bên dưới không có
-chú thích (có thể là mức xác suất), cần đối chiếu vở.
-Ở mục (ii), dòng ``Đặc điểm và cách ph\dots'' bị che trong ảnh chụp bảng, cần bổ sung từ vở.
+\begin{dexuat}[title={Ghi chú đối chiếu vở và bảng}]
+\begin{itemize}[nosep]
+  \item Mục (iii): vở ghi ``hạng: rank $=$ vectơ riêng''. Có lẽ ý là hạng bằng số vectơ riêng
+        ứng với trị riêng khác $0$; giữ nguyên như vở.
+  \item Mục (iii): vở ghi vết ma trận là ``tập các giá trị riêng''. Chính xác hơn:
+        vết bằng \emph{tổng} các trị riêng, $\tr A=\sum_j\lambda_j$.
+  \item Mục (iii): vở ghi $PC_j=e_j\vect{X}$; ở đây viết $\vect{e}_j\T\vect{X}$
+        ($\vect{e}_j$ là vectơ riêng, vectơ cột).
+  \item Mục (iii): ``$m$ thành phần của vectơ mới độc lập với nhau'': các thành phần chính
+        luôn \emph{không tương quan}; chúng độc lập khi $\vect{X}$ có phân phối chuẩn.
+  \item Mục (iv): vở ghi dòng sau thiếu $+\delta_i$ ở vế phải; đã thêm vào cho khớp vế trái.
+        Ô thứ hai trên cùng của sơ đồ cả bảng và vở đều ghi $PC_2$.
+  \item Mục (v): hai hình chỉ minh hoạ dáng hình trong vở, không phải số liệu thật.
+  \item Phần Mục đích: cả bảng và vở ghi vế trái là ``$\bar Y+\varepsilon$''; đã sửa thành
+        $\bar Y-\varepsilon$ để bất đẳng thức có nghĩa.
+  \item Mục (vi): vở viết phương sai sai số là $\delta_\varepsilon^2$; ở đây viết
+        $\sigma_\varepsilon^2$ theo ký hiệu thông dụng. Vở ghi $Y=g(\vect{X})+\varepsilon=\E(Y)+\varepsilon$;
+        theo dòng $g(\vect{X})=\E(Y\mid\vect{X})$ ngay dưới thì nên hiểu là $\E(Y\mid\vect{X})+\varepsilon$.
+\end{itemize}
 \end{dexuat}
