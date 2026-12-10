@@ -28,14 +28,22 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     cols = []
     for sid in CHUOI:
-        for i in range(4):
-            r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid}, timeout=120,
-                             headers={"User-Agent": "Mozilla/5.0 (HUS bai tap thong ke)"})
-            if r.status_code == 200 and r.text[:20].lower().startswith(("observation_date", "date")):
+        r = None
+        for i in range(2):
+            try:
+                r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid}, timeout=30,
+                                 headers={"User-Agent": "Mozilla/5.0 (HUS bai tap thong ke)"})
+            except requests.RequestException as e:
+                print(f"{sid}: lỗi mạng {e.__class__.__name__}")
+                r = None
+            if r is not None and r.status_code == 200 and r.text[:20].lower().startswith(("observation_date", "date")):
                 break
-            time.sleep(5 * (i + 1))
+            time.sleep(5)
         else:
-            print(f"{sid}: lỗi {r.status_code}")
+            print(f"{sid}: không tải được")
+            if not cols and sid == list(CHUOI)[1]:
+                print("Hai chuỗi đầu đều hỏng: FRED đang chặn máy GitHub, bỏ qua FRED lần này.")
+                return
             continue
         s = pd.read_csv(io.StringIO(r.text), na_values=["."])
         s = s.set_index(s.columns[0])[sid]
@@ -43,6 +51,8 @@ def main():
         cols.append(s)
         print(f"{sid}: {s.notna().sum()} quan sát, {s.dropna().index.min().date()} → {s.dropna().index.max().date()}")
         time.sleep(1)
+    if not cols:
+        return
     df = pd.concat(cols, axis=1).sort_index()
     df.index.name = "date"
     df.to_csv(OUT / "fred.csv", float_format="%.10g")

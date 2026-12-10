@@ -30,8 +30,14 @@ jobs:
       - name: Coin Metrics (BTC, ETH)
         run: python tools/thu_du_lieu/coinmetrics.py btc eth 2>&1 | tee /tmp/cm.log
         continue-on-error: true
+      - name: BGeometrics (ví lớn, CDD, HODL waves, ETF, thanh lý)
+        run: python tools/thu_du_lieu/bgeometrics.py 2>&1 | tee /tmp/bg.log
+        continue-on-error: true
+      - name: Yahoo Finance (Nasdaq, S&P 500, VIX, DXY, lợi suất 10 năm, vàng)
+        run: python tools/thu_du_lieu/yahoo.py 2>&1 | tee /tmp/yh.log
+        continue-on-error: true
       - name: FRED
-        run: python tools/thu_du_lieu/fred.py 2>&1 | tee /tmp/fred.log
+        run: timeout 600 python tools/thu_du_lieu/fred.py 2>&1 | tee /tmp/fred.log
         continue-on-error: true
       - name: Ghi nhật ký
         run: |
@@ -41,6 +47,8 @@ jobs:
             echo
             echo "Chạy lúc: $(date -u '+%Y-%m-%d %H:%M UTC') · commit kích hoạt: ${GITHUB_SHA::7}"
             echo; echo "## Coin Metrics"; echo '```'; cat /tmp/cm.log 2>/dev/null; echo '```'
+            echo; echo "## BGeometrics"; echo '```'; cat /tmp/bg.log 2>/dev/null; echo '```'
+            echo; echo "## Yahoo Finance"; echo '```'; cat /tmp/yh.log 2>/dev/null; echo '```'
             echo; echo "## FRED"; echo '```'; cat /tmp/fred.log 2>/dev/null; echo '```'
           } > data/nguon/nhat_ky.md
       - name: Commit dữ liệu
