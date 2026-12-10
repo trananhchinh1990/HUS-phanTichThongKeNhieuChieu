@@ -95,11 +95,21 @@ def tga():
     d = pd.DataFrame(rows)
     d["record_date"] = pd.to_datetime(d["record_date"])
     at = d["account_type"].str.lower()
-    # Trước 10/2021: "Federal Reserve Account" (dùng close_today_bal);
-    # từ 10/2021: dòng "Treasury General Account (TGA) Closing Balance", số nằm ở open_today_bal (theo ghi chú của Fiscal Data)
-    a = d[at.str.contains("closing balance") & at.str.contains("tga")].set_index("record_date")["open_today_bal"]
-    b = d[at.str.startswith("federal reserve account")].set_index("record_date")["close_today_bal"]
-    s = pd.concat([pd.to_numeric(b, errors="coerce"), pd.to_numeric(a, errors="coerce")])
+    so = lambda c: pd.to_numeric(d[c].replace("null", None), errors="coerce")
+    d["dong"], d["mo"] = so("close_today_bal"), so("open_today_bal")
+    tga_dong = at.str.contains("tga") | at.str.contains("treasury general account")
+    # Ba cách ghi qua các thời kỳ (theo ghi chú của Fiscal Data):
+    #  (1) trước 10/2021: "Federal Reserve Account", số ở close_today_bal;
+    #  (2) 10/2021 – 04/2022: dòng "Treasury General Account (TGA)", số ở close_today_bal;
+    #  (3) từ 18/04/2022: dòng "Treasury General Account (TGA) Closing Balance", số ở open_today_bal (close_today_bal bỏ trống).
+    c3 = d[tga_dong & at.str.contains("closing balance")].set_index("record_date")["mo"]
+    c2 = d[tga_dong & ~at.str.contains("closing balance") & ~at.str.contains("opening balance")].set_index("record_date")["dong"]
+    c1 = d[at.str.startswith("federal reserve account")].set_index("record_date")["dong"]
+    s = c3.dropna().groupby(level=0).first()
+    for c in (c2.dropna(), c1.dropna()):
+        c = c.groupby(level=0).first()
+        s = s.combine_first(c)
+    s = s.groupby(level=0).first()
     luu("tga", s / 1e3, "Số dư Tài khoản Kho bạc tại Fed (TGA), tỷ USD (Bộ Tài chính Mỹ, Daily Treasury Statement)")
 
 
