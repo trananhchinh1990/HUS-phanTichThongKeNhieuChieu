@@ -89,6 +89,79 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         \ \Longrightarrow\
         PC=\begin{pmatrix}PC_1\\ \vdots\\ PC_m\end{pmatrix}.
         \]
+  \item \textbf{Phân tích nhân tố:}
+        \[
+        \vect{X}=\begin{pmatrix}X_1\\ \vdots\\ X_k\end{pmatrix}
+        \ \Longrightarrow\
+        \vect{F}=\begin{pmatrix}F_1\\ \vdots\\ F_\ell\end{pmatrix}
+        \ \text{sao cho}\qquad \ell\le m,
+        \]
+        với $i=\overline{1,k}$:
+        \[
+        \begin{aligned}
+        X_i &= L_i\,\vect{F}+\delta_i
+             = L_{i1}F_1+\dots+L_{i\ell}F_\ell+\delta_i,\\
+        X_i &= g(\vect{F})+\delta_i .
+        \end{aligned}
+        \]
+        Ngoài ra: $\vect{X}=\E\vect{X}+\vect{\varepsilon}$, \quad
+        $\vect{\varepsilon}\sim N\big(\vect{0},\Var(\vect{X})\big)$.
+
+        \textit{Sơ đồ trên bảng (vẽ lại phỏng theo bảng):}
+        \begin{center}
+        \begin{tikzpicture}[>=stealth,
+            bx/.style={draw,rectangle,minimum width=9mm,minimum height=6mm},
+            el/.style={draw,ellipse,minimum width=12mm,minimum height=7mm}]
+          \node[bx] (pc1) at (1.8,3.2) {$PC_1$};
+          \node     at (3.6,3.2) {$\dots$};
+          \node[bx] (pcm) at (5.4,3.2) {$PC_m$};
+          \node[draw,circle] (e1) at (-0.6,2.6) {$\varepsilon_1$};
+          \node[bx] (x1) at (0.6,1.6) {$X_1$};
+          \node[bx] (x2) at (2.6,1.6) {$X_2$};
+          \node     at (4.0,1.6) {$\dots$};
+          \node[bx] (xk) at (5.4,1.6) {$X_k$};
+          \node[el] (f1) at (1.2,0) {$F_1$};
+          \node[el] (fl) at (4.8,0) {$F_\ell$};
+          \node[el] (f2) at (3.0,-1.3) {$F_2$};
+          \draw[->] (e1) -- (x1);
+          \draw[->] (pc1) -- (x1);
+          \draw[->] (pc1) -- (x2);
+          \draw[->] (pc1) -- (xk);
+          \draw[->] (f1) -- (x1);
+          \draw[->] (f1) -- (x2);
+          \draw[->] (fl) -- (x1);
+          \draw[->] (fl) -- (xk);
+          \draw[->,dashed] (f1) -- (fl);
+          \draw[->] (f2) to[bend left=20] (f1);
+          \draw[->] (f2) to[bend right=20] (fl);
+        \end{tikzpicture}
+        \end{center}
+  \item \textbf{Phân lớp dữ liệu $D$ của $\vect{X}=(X_1,\dots,X_k)\T$.}
+        Hình trên bảng: histogram của dữ liệu, và hàm mật độ $f(x)$ có hai đỉnh
+        (hai lớp).
+        \begin{center}
+        \begin{tikzpicture}
+          \begin{axis}[width=0.45\linewidth,height=4cm,axis lines=left,
+              xtick=\empty,ytick=\empty,ymin=0,xlabel={$x$},
+              title={\small Histogram của dữ liệu}]
+            \addplot[ybar interval,fill=blue!15,draw=blue!60!black]
+              coordinates {(-3,0.03)(-2.5,0.08)(-2,0.18)(-1.5,0.30)(-1,0.26)
+                           (-0.5,0.14)(0,0.12)(0.5,0.22)(1,0.32)(1.5,0.24)
+                           (2,0.12)(2.5,0.05)(3,0.05)};
+          \end{axis}
+        \end{tikzpicture}\hfill
+        \begin{tikzpicture}
+          \begin{axis}[width=0.45\linewidth,height=4cm,axis lines=left,
+              xtick=\empty,ytick=\empty,ymin=0,ymax=0.38,xlabel={$x$},
+              title={\small Hàm mật độ $f(x)$}]
+            \addplot[thick,domain=-4:4,samples=120]
+              {0.5*exp(-(x+1.3)^2/(2*0.45))/sqrt(2*pi*0.45)
+              +0.5*exp(-(x-1.3)^2/(2*0.45))/sqrt(2*pi*0.45)};
+            \draw[dashed] (axis cs:-1.3,0) -- (axis cs:-1.3,0.30);
+            \draw[dashed] (axis cs:1.3,0) -- (axis cs:1.3,0.30);
+          \end{axis}
+        \end{tikzpicture}
+        \end{center}
 \end{enumerate}
 
 \begin{dexuat}[title={Đề xuất bổ sung: ứng dụng của hạng, vectơ riêng, vết ma trận}]
@@ -150,5 +223,8 @@ với các cột $\vect{e}_1,\dots,\vect{e}_k$ của $P$ là các vectơ riêng 
 \end{dexuat}
 
 \begin{dexuat}[title={Chưa đọc rõ}]
+Ở mục (iv), ô thứ hai trên cùng của sơ đồ không đọc rõ chỉ số, tạm ghi là $PC_m$;
+hướng các mũi tên giữa $F_1$, $F_2$, $F_\ell$ vẽ theo ảnh, cần đối chiếu vở.
+Hai hình ở mục (v) chỉ minh hoạ dáng hình trên bảng, không phải số liệu thật.
 Ở mục (ii), dòng ``Đặc điểm và cách ph\dots'' bị che trong ảnh chụp bảng, cần bổ sung từ vở.
 \end{dexuat}
