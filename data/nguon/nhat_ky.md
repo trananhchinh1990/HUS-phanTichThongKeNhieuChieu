@@ -1,6 +1,6 @@
 # Nhật ký lần thu thập gần nhất
 
-Chạy lúc: 2026-12-10 15:59 UTC · commit kích hoạt: 7d4c96d
+Chạy lúc: 2026-12-10 16:06 UTC · commit kích hoạt: 5a8dbeb
 
 ## Coin Metrics
 ```
@@ -49,7 +49,7 @@ effr: 4254 quan sát, 2010-01-04 → 2026-12-09
 fed_muc_tieu_duoi: 4254 quan sát, 2010-01-04 → 2026-12-09
 fed_muc_tieu_tren: 4254 quan sát, 2010-01-04 → 2026-12-09
 rrp: 3231 quan sát, 2014-01-02 → 2026-12-09
-tga: 2861 quan sát, 2015-01-02 → 2026-12-08
+tga: 2997 quan sát, 2015-01-02 → 2026-12-08
 ls_3t: 4236 quan sát, 2010-01-04 → 2026-12-09
 ls_2n: 4236 quan sát, 2010-01-04 → 2026-12-09
 ls_10n: 4236 quan sát, 2010-01-04 → 2026-12-09
