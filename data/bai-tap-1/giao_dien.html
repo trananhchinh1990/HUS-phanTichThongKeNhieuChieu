@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài tập 1: pha chu kỳ Bitcoin qua dữ liệu on-chain</title>
+<meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#f5f5f2;--card:#fff;--ink:#1c1c1a;--ink2:#55554f;--mut:#8a8a84;--line:#e2e2dd;--soft:#f1f1ed;--acc:#0b5cab;--acc2:#c2410c;--bad:#b3261e;--badbg:#fbe9e7;--good:#1b7a43;--goodbg:#e6f4ea;--warn:#8a5a00;--warnbg:#fff4d6;--band:rgba(28,28,26,.05);--pos:11,92,171;--neg:179,38,30;--c4:#7c3aed}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121211;--card:#1c1c1a;--ink:#ecece8;--ink2:#b8b8b2;--mut:#80807b;--line:#30302c;--soft:#252522;--acc:#6aa9ee;--acc2:#f59e5b;--bad:#ff8a80;--badbg:#3a1f1d;--good:#6fcf97;--goodbg:#173022;--warn:#e3b341;--warnbg:#3a3017;--band:rgba(236,236,232,.05);--pos:106,169,238;--neg:255,138,128;--c4:#b794f6}}
+:root[data-theme=dark]{--bg:#121211;--card:#1c1c1a;--ink:#ecece8;--ink2:#b8b8b2;--mut:#80807b;--line:#30302c;--soft:#252522;--acc:#6aa9ee;--acc2:#f59e5b;--bad:#ff8a80;--badbg:#3a1f1d;--good:#6fcf97;--goodbg:#173022;--warn:#e3b341;--warnbg:#3a3017;--band:rgba(236,236,232,.05);--pos:106,169,238;--neg:255,138,128;--c4:#b794f6}
+:root[data-theme=dark],:root[data-theme=dark] body{color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}.wrap{max-width:1140px;margin:auto;padding:0 18px 40px}
+header{padding:22px 0 6px;position:relative}.theme{position:absolute;right:0;top:20px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--ink2);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 6px}.card h3{font-size:15px;margin:14px 0 6px}.note{color:var(--ink2);font-size:13.5px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ov{border-left:6px solid var(--mut);margin-bottom:0}.ov.bad{border-left-color:var(--bad)}.ov.good{border-left-color:var(--good)}.ov.warn{border-left-color:var(--warn)}
+.ov .lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+.ov .val{font-size:22px;font-weight:700;margin:2px 0}.ov .exp{font-size:13.5px;color:var(--ink2)}
+.verdict{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.bar{-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--acc);color:#fff}
+.tabs button{font-weight:600}.tf{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tf .lb{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.b-bad{background:var(--badbg);color:var(--bad)}.b-good{background:var(--goodbg);color:var(--good)}.b-warn{background:var(--warnbg);color:var(--warn)}
+.big{font-size:28px;font-weight:700;margin:6px 0 2px}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin-top:8px}.kv b{font-weight:600}
+.say{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14.5px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);font-weight:600}th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.l{white-space:normal;min-width:150px}tr:hover td{background:var(--soft)}td.h{font-variant-numeric:tabular-nums}
+.neg{color:var(--bad)}.pos{color:var(--good)}.mut{color:var(--mut)}
+.chart{width:100%;height:auto;display:block;margin-top:8px}.chart text{fill:var(--mut);font-size:11px}
+.leg{font-size:13px;color:var(--ink2);margin-top:4px}.leg i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin:0 5px 0 12px}.leg i:first-child{margin-left:0}.leg i.pt{width:9px;height:9px;border-radius:50%}
+.q{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--line);color:var(--ink2);font-size:11px;text-align:center;line-height:16px;cursor:help;margin-left:4px;font-weight:700;vertical-align:1px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:5px 8px;border-radius:6px;display:none;z-index:9;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}.kpi{background:var(--soft);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:var(--ink2)}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:8px}
+.abs{font-size:14.5px}.abs ol,.abs ul{padding-left:20px;margin:6px 0}.abs li{margin:4px 0}
+footer{color:var(--mut);font-size:12.5px;margin-top:10px}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-style:italic}
+@media(max-width:700px){body{font-size:14.5px}.wrap{padding:0 12px 30px}.hide-sm{display:none}h1{font-size:18px;padding-right:0!important}.theme{position:static;margin-bottom:8px}.big{font-size:23px}
+ .bar{flex-direction:column;align-items:stretch;gap:6px}.tabs{overflow-x:auto;white-space:nowrap;scrollbar-width:none;max-width:100%}.tabs::-webkit-scrollbar{display:none}
+ .bar>*{min-width:0;max-width:100%}.tf{margin-left:0;width:100%}.tf .lb{display:none}.seg{flex-shrink:0}.seg button{padding:7px 10px;font-size:13.5px}
+ .card{padding:13px 13px;border-radius:12px}.ov .val{font-size:19px}.kv{grid-template-columns:1fr;gap:0}.kv span{color:var(--mut);font-size:12.5px;margin-top:4px}
+ th,td{padding:5px 6px;font-size:13px}.kpi b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <button class="btn theme" id="theme" title="Đổi giao diện sáng / tối"></button>
+ <h1 style="padding-right:150px">Bài tập 1: nhận diện pha chu kỳ Bitcoin qua dữ liệu on-chain</h1>
+ <div class="sub">Môn Phân tích thống kê nhiều chiều. Ba câu hỏi: trạng thái thị trường cần mấy thành phần để mô tả? Cấu trúc đó có giữ nguyên qua các chu kỳ halving không? Các thành phần có giúp dự báo xu hướng 13 tuần tới không? <a href="#ng" data-go="ng">Cách làm ↓</a></div>
+ <div class="sub" id="asof"></div>
+</header>
+
+<div class="grid3" id="ov"></div>
+<div class="verdict" id="verdict"></div>
+
+<div class="bar">
+ <div class="seg tabs" id="tabs"><button data-t="tq" class="on">Tổng quan</button><button data-t="dt">(i) Đặc trưng</button><button data-t="ch">(ii) Chuẩn N<sub>k</sub></button><button data-t="pc">(iii) Thành phần chính</button><button data-t="ck">Ổn định qua chu kỳ</button><button data-t="nt">(iv) Nhân tố</button><button data-t="pl">(v–vi) Phân lớp</button><button data-t="ng">Nguồn & phương pháp</button></div>
+ <div class="tf" id="tfbox"><span class="lb">Khung</span><div class="seg" id="tf"><button data-v="W" class="on">Tuần</button><button data-v="M">Tháng</button></div>
+  <span class="lb">Khoảng</span><div class="seg" id="rg"><button data-v="1">1 năm</button><button data-v="3">3 năm</button><button data-v="5">5 năm</button><button data-v="10">10 năm</button><button data-v="0" class="on">Tất cả</button></div></div>
+</div>
+
+<section id="tq">
+ <div class="card" id="tq-nay"></div>
+ <div class="card"><h2>Giá Bitcoin (thang log) và các chu kỳ halving</h2><div class="leg" id="leg-ck"></div><svg class="chart" id="c-gia"></svg></div>
+ <div class="card"><h2>Thành phần chính thứ nhất theo thời gian <span class="q" title="PC1 = tổ hợp tuyến tính của 8 biến đã chuẩn hoá, trọng số là vectơ riêng ứng với trị riêng lớn nhất của ma trận tương quan R.">?</span></h2><svg class="chart" id="c-pc1"></svg><div class="say" id="say-pc1"></div></div>
+</section>
+
+<section id="dt" style="display:none">
+ <div class="card"><h2>Vectơ quan sát X = (X<sub>1</sub>, …, X<sub>k</sub>)<sup>T</sup></h2><div class="note" id="dt-note"></div><div class="tw"><table id="t-bien"></table></div></div>
+ <div class="card"><h2>Ma trận tương quan mẫu R</h2><div class="note">Ô xanh: tương quan dương, ô đỏ: tương quan âm, màu càng đậm càng mạnh.</div><div class="tw"><table id="t-R"></table></div><div class="say" id="say-R"></div></div>
+</section>
+
+<section id="ch" style="display:none">
+ <div class="card"><h2>X có xấp xỉ phân phối chuẩn N<sub>k</sub>(μ, Σ) không?</h2>
+  <div class="note">Nếu X ~ N<sub>k</sub> thì bình phương khoảng cách Mahalanobis <span class="m">d²<sub>i</sub> = (x<sub>i</sub> − x̄)<sup>T</sup> S<sup>−1</sup> (x<sub>i</sub> − x̄)</span> xấp xỉ phân phối χ²<sub>k</sub>. Trên biểu đồ Q–Q, các điểm phải nằm quanh đường chéo.</div>
+  <div class="grid"><div><svg class="chart" id="c-qq"></svg></div><div><div class="kpis" id="ch-kpi"></div><div class="say" id="say-ch"></div></div></div></div>
+ <div class="card"><h2>Từng biến riêng lẻ</h2><div class="tw"><table id="t-uni"></table></div><div class="note">Phân phối chuẩn có độ lệch 0 và độ nhọn dư 0. Kiểm định Shapiro–Wilk: p nhỏ nghĩa là bác bỏ giả thuyết chuẩn.</div></div>
+</section>
+
+<section id="pc" style="display:none">
+ <div class="grid">
+  <div class="card"><h2>Trị riêng và phần phương sai giải thích</h2><svg class="chart" id="c-scree"></svg><div class="say" id="say-scree"></div></div>
+  <div class="card"><h2>Hệ số tải (vectơ riêng e<sub>j</sub>)</h2><div class="tw"><table id="t-tai"></table></div><div class="note" id="note-tai"></div></div>
+ </div>
+ <div class="card"><h2>Ba thành phần chính theo thời gian</h2><div class="leg"><i style="background:var(--acc)"></i>PC1<i style="background:var(--acc2)"></i>PC2<i style="background:var(--good)"></i>PC3</div><svg class="chart" id="c-pcs"></svg></div>
+ <div class="card"><h2>Mặt phẳng PC1–PC2, tô màu theo chu kỳ</h2><div class="leg" id="leg-sc"></div><svg class="chart" id="c-sc"></svg><div class="say" id="say-sc"></div></div>
+</section>
+
+<section id="ck" style="display:none">
+ <div class="card"><h2>Làm lại PCA riêng cho từng chu kỳ</h2><div class="note">|cos θ| giữa vectơ riêng của từng chu kỳ và vectơ riêng của toàn mẫu: bằng 1 là cùng hướng, gần 0 là vuông góc (thành phần đó mang ý nghĩa khác hẳn).</div>
+  <div class="tw"><table id="t-ck"></table></div><svg class="chart" id="c-cos"></svg><div class="say" id="say-ck"></div></div>
+</section>
+
+<section id="nt" style="display:none">
+ <div class="card"><h2>Mô hình nhân tố <span class="m">X = μ + L F + ε</span>, xoay varimax</h2><div class="tw"><table id="t-fa"></table></div><div class="note">h² (độ chung) = phần phương sai của biến do các nhân tố giải thích; ψ = phương sai riêng của ε. Với dữ liệu chuẩn hoá: h² + ψ ≈ 1.</div><div class="say" id="say-fa"></div></div>
+ <div class="card abs"><h2>Phân biệt PCA và phân tích nhân tố trên chính dữ liệu này</h2><ul>
+  <li><b>PCA</b>: PC<sub>j</sub> = e<sub>j</sub><sup>T</sup>X là hàm tất định của X, không có sai số; mục đích là nén k biến thành m ≪ k thành phần mà giữ được nhiều phương sai nhất.</li>
+  <li><b>Phân tích nhân tố</b>: ngược chiều, mỗi X<sub>i</sub> được giải thích bởi các nhân tố ẩn F cộng sai số riêng ε<sub>i</sub>; mục đích là tìm cấu trúc ẩn dễ đặt tên.</li></ul></div>
+</section>
+
+<section id="pl" style="display:none">
+ <div class="card"><h2>Chia dữ liệu D = D<sub>học</sub> ∪ D<sub>thử</sub></h2><div class="kpis" id="pl-kpi"></div><div class="note" id="pl-note"></div></div>
+ <div class="card"><h2>Phân phối của X trên hai tập có giống nhau không?</h2><div class="tw"><table id="t-ss"></table></div><div class="say" id="say-ss"></div></div>
+ <div class="card"><h2>Kết quả dự báo trên D<sub>thử</sub></h2><div class="tw"><table id="t-kq"></table></div><div class="grid" style="margin-top:10px"><div><h3>Bảng nhầm lẫn, K = 2 (PC)</h3><div class="tw"><table id="t-cm2"></table></div></div><div><h3>Bảng nhầm lẫn, K = 3 (PC)</h3><div class="tw"><table id="t-cm3"></table></div></div></div><div class="say" id="say-kq"></div></div>
+ <div class="card"><h2>Xác suất “tăng” (K = 2) so với lợi suất 13 tuần thực tế trên D<sub>thử</sub></h2><div class="leg"><i style="background:var(--acc)"></i>Xác suất tăng dự báo (trục trái, %)<i style="background:var(--acc2)"></i>Lợi suất 13 tuần thực tế (%, cùng trục)</div><svg class="chart" id="c-prob"></svg></div>
+</section>
+
+<section id="ng" style="display:none">
+ <div class="card abs" id="ng-body"></div>
+</section>
+<footer>Tạo tự động bởi <code>phan_tich.py</code> từ <code>data/btc_weekly.csv</code>. Không phải khuyến nghị đầu tư.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>const KQ=/*__KET_QUA__*/null;</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nf=(v,d=0)=>v==null||!isFinite(v)?"–":v.toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(v,d=1,sign=false)=>v==null?"–":(sign&&v>0?"+":"")+nf(v,d)+"%";
+const dmy=s=>s.split("-").reverse().join("/"),ym=s=>{const[a,b]=s.split("-");return b+"/"+a};
+let TF="W",RG=0,TAB="tq";
+const K=KQ,C=K.chuoi,B=K.bien,P=K.pca,KEYS=B.map(b=>b.ma),TEN=Object.fromEntries(B.map(b=>[b.ma,b.ten]));
+const CKC=["var(--mut)","var(--acc)","var(--acc2)","var(--good)","var(--c4)"];
+const pfx=v=>(v>0?"+":"")+nf(v,2);
+
+/* ---------- khung thời gian ---------- */
+const keyOf=(s,tf)=>tf=="W"?s:s.slice(0,7),kLabel=(k,tf)=>tf=="W"?"Tuần đến "+dmy(k):ym(k);
+function agg(dates,vals,tf,years=0){let i0=0;if(years){const l=new Date(dates[dates.length-1]);l.setFullYear(l.getFullYear()-years);const c=l.toISOString().slice(0,10);while(i0<dates.length&&dates[i0]<c)i0++}
+ const x=[],v=[];let ck=null,lv=null;for(let i=i0;i<dates.length;i++){const k=keyOf(dates[i],tf);if(k!==ck){if(ck!=null){x.push(ck);v.push(lv)}ck=k;lv=null}if(vals[i]!=null)lv=vals[i]}if(ck!=null){x.push(ck);v.push(lv)}return{x,v}}
+function cycBands(x){const c=agg(C.ngay,C.chu_ky,TF,RG).v,out=[];let s=0;for(let i=1;i<=c.length;i++)if(i==c.length||c[i]!=c[s]){if(c[s]%2==0)out.push([s,i-1]);s=i}return out}
+
+/* ---------- biểu đồ đường SVG (cùng kiểu trang gốc) ---------- */
+function niceStep(r){const p=10**Math.floor(Math.log10(r)),f=r/p;return(f<1.5?1:f<3?2:f<7?5:10)*p}
+function chart(el,{x,series,bands=[],hlines=[],log=false,fmt=v=>nf(v),h=300,tf="W",xlab=null}){
+ const W0=Math.round(el.getBoundingClientRect().width)||820,w=Math.max(300,W0),sm=w<560;if(sm)h=Math.round(Math.min(h,w*.72));const m={l:sm?44:56,r:sm?8:14,t:12,b:26},iw=w-m.l-m.r,ih=h-m.t-m.b,n=x.length;
+ const all=series.flatMap(s=>s.v).filter(v=>v!=null&&isFinite(v)&&(!log||v>0));
+ if(!all.length){el.setAttribute("viewBox",`0 0 ${w} 60`);el.innerHTML=`<text x="${w/2}" y="34" text-anchor="middle">Chưa có số liệu</text>`;return}
+ const T=log?Math.log10:v=>v;let a=T(Math.min(...all,...hlines.map(l=>l.y))),b=T(Math.max(...all,...hlines.map(l=>l.y)));if(a==b){a-=1;b+=1}const pad=(b-a)*.05;a-=pad;b+=pad;
+ const X=i=>m.l+(n<2?iw/2:i/(n-1)*iw),Y=v=>m.t+ih-(T(v)-a)/(b-a)*ih;let s="";
+ for(const[i0,i1]of bands){const hw=n>1?iw/(n-1)/2:4,x0=Math.max(m.l,X(i0)-hw),x1=Math.min(w-m.r,X(i1)+hw);s+=`<rect x="${x0}" y="${m.t}" width="${Math.max(2,x1-x0)}" height="${ih}" fill="var(--band)"/>`}
+ let ticks=[];if(log){for(let e=Math.floor(a);e<=Math.ceil(b);e++)for(const k of[1,2,5]){const v=k*10**e;if(T(v)>=a&&T(v)<=b)ticks.push(v)}if(ticks.length>9)ticks=ticks.filter(v=>Math.abs(Math.log10(v)%1)<1e-9)}
+ else{const st=niceStep((b-a)/5);for(let v=Math.ceil(a/st)*st;v<=b;v+=st)ticks.push(+v.toFixed(10))}
+ for(const v of ticks)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ const yr=k=>k.slice(0,4),nY=new Set(x.map(yr)).size;
+ if(xlab)x.forEach((k,i)=>{const t=xlab(k,i);if(t)s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${t}</text>`});
+ else{const marks=x.map((k,i)=>[k,i]).filter(([k,i])=>i==0||(nY>=3?yr(x[i-1])!=yr(k):x[i-1].slice(0,7)!=k.slice(0,7)));if(marks.length>1&&marks[1][1]-marks[0][1]<n*.04)marks.shift();const every=Math.max(1,Math.ceil(marks.length/(sm?6:12)));
+  marks.forEach(([k,i],j)=>{if(j%every==0)s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${nY>=3?yr(k):k.slice(5,7)+"/"+k.slice(2,4)}</text>`})}
+ for(const l of hlines)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" stroke="${l.c||"var(--mut)"}" stroke-dasharray="5 4"/>`+(l.t?`<text x="${m.l+4}" y="${Y(l.y)-4}" style="fill:${l.c||"var(--mut)"}">${l.t}</text>`:"");
+ for(const se of series){let d="",pen=false;se.v.forEach((v,i)=>{if(v==null||!isFinite(v)||(log&&v<=0)){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${se.c||"var(--acc)"}" stroke-width="${se.w||1.8}" stroke-linejoin="round"/>`}
+ s+=`<line class="cur" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" visibility="hidden"/>`;el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s;
+ const tip=$("#tip"),cur=el.querySelector(".cur");
+ const mv=(cx,cy)=>{const r=el.getBoundingClientRect(),px=(cx-r.left)/r.width*w,i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/iw*(n-1))));cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.setAttribute("visibility","visible");
+  tip.innerHTML=`<b>${kLabel(x[i],tf)}</b> `+series.filter(se=>se.v[i]!=null).map(se=>(series.length>1?se.n+": ":"")+fmt(se.v[i])).join(" · ");tip.style.display="block";tip.style.left=Math.max(4,Math.min(cx+12,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=cy-36+"px"};
+ el.onmousemove=e=>mv(e.clientX,e.clientY);el.ontouchstart=e=>mv(e.touches[0].clientX,e.touches[0].clientY);el.ontouchmove=e=>mv(e.touches[0].clientX,e.touches[0].clientY);
+ el.onmouseleave=el.ontouchend=()=>{tip.style.display="none";cur.setAttribute("visibility","hidden")}}
+
+/* ---------- biểu đồ điểm (Q–Q, PC1–PC2) ---------- */
+function scatter(el,{pts,diag=false,xl="",yl="",h=340,r=2.4}){
+ const W0=Math.round(el.getBoundingClientRect().width)||560,w=Math.max(280,W0);h=Math.round(Math.min(h,w*.8));const m={l:46,r:10,t:10,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b;
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ if(diag){x0=y0=Math.min(x0,y0);x1=y1=Math.max(x1,y1)}const px=(x1-x0)*.04,py=(y1-y0)*.04;x0-=px;x1+=px;y0-=py;y1+=py;
+ const X=v=>m.l+(v-x0)/(x1-x0)*iw,Y=v=>m.t+ih-(v-y0)/(y1-y0)*ih;let s="";
+ const sx=niceStep((x1-x0)/5),sy=niceStep((y1-y0)/5);
+ for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v,Math.abs(sy)<1?1:0)}</text>`;
+ for(let v=Math.ceil(x0/sx)*sx;v<=x1;v+=sx)s+=`<text x="${X(v)}" y="${h-18}" text-anchor="middle">${nf(v,Math.abs(sx)<1?1:0)}</text>`;
+ if(!diag){s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" stroke-dasharray="3 3"/><line x1="${m.l}" x2="${w-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)" stroke-dasharray="3 3"/>`}
+ else s+=`<line x1="${X(x0)}" y1="${Y(x0)}" x2="${X(x1)}" y2="${Y(x1)}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+ for(const p of pts)s+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${p.r||r}" fill="${p.c||"var(--acc)"}" fill-opacity="${p.o||.55}"${p.s?` stroke="var(--ink)" stroke-width="1.5"`:""}><title>${p.t||""}</title></circle>`;
+ s+=`<text x="${m.l+iw/2}" y="${h-2}" text-anchor="middle">${xl}</text><text transform="translate(11 ${m.t+ih/2}) rotate(-90)" text-anchor="middle">${yl}</text>`;
+ el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s}
+
+/* ---------- biểu đồ cột ---------- */
+function bars(el,{labels,vals,line=null,hl=null,h=260,fmt=v=>nf(v,1),c=null}){
+ const W0=Math.round(el.getBoundingClientRect().width)||560,w=Math.max(280,W0);const m={l:40,r:10,t:14,b:26},iw=w-m.l-m.r,ih=h-m.t-m.b,n=vals.length,top=Math.max(...vals,...(line||[]),hl||0)*1.08;
+ const Y=v=>m.t+ih-v/top*ih,bw=iw/n;let s="";const st=niceStep(top/5);
+ for(let v=0;v<=top+1e-9;v+=st)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v,st<1?1:0)}</text>`;
+ vals.forEach((v,i)=>{s+=`<rect x="${m.l+i*bw+bw*.18}" y="${Y(v)}" width="${bw*.64}" height="${Y(0)-Y(v)}" rx="3" fill="${c?c(i):"var(--acc)"}" opacity=".8"><title>${labels[i]}: ${fmt(v)}</title></rect><text x="${m.l+i*bw+bw/2}" y="${h-8}" text-anchor="middle">${labels[i]}</text><text x="${m.l+i*bw+bw/2}" y="${Y(v)-4}" text-anchor="middle" style="fill:var(--ink2)">${fmt(v)}</text>`});
+ if(line){let d="";line.forEach((v,i)=>{d+=(i?"L":"M")+(m.l+i*bw+bw/2)+","+Y(v)});s+=`<path d="${d}" fill="none" stroke="var(--acc2)" stroke-width="2"/>`+line.map((v,i)=>`<circle cx="${m.l+i*bw+bw/2}" cy="${Y(v)}" r="3" fill="var(--acc2)"/>`).join("")}
+ if(hl!=null)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(hl)}" y2="${Y(hl)}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+ el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s}
+
+const heat=(v,d=2,mx=1)=>{if(v==null)return"<td>–</td>";const a=Math.min(1,Math.abs(v)/mx)*.55;return`<td class="h" style="background:rgba(var(${v>=0?"--pos":"--neg"}),${a.toFixed(3)})">${nf(v,d)}</td>`};
+const ckLeg=()=>[1,2,3,4].map(c=>`<i class="pt" style="background:${CKC[c]}"></i>Chu kỳ ${c} (từ ${dmy(K.meta.halving[c-1])})`).join("");
+
+/* ---------- tổng quan ---------- */
+function renderStatic(){
+ const M=K.meta,pl=K.phan_lop,k2=pl.k2,k3=pl.k3,ckk=P.chu_ky,cos1=ckk.map(c=>c.cos[0]),cos2=ckk.map(c=>c.cos[1]);
+ $("#asof").innerHTML=`Dữ liệu tuần từ <b>${dmy(M.tu)}</b> đến <b>${dmy(M.den)}</b> · n = ${M.n} tuần · k = ${M.k} biến · nguồn ${M.nguon}`;
+ const beat2=k2.pc.acc_thu-k2.co_so.acc_thu,beat3=k3.pc.acc_thu-k3.co_so.acc_thu;
+ $("#ov").innerHTML=[
+  ["good","1 · Cấu trúc",`${P.m} thành phần giữ ${nf(P.cum[P.m-1],1)}%`,`Trong ${M.k} biến, ${P.m} trị riêng đầu chiếm ${nf(P.cum[P.m-1],1)}% vết của R (cũng là ${P.kaiser} trị riêng lớn hơn 1).`],
+  [Math.min(...cos2)<.5?"warn":"good","2 · Ổn định qua chu kỳ",`PC1 giữ hướng, PC2–PC3 đổi`,`|cos| của PC1 giữa từng chu kỳ và toàn mẫu: ${cos1.map(v=>nf(v,2)).join(" · ")}. Của PC2: ${cos2.map(v=>nf(v,2)).join(" · ")}.`],
+  [beat2>2?"good":"bad","3 · Dự báo 13 tuần",beat2>2?"Hơn đoán ngây thơ":"Không hơn đoán ngây thơ",`Trên D<sub>thử</sub> (chu kỳ 4): K = 2 đúng ${pc(k2.pc.acc_thu)} so với ${pc(k2.co_so.acc_thu)} nếu luôn đoán lớp đông nhất; K = 3 đúng ${pc(k3.pc.acc_thu)} so với ${pc(k3.co_so.acc_thu)}.`]
+ ].map(([c,l,v,e])=>`<div class="card ov ${c}"><div class="lab">${l}</div><div class="val">${v}</div><div class="exp">${e}</div></div>`).join("");
+ $("#verdict").innerHTML=`<b>Kết luận chính:</b> dữ liệu on-chain nén tốt thành ${P.m} thành phần, nhưng phân phối của X ở chu kỳ 4 khác hẳn các chu kỳ trước (kiểm định Kolmogorov–Smirnov bác bỏ ở cả ${pl.so_sanh.filter(s=>s.p_ks<.05).length}/${M.k} biến). Điều kiện “phân phối trên D<sub>học</sub> phải giống D<sub>thử</sub>” không thoả, nên mô hình logistic học từ chu kỳ 0–3 ${beat2>2?"vẫn":"không"} dự báo được chu kỳ 4.`;
+ const T=K.tuan_cuoi,xs3=k3.tuan_cuoi,xs2=k2.tuan_cuoi;
+ $("#tq-nay").innerHTML=`<h2>Tuần mới nhất có số liệu: ${dmy(T.ngay)}</h2><div class="big">${nf(T.gia)} USD <span style="font-size:15px;font-weight:400">· MVRV ${nf(T.mvrv,2)}</span></div>
+ <div class="kv"><span>Toạ độ trên các thành phần chính (theo D<sub>học</sub>)</span><b>${T.pc.map((v,i)=>"PC"+(i+1)+" = "+pfx(v)).join(" · ")}</b>
+ <span>Mô hình K = 3 (giảm &gt; 20% / đi ngang / tăng &gt; 20% sau 13 tuần)</span><b>${xs3.map(v=>pc(v*100,0)).join(" / ")}</b>
+ <span>Mô hình K = 2 (giảm / tăng)</span><b>${xs2.map(v=>pc(v*100,0)).join(" / ")}</b></div>
+ <div class="warnbox">Các xác suất trên chỉ để minh hoạ cách dùng mô hình: trên D<sub>thử</sub>, mô hình không dự báo tốt hơn cách luôn đoán lớp đông nhất (tab Phân lớp), nên không nên dùng để ra quyết định.</div>
+ <h3>Vị trí của từng biến so với lịch sử</h3><div class="tw"><table><tr><th class="l">Biến</th><th>Giá trị</th><th>Phân vị trong ${K.meta.n} tuần</th></tr>${B.map((b,j)=>`<tr><td class="l">${b.ten}</td><td>${nf(T.x[j],3)}</td><td>${nf(T.pct[j])}%</td></tr>`).join("")}</table></div>`;
+ $("#leg-ck").innerHTML=`Vùng nền xám: chu kỳ halving 2 và 4 (xen kẽ để dễ nhìn). `+K.meta.halving.map((h,i)=>`Halving ${i+1}: ${dmy(h)}`).join(" · ");
+
+ /* (i) */
+ const D=K.dac_trung;
+ $("#dt-note").innerHTML=`k = ${K.meta.k} biến, n = ${K.meta.n} tuần. Hạng của S = ${D.hang} (bằng k, nên S khả nghịch). det R = ${nf(D.det_R,4)}: gần 0 nghĩa là các biến phụ thuộc tuyến tính khá mạnh với nhau.`;
+ $("#t-bien").innerHTML=`<tr><th class="l">Biến</th><th class="l hide-sm">Cách tính</th><th>Trung bình μ̂</th><th>Độ lệch chuẩn</th></tr>`+B.map((b,j)=>`<tr><td class="l"><b>X<sub>${j+1}</sub></b> ${b.ten}</td><td class="l hide-sm mut">${b.mo_ta}</td><td>${nf(D.mu[j],3)}</td><td>${nf(D.sd[j],3)}</td></tr>`).join("");
+ $("#t-R").innerHTML=`<tr><th></th>${KEYS.map((_,j)=>`<th>X<sub>${j+1}</sub></th>`).join("")}</tr>`+D.R.map((row,i)=>`<tr><td class="l"><b>X<sub>${i+1}</sub></b> <span class="hide-sm">${B[i].ten}</span></td>${row.map(v=>heat(v)).join("")}</tr>`).join("");
+ let best=[0,1,0];D.R.forEach((row,i)=>row.forEach((v,j)=>{if(j>i&&Math.abs(v)>Math.abs(best[2]))best=[i,j,v]}));
+ $("#say-R").innerHTML=`Cặp tương quan mạnh nhất: <b>${B[best[0]].ten}</b> và <b>${B[best[1]].ten}</b> (r = ${nf(best[2],2)}). Vết tr R = ${nf(D.tr_R,0)} = k, vì mỗi biến chuẩn hoá có phương sai 1.`;
+
+ /* (ii) */
+ const md=K.chuan.mardia;
+ $("#ch-kpi").innerHTML=`<div class="kpi"><b>${md.p_skew<1e-4?"&lt; 0,0001":nf(md.p_skew,4)}</b><span>p của Mardia, độ lệch (χ² với ${nf(md.df)} bậc tự do = ${nf(md.chi2,0)})</span></div><div class="kpi"><b>${md.p_kurt<1e-4?"&lt; 0,0001":nf(md.p_kurt,4)}</b><span>p của Mardia, độ nhọn (b₂ = ${nf(md.b2,1)}, nếu chuẩn ≈ ${nf(md.b2_ky_vong)})</span></div><div class="kpi"><b>${nf(K.chuan.ngoai_975,1)}%</b><span>tuần có d² vượt phân vị 97,5% của χ²<sub>${K.meta.k}</sub> (nếu chuẩn ≈ 2,5%)</span></div>`;
+ $("#say-ch").innerHTML=`<b>Kết luận:</b> ${md.p_skew<.05||md.p_kurt<.05?"bác bỏ giả thuyết X ~ N<sub>k</sub> ở mức 5%":"chưa bác bỏ được giả thuyết X ~ N<sub>k</sub>"}. Vì vậy các thành phần chính chỉ <b>không tương quan</b>, chứ không chắc <b>độc lập</b> (tính độc lập chỉ có khi X chuẩn). Lưu ý thêm: các tuần liên tiếp không độc lập, nên các giá trị p chỉ để tham khảo.`;
+ $("#t-uni").innerHTML=`<tr><th class="l">Biến</th><th>Độ lệch</th><th>Độ nhọn dư</th><th>p (Shapiro–Wilk)</th></tr>`+K.chuan.don_bien.map((u,j)=>`<tr><td class="l">X<sub>${j+1}</sub> ${B[j].ten}</td><td>${nf(u.skew,2)}</td><td>${nf(u.kurt,2)}</td><td>${u.p_sw<1e-4?"&lt; 0,0001":nf(u.p_sw,4)}</td></tr>`).join("");
+
+ /* (iii) */
+ $("#t-tai").innerHTML=`<tr><th class="l">Biến</th>${[1,2,3,4].map(j=>`<th>e<sub>${j}</sub></th>`).join("")}</tr>`+B.map((b,i)=>`<tr><td class="l">X<sub>${i+1}</sub> ${b.ten}</td>${P.tai.map(e=>heat(e[i],2,.6)).join("")}</tr>`).join("")+`<tr><td class="l"><b>λ<sub>j</sub></b></td>${P.lam.slice(0,4).map(v=>`<td><b>${nf(v,2)}</b></td>`).join("")}</tr>`;
+ const top=(e,s)=>e.map((v,i)=>[v,i]).filter(([v])=>s*v>0).sort((a,b)=>s*b[0]-s*a[0]).slice(0,3).map(([v,i])=>B[i].ten).join(", ");
+ $("#note-tai").innerHTML=`PC1: mọi trọng số cùng dấu → <b>“nhiệt độ chung” của thị trường</b> (lớn nhất: ${top(P.tai[0],1)}). PC2: dương ở ${top(P.tai[1],1)}; âm ở ${top(P.tai[1],-1)}. PC3: dương ở ${top(P.tai[2],1)}; âm ở ${top(P.tai[2],-1)}. Dấu của một vectơ riêng là tuỳ ý: đổi dấu cả cột thì ý nghĩa không đổi.`;
+ $("#say-scree").innerHTML=`Tổng các trị riêng = tr R = ${nf(P.lam.reduce((a,b)=>a+b,0),2)} = k. Chọn m theo quy tắc ≥ 80% → <b>m = ${P.m}</b>; quy tắc Kaiser (λ > 1) cũng cho ${P.kaiser}. Đường cam: phần trăm tích luỹ; đường đỏ nét đứt: mốc 80%.`;
+ $("#leg-sc").innerHTML=ckLeg()+`<i class="pt" style="background:var(--mut)"></i>Trước halving 1 · viền đậm: tuần mới nhất`;
+ const s0=C.pc[0],s1=C.pc[1],cm=[0,1,2,3,4].map(c=>{const ii=C.chu_ky.map((v,i)=>v==c?i:-1).filter(i=>i>=0);return ii.length?[s0.filter((_,i)=>C.chu_ky[i]==c).reduce((a,b)=>a+b,0)/ii.length,s1.filter((_,i)=>C.chu_ky[i]==c).reduce((a,b)=>a+b,0)/ii.length]:null});
+ $("#say-sc").innerHTML=`Tâm của từng chu kỳ trên (PC1, PC2): `+[1,2,3,4].map(c=>`chu kỳ ${c} (${pfx(cm[c][0])}; ${pfx(cm[c][1])})`).join(", ")+`. Các đám điểm dịch dần sang trái theo thời gian: tốc độ tăng trưởng của mạng giảm dần qua từng chu kỳ.`;
+
+ /* ổn định */
+ $("#t-ck").innerHTML=`<tr><th class="l">Chu kỳ</th><th class="hide-sm">Từ – đến</th><th>Số tuần</th><th>λ₁ (%)</th><th>λ₂ (%)</th><th>λ₃ (%)</th><th>|cos| PC1</th><th>|cos| PC2</th><th>|cos| PC3</th></tr>`+P.chu_ky.map(c=>`<tr><td class="l"><span style="color:${CKC[c.chu_ky]}">●</span> ${c.chu_ky}</td><td class="hide-sm">${dmy(c.tu)} – ${dmy(c.den)}</td><td>${c.so_tuan}</td>${c.giai_thich.slice(0,3).map(v=>`<td>${nf(v,1)}</td>`).join("")}${c.cos.map(v=>heat(v,2)).join("")}</tr>`).join("")+`<tr><td class="l"><b>Toàn mẫu</b></td><td class="hide-sm">${dmy(K.meta.tu)} – ${dmy(K.meta.den)}</td><td>${K.meta.n}</td>${P.expl.slice(0,3).map(v=>`<td><b>${nf(v,1)}</b></td>`).join("")}<td>1</td><td>1</td><td>1</td></tr>`;
+ $("#say-ck").innerHTML=`<b>Cách đọc:</b> PC1 có |cos| từ ${nf(Math.min(...cos1),2)} đến ${nf(Math.max(...cos1),2)} ở mọi chu kỳ, tức là “nhiệt độ chung” của thị trường là cấu trúc tương đối bền. PC2 và PC3 thì đổi hướng mạnh (|cos| có lúc gần 0): ý nghĩa của chúng phụ thuộc vào từng giai đoạn. Đây là bằng chứng đầu tiên cho thấy phân phối của X không giữ nguyên theo thời gian. (Chu kỳ 0, trước halving thứ nhất, chỉ có ${K.meta.n-P.chu_ky.reduce((a,c)=>a+c.so_tuan,0)} tuần nên không xét riêng.)`;
+
+ /* (iv) */
+ const F=K.fa;
+ $("#t-fa").innerHTML=`<tr><th class="l">Biến</th>${F.tai.map((_,j)=>`<th>F<sub>${j+1}</sub></th>`).join("")}<th>h²</th><th>ψ</th></tr>`+B.map((b,i)=>`<tr><td class="l">X<sub>${i+1}</sub> ${b.ten}</td>${F.tai.map(c=>heat(c[i],2)).join("")}<td>${nf(F.h2[i],2)}</td><td>${nf(F.psi[i],2)}</td></tr>`).join("");
+ const fl=j=>F.tai[j].map((v,i)=>[v,i]).filter(([v])=>v>=.5).sort((a,b)=>b[0]-a[0]).map(([v,i])=>B[i].ten).join(", ");
+ $("#say-fa").innerHTML=`Với ℓ = ${F.l} nhân tố (bằng số trị riêng lớn hơn 1): <b>F<sub>1</sub></b> tải mạnh vào ${fl(0)} → có thể gọi là <i>định giá và đà giá</i>; <b>F<sub>2</sub></b> vào ${fl(1)} → <i>mức sử dụng mạng</i>; <b>F<sub>3</sub></b> vào ${fl(2)} → <i>hạ tầng và dòng tiền sàn</i>. Xoay varimax giúp mỗi biến chủ yếu gắn với một nhân tố, nên dễ đặt tên hơn các thành phần chính. Lưu ý: F<sub>3</sub> có thể phản ánh một phần việc Coin Metrics theo dõi thêm nhiều sàn theo thời gian, chứ không hoàn toàn là hành vi nhà đầu tư.`;
+
+ /* (v–vi) */
+ $("#pl-kpi").innerHTML=`<div class="kpi"><b>${pl.n_hoc}</b><span>tuần trong D<sub>học</sub>: ${dmy(pl.hoc_tu)} – ${dmy(pl.hoc_den)} (chu kỳ 0–3)</span></div><div class="kpi"><b>${pl.n_thu}</b><span>tuần trong D<sub>thử</sub>: ${dmy(pl.thu_tu)} – ${dmy(pl.thu_den)} (chu kỳ 4)</span></div><div class="kpi"><b>${K.meta.H} tuần</b><span>chân trời dự báo; ngưỡng ±${K.meta.nguong_pct}% cho K = 3</span></div>`;
+ $("#pl-note").innerHTML=`Nhãn Y dựa trên lợi suất log 13 tuần tới, r = ln(P<sub>t+13</sub>/P<sub>t</sub>). K = 2: Y ~ Bernoulli, 1 nếu r &gt; 0. K = 3: Y ~ M(1; p<sub>1</sub>, p<sub>2</sub>, p<sub>3</sub>) với các lớp giảm &gt; 20% / đi ngang / tăng &gt; 20%. ĝ được ước lượng trên D<sub>học</sub> (chuẩn hoá và PCA cũng chỉ dùng D<sub>học</sub>), rồi tính ŷ trên D<sub>thử</sub>. Bỏ 13 tuần cuối của D<sub>học</sub> để nhãn của nó không dùng giá thuộc D<sub>thử</sub>.`;
+ $("#t-ss").innerHTML=`<tr><th class="l">Biến</th><th>TB học</th><th>TB thử</th><th>ĐLC học</th><th>ĐLC thử</th><th>p (KS)</th></tr>`+pl.so_sanh.map((s,j)=>`<tr><td class="l">X<sub>${j+1}</sub> ${B[j].ten}</td><td>${nf(s.tb_hoc,3)}</td><td>${nf(s.tb_thu,3)}</td><td>${nf(s.sd_hoc,3)}</td><td>${nf(s.sd_thu,3)}</td><td class="${s.p_ks<.05?"neg":""}">${s.p_ks<1e-4?"&lt; 0,0001":nf(s.p_ks,4)}</td></tr>`).join("")+
+  `<tr><td class="l">Tần suất lớp K = 3 (giảm / ngang / tăng)</td><td colspan="2">${pl.k3.tan_suat_hoc.map(v=>nf(v,0)+"%").join(" / ")}</td><td colspan="3">${pl.k3.tan_suat_thu.map(v=>nf(v,0)+"%").join(" / ")}</td></tr>`;
+ $("#say-ss").innerHTML=`Ở chu kỳ 4, các chỉ số tăng trưởng thấp hơn và dao động hẹp hơn nhiều so với các chu kỳ trước (chẳng hạn độ lệch chuẩn của tăng trưởng hashrate: ${nf(pl.so_sanh[4].sd_hoc,2)} → ${nf(pl.so_sanh[4].sd_thu,2)}). Tần suất các lớp cũng đổi: tuần “tăng mạnh” chiếm ${nf(pl.k3.tan_suat_hoc[2],0)}% D<sub>học</sub> nhưng chỉ ${nf(pl.k3.tan_suat_thu[2],0)}% D<sub>thử</sub>. Như vậy cả phân phối của X lẫn phân phối của Y đều thay đổi.`;
+ const row=(t,m,b)=>`<tr><td class="l">${t}</td><td>${pc(m.pc.acc_hoc)}</td><td><b>${pc(m.pc.acc_thu)}</b></td><td>${pc(m.tat_ca.acc_thu)}</td><td>${pc(m.co_so.acc_thu)}</td></tr>`;
+ $("#t-kq").innerHTML=`<tr><th class="l">Mô hình</th><th>Đúng trên D<sub>học</sub></th><th>Đúng trên D<sub>thử</sub> (${P.m} PC)</th><th>D<sub>thử</sub>, dùng cả ${K.meta.k} biến</th><th>Luôn đoán lớp đông nhất</th></tr>`+row("K = 2: logistic",pl.k2)+row("K = 3: logistic đa thức",pl.k3);
+ const L2=["Giảm","Tăng"],L3=["Giảm > 20%","Đi ngang","Tăng > 20%"];
+ const cmT=(cm,L)=>`<tr><th class="l">Thực tế \\ Dự báo</th>${L.map(l=>`<th>${l}</th>`).join("")}</tr>`+cm.map((r,i)=>`<tr><td class="l">${L[i]}</td>${r.map((v,j)=>`<td style="${i==j?"font-weight:700":""}">${v}</td>`).join("")}</tr>`).join("");
+ $("#t-cm2").innerHTML=cmT(pl.k2.pc.nham_lan,L2);$("#t-cm3").innerHTML=cmT(pl.k3.pc.nham_lan,L3);
+ $("#say-kq").innerHTML=`<b>Cách đọc:</b> trên D<sub>học</sub> mô hình đúng ${pc(pl.k2.pc.acc_hoc)} (K = 2), nhưng trên D<sub>thử</sub> chỉ đúng ${pc(pl.k2.pc.acc_thu)}, ngang mức đoán ngây thơ ${pc(pl.k2.co_so.acc_thu)}. Bảng nhầm lẫn cho thấy mô hình gần như luôn dự báo “tăng”, vì trong D<sub>học</sub> lớp tăng chiếm đa số. Dùng cả ${K.meta.k} biến thay vì ${P.m} PC cũng không khá hơn. Nguyên nhân chính là sự thay đổi phân phối ở bảng trên, chứ không phải do PCA làm mất thông tin.`;
+
+ /* nguồn */
+ $("#ng-body").innerHTML=`<h2 id="ngh">Nguồn dữ liệu và phương pháp</h2>
+ <h3>Dữ liệu</h3><ul><li>${M.nguon}; file tuần <code>data/btc_weekly.csv</code> tạo bởi <code>data/prepare_btc.py</code> (xem <code>data/README.md</code>).</li><li>Mẫu: ${M.n} tuần, ${dmy(M.tu)} – ${dmy(M.den)}. Bắt đầu từ 2012 vì các biến tăng trưởng 52 tuần cần một năm số liệu trước đó.</li></ul>
+ <h3>Các bước (theo Buổi 1)</h3><ol>
+ <li><b>(i) Đặc trưng:</b> X = (X<sub>1</sub>,…,X<sub>${M.k}</sub>)<sup>T</sup>; ước lượng μ̂, S, R. Dùng tốc độ tăng 52 tuần thay cho mức tuyệt đối, vì mức tuyệt đối (số địa chỉ, hashrate) tăng theo xu hướng, khi đó PC1 chỉ còn là “thời gian”.</li>
+ <li><b>(ii) N<sub>k</sub>:</b> Q–Q plot d² với χ²<sub>k</sub>; kiểm định Mardia (độ lệch, độ nhọn nhiều chiều); Shapiro–Wilk cho từng biến.</li>
+ <li><b>(iii) Đặc trưng của ma trận:</b> phân tích phổ R = PΛP<sup>T</sup>; tr R = Σλ<sub>j</sub> = k; chọn m theo tỷ lệ ≥ 80%. Lặp lại cho từng chu kỳ, so hướng vectơ riêng bằng |cos θ| = |e<sub>j</sub><sup>(c)T</sup> e<sub>j</sub>|.</li>
+ <li><b>(iv) Nhân tố:</b> ước lượng hợp lý cực đại (scikit-learn FactorAnalysis), ℓ = số trị riêng &gt; 1, xoay varimax.</li>
+ <li><b>(v) Phân lớp:</b> D<sub>học</sub> = chu kỳ 0–3, D<sub>thử</sub> = chu kỳ 4; so phân phối từng biến bằng kiểm định Kolmogorov–Smirnov hai mẫu.</li>
+ <li><b>(vi) Mô hình:</b> g(X) = P(Y = 1 | X) dạng logistic (K = 2) và logistic đa thức (K = 3) trên điểm PC; so với mô hình dùng cả ${M.k} biến và với cách luôn đoán lớp đông nhất.</li></ol>
+ <h3>Hạn chế</h3><ul><li>Các tuần liên tiếp phụ thuộc nhau, và nhãn 13 tuần của các tuần kề nhau chồng lấn: số tuần không phải số quan sát độc lập, các giá trị p chỉ để tham khảo.</li>
+ <li>Dữ liệu dòng tiền sàn phụ thuộc vào số sàn mà Coin Metrics theo dõi được; những năm đầu rất ít sàn.</li>
+ <li>Dữ liệu dừng ở ${dmy(M.den)} (bản GitHub của Coin Metrics chưa cập nhật). Chu kỳ 4 mới có ${P.chu_ky[3].so_tuan} tuần.</li>
+ <li>Chỉ có 4 chu kỳ: quá ít để khẳng định “quy luật chu kỳ”.</li></ul>
+ <h3>Chạy lại</h3><div class="say"><code>python data/prepare_btc.py</code> rồi <code>python data/bai-tap-1/phan_tich.py</code>. Trang này được tạo lại từ <code>giao_dien.html</code> với kết quả nhúng sẵn (<code>ket_qua.json</code>).</div>`;
+}
+
+/* ---------- biểu đồ phụ thuộc khung / khoảng ---------- */
+function drawCharts(){
+ if(TAB=="tq"){const g=agg(C.ngay,C.gia,TF,RG);chart($("#c-gia"),{x:g.x,series:[{n:"Giá",v:g.v}],log:true,bands:cycBands(g.x),fmt:v=>nf(v),tf:TF});
+  const p=agg(C.ngay,C.pc[0],TF,RG);chart($("#c-pc1"),{x:p.x,series:[{n:"PC1",v:p.v}],bands:cycBands(p.x),hlines:[{y:0}],fmt:v=>nf(v,1),tf:TF});
+  const v=C.pc[0],n=v.length,last=v[n-1],pct=v.filter(x=>x<=last).length/n*100;
+  $("#say-pc1").innerHTML=`PC1 cao khi định giá, đà giá và hoạt động mạng cùng tăng nóng (các đỉnh 2013, 2017, 2021); thấp ở các giai đoạn đáy. Tuần ${dmy(C.ngay[n-1])}: PC1 = ${pfx(last)}, cao hơn ${nf(pct)}% số tuần trong lịch sử.`}
+ if(TAB=="pc"){const s=[0,1,2].map(j=>agg(C.ngay,C.pc[j],TF,RG));chart($("#c-pcs"),{x:s[0].x,series:s.map((a,j)=>({n:"PC"+(j+1),v:a.v,c:["var(--acc)","var(--acc2)","var(--good)"][j],w:1.5})),bands:cycBands(s[0].x),hlines:[{y:0}],fmt:v=>nf(v,1),tf:TF});
+  bars($("#c-scree"),{labels:P.lam.map((_,j)=>"λ"+(j+1)),vals:P.expl,line:P.cum,hl:80,fmt:v=>nf(v,0)+"%",c:i=>i<P.m?"var(--acc)":"var(--mut)"});
+  const n=C.ngay.length;let i0=0;if(RG){const l=new Date(C.ngay[n-1]);l.setFullYear(l.getFullYear()-RG);const c=l.toISOString().slice(0,10);while(i0<n&&C.ngay[i0]<c)i0++}
+  const pts=[];for(let i=i0;i<n;i++)pts.push({x:C.pc[0][i],y:C.pc[1][i],c:CKC[C.chu_ky[i]],t:dmy(C.ngay[i])+" · chu kỳ "+C.chu_ky[i],r:i==n-1?6:2.4,o:i==n-1?1:.55,s:i==n-1});
+  scatter($("#c-sc"),{pts,xl:"PC1",yl:"PC2",h:420})}
+ if(TAB=="ch")scatter($("#c-qq"),{pts:K.chuan.d2.map((d,i)=>({x:K.chuan.q[i],y:d,r:2.2})),diag:true,xl:"Phân vị lý thuyết của χ²("+K.meta.k+")",yl:"d² quan sát (đã sắp xếp)",h:360});
+ if(TAB=="ck")bars($("#c-cos"),{labels:P.chu_ky.flatMap(c=>["PC1","PC2","PC3"].map(p=>p+"·"+c.chu_ky)),vals:P.chu_ky.flatMap(c=>c.cos),fmt:v=>nf(v,2),c:i=>CKC[P.chu_ky[Math.floor(i/3)].chu_ky],h:240});
+ if(TAB=="pl"){const pl=K.phan_lop,x=pl.ngay_thu,pr=pl.k2.pc.xs_thu.map(p=>p[1]*100),ix=Object.fromEntries(C.ngay.map((d,i)=>[d,i])),act=x.map(d=>(Math.exp(C.fwd[ix[d]])-1)*100);
+  chart($("#c-prob"),{x,series:[{n:"Xác suất tăng",v:pr},{n:"Lợi suất 13 tuần",v:act,c:"var(--acc2)"}],hlines:[{y:50,t:"50%"},{y:0}],fmt:v=>nf(v,0)+"%",tf:"W"})}}
+function setTab(t){TAB=t;$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));["tq","dt","ch","pc","ck","nt","pl","ng"].forEach(id=>$("#"+id).style.display=id==t?"":"none");
+ const tb=$(`#tabs button[data-t=${t}]`);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"center"});
+ $("#tfbox").style.display=t=="tq"||t=="pc"?"":"none";saveURL();drawCharts()}
+function saveURL(){history.replaceState(null,"","#"+TAB+"&k="+TF+"&r="+RG)}
+
+/* ---------- sáng / tối ---------- */
+const THEMES=[["","◐ Tự động"],["light","☀ Sáng"],["dark","☾ Tối"]];
+function paintTheme(){const t=document.documentElement.dataset.theme||"";$("#theme").textContent=THEMES.find(x=>x[0]==t)[1]}
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme||"",i=(THEMES.findIndex(x=>x[0]==t)+1)%3,n=THEMES[i][0];
+ if(n)document.documentElement.dataset.theme=n;else delete document.documentElement.dataset.theme;try{n?localStorage.setItem("theme",n):localStorage.removeItem("theme")}catch(e){}paintTheme()};
+paintTheme();
+
+$$("#tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$$("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();setTab(a.dataset.go)});
+$$("#tf button").forEach(b=>b.onclick=()=>{TF=b.dataset.v;$$("#tf button").forEach(x=>x.classList.toggle("on",x==b));saveURL();drawCharts()});
+$$("#rg button").forEach(b=>b.onclick=()=>{RG=+b.dataset.v;$$("#rg button").forEach(x=>x.classList.toggle("on",x==b));saveURL();drawCharts()});
+(()=>{const h=location.hash.slice(1).split("&"),p=Object.fromEntries(h.slice(1).map(x=>x.split("=")));
+ if(p.k&&"WM".includes(p.k)){TF=p.k;$$("#tf button").forEach(x=>x.classList.toggle("on",x.dataset.v==TF))}
+ if(p.r!=null&&["0","1","3","5","10"].includes(p.r)){RG=+p.r;$$("#rg button").forEach(x=>x.classList.toggle("on",x.dataset.v==p.r))}
+ TAB=["tq","dt","ch","pc","ck","nt","pl","ng"].includes(h[0])?h[0]:"tq"})();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawCharts,200)});
+renderStatic();setTab(TAB);
+</script>
+</body>
+</html>

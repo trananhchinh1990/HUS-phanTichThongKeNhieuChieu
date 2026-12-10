@@ -21,6 +21,7 @@ Dữ liệu theo ngày về giá và hoạt động trên chuỗi khối Bitcoin
 | `prepare_btc.py` | Script làm sạch, chạy bằng lệnh `python data/prepare_btc.py` |
 | `btc_daily.csv` | Dữ liệu theo **ngày**, 5.509 dòng, **24/04/2011 – 23/05/2026** |
 | `btc_weekly.csv` | Dữ liệu gộp theo **tuần** (tuần kết thúc Chủ nhật), 786 tuần, 01/05/2011 – 17/05/2026 |
+| `bai-tap-1/` | Bài tập 1: PCA, phân tích nhân tố và phân lớp pha chu kỳ trên dữ liệu tuần (xem `bai-tap-1/README.md`) |
 
 ## 3. Các biến
 
