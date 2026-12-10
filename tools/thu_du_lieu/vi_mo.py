@@ -161,7 +161,7 @@ def defillama():
             continue
         d = pd.DataFrame(r.json())
         s = d["totalCirculating"].apply(lambda v: (v or {}).get("peggedUSD"))
-        s.index = pd.to_datetime(pd.to_numeric(d["date"]), unit="s").normalize()
+        s.index = pd.DatetimeIndex(pd.to_datetime(pd.to_numeric(d["date"]), unit="s")).normalize()
         luu(ten, pd.to_numeric(s, errors="coerce") / 1e9, mo_ta + " (DefiLlama)")
 
 
