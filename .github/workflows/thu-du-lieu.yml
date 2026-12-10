@@ -1,0 +1,53 @@
+name: Thu thập dữ liệu
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/thu_du_lieu/**"
+      - ".github/workflows/thu-du-lieu.yml"
+  schedule:
+    - cron: "17 2 * * 1"   # 09:17 sáng thứ Hai (giờ Việt Nam)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thu-du-lieu
+  cancel-in-progress: false
+
+jobs:
+  tai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - name: Coin Metrics (BTC, ETH)
+        run: python tools/thu_du_lieu/coinmetrics.py btc eth 2>&1 | tee /tmp/cm.log
+        continue-on-error: true
+      - name: FRED
+        run: python tools/thu_du_lieu/fred.py 2>&1 | tee /tmp/fred.log
+        continue-on-error: true
+      - name: Ghi nhật ký
+        run: |
+          mkdir -p data/nguon
+          {
+            echo "# Nhật ký lần thu thập gần nhất"
+            echo
+            echo "Chạy lúc: $(date -u '+%Y-%m-%d %H:%M UTC') · commit kích hoạt: ${GITHUB_SHA::7}"
+            echo; echo "## Coin Metrics"; echo '```'; cat /tmp/cm.log 2>/dev/null; echo '```'
+            echo; echo "## FRED"; echo '```'; cat /tmp/fred.log 2>/dev/null; echo '```'
+          } > data/nguon/nhat_ky.md
+      - name: Commit dữ liệu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nguon
+          if git diff --cached --quiet; then echo "Không có thay đổi"; exit 0; fi
+          git commit -m "Dữ liệu: cập nhật data/nguon ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
