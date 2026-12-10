@@ -9,4 +9,7 @@
 | `ls_3t.csv` | Lợi suất trái phiếu Chính phủ Mỹ kỳ hạn 3 Mo, % (Bộ Tài chính Mỹ) |
 | `m2.csv` | Cung tiền M2 Mỹ, tỷ USD, đã điều chỉnh mùa vụ (FRED M2SL) |
 | `rrp.csv` | Repo ngược qua đêm của Fed (ON RRP) được chấp nhận, tỷ USD/ngày (NY Fed) |
+| `stablecoin_tong.csv` | Tổng cung stablecoin neo USD, tỷ USD (DefiLlama) |
 | `tga.csv` | Số dư Tài khoản Kho bạc tại Fed (TGA), tỷ USD (Bộ Tài chính Mỹ, Daily Treasury Statement) |
+| `usdc.csv` | Cung USDC, tỷ USD (DefiLlama) |
+| `usdt.csv` | Cung USDT (Tether), tỷ USD (DefiLlama) |

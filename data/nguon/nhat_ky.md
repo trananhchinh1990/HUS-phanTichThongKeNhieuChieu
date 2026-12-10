@@ -1,6 +1,6 @@
 # Nhật ký lần thu thập gần nhất
 
-Chạy lúc: 2026-12-10 15:55 UTC · commit kích hoạt: 9ae28f0
+Chạy lúc: 2026-12-10 15:59 UTC · commit kích hoạt: 7d4c96d
 
 ## Coin Metrics
 ```
@@ -27,8 +27,8 @@ etf-flow-btc: đã có đến 2026-12-08, bỏ qua lần này
 btc-liquidations-1d: đã có đến 2026-12-09, bỏ qua lần này
 sopr: 1455 ngày, 2022-12-10 → 2026-12-03, cột = ['sopr']
 funding-rate: 4362 ngày, 2022-12-10 00:00:00 → 2026-12-02 16:00:00, cột = ['fundingRate', 'markPrice']
-open-interest-futures: 1446 ngày, 2022-12-10 → 2026-12-08, cột = ['binance', 'bybit', 'okx', 'bitget', 'deribit', 'bitmex', 'huobi', 'bitfinex']
-etf-btc-total: 718 ngày, 2024-01-11 → 2026-12-08, cột = ['etfBtcTotal']
+open-interest-futures: đã có đến 2026-12-08, bỏ qua lần này
+etf-btc-total: đã có đến 2026-12-08, bỏ qua lần này
 ```
 
 ## Yahoo Finance
@@ -53,7 +53,9 @@ tga: 2861 quan sát, 2015-01-02 → 2026-12-08
 ls_3t: 4236 quan sát, 2010-01-04 → 2026-12-09
 ls_2n: 4236 quan sát, 2010-01-04 → 2026-12-09
 ls_10n: 4236 quan sát, 2010-01-04 → 2026-12-09
-defillama: lỗi AttributeError: 'Series' object has no attribute 'normalize'
+stablecoin_tong: 3299 quan sát, 2017-11-29 → 2026-12-10
+usdt: 3299 quan sát, 2017-11-29 → 2026-12-10
+usdc: 3013 quan sát, 2018-09-11 → 2026-12-10
 fed_tong_tai_san: 1251 quan sát, 2002-12-18 → 2026-12-02
 m2: 814 quan sát, 1959-01-01 → 2026-10-01
 ```
