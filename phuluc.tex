@@ -1,0 +1,66 @@
+%====================================================================
+% PHỤ LỤC: kiến thức của các môn học khác được thầy nhắc lại.
+% Mỗi chủ đề là một \subsection, gắn \label để dẫn chiếu từ các buổi học.
+%====================================================================
+\appendix
+\section{Phụ lục: kiến thức bổ trợ}
+
+\subsection{Hạng, vectơ riêng, trị riêng, vết ma trận và ứng dụng}
+\label{pl:hang-vectorieng-vet}
+\emph{Nhắc lại ở Buổi 1, mục (iii).}
+
+Cả ba công cụ áp dụng cho ma trận hiệp phương sai $\Sigma=\Var(\vect{X})$
+($k\times k$, đối xứng, nửa xác định dương), phục vụ phân tích thành phần chính (PCA)
+và phân tích nhân tố.
+
+\textbf{1. Hạng: dữ liệu thực sự có bao nhiêu chiều.}
+\begin{itemize}[nosep]
+  \item Nếu $\rank\Sigma=r<k$ thì có $k-r$ quan hệ tuyến tính chính xác giữa các $X_i$
+        (ví dụ $X_3=X_1+X_2$): $\vect{X}$ chỉ nằm trong một không gian con $r$ chiều,
+        một số biến là thừa.
+  \item Với $\Nm[k]{\vect{\mu}}{\Sigma}$: nếu $\Sigma$ không đủ hạng thì $\det\Sigma=0$,
+        phân phối không có hàm mật độ trên $\R^k$ (phân phối suy biến).
+  \item Với mẫu cỡ $n$: hạng của ma trận hiệp phương sai mẫu $S$ không vượt quá
+        $\min(n-1,k)$, nên cần $n>k$ thì $S$ mới có khả năng khả nghịch.
+  \item $\rank\Sigma$ bằng số trị riêng khác $0$, cũng là số thành phần chính có ý nghĩa.
+\end{itemize}
+
+\textbf{2. Vectơ riêng, trị riêng: công cụ trung tâm của PCA.}
+Vì $\Sigma$ đối xứng nên
+\[
+\Sigma=P\Lambda P\T,\qquad \Lambda=\diag(\lambda_1\ge\dots\ge\lambda_k\ge0),
+\]
+với các cột $\vect{e}_1,\dots,\vect{e}_k$ của $P$ là các vectơ riêng trực chuẩn.
+\begin{itemize}[nosep]
+  \item Vectơ riêng là hướng của thành phần chính: $PC_j=\vect{e}_j\T(\vect{X}-\vect{\mu})$.
+  \item Trị riêng là phương sai của thành phần chính: $\Var(PC_j)=\lambda_j$;
+        các $PC_j$ đôi một không tương quan. $PC_1$ là tổ hợp tuyến tính có phương sai
+        lớn nhất; $PC_2$ có phương sai lớn nhất trong các tổ hợp không tương quan với $PC_1$; \dots
+  \item Ý nghĩa hình học với $N_k$: các mặt mức của hàm mật độ là ellipsoid, có trục
+        theo các hướng $\vect{e}_j$ và độ dài nửa trục tỉ lệ với $\sqrt{\lambda_j}$.
+  \item Phân tích nhân tố (phương pháp thành phần chính): hệ số tải được ước lượng
+        bằng $\sqrt{\lambda_j}\,\vect{e}_j$.
+\end{itemize}
+
+\textbf{3. Vết: tổng phương sai.}
+\[
+\tr\Sigma=\sum_{i=1}^{k}\Var(X_i)=\sum_{j=1}^{k}\lambda_j .
+\]
+\begin{itemize}[nosep]
+  \item Đổi sang các thành phần chính giữ nguyên tổng phương sai, chỉ phân bổ lại
+        sang các hướng mới.
+  \item Chọn số thành phần chính $m$: tỉ lệ phương sai giải thích bởi $m$ thành phần đầu là
+        $\dfrac{\lambda_1+\dots+\lambda_m}{\tr\Sigma}$; thường chọn $m$ nhỏ nhất để tỉ lệ này
+        đạt khoảng 80--90\%. Đây là lý do $PC$ chỉ có $m\le k$ thành phần.
+  \item Với ma trận tương quan $R$ (biến đã chuẩn hoá): $\tr R=k$.
+\end{itemize}
+
+\textbf{Ví dụ ($k=2$).} $\Sigma=\begin{pmatrix}3&1\\1&3\end{pmatrix}$.
+\begin{itemize}[nosep]
+  \item Hạng: $\rank\Sigma=2$ vì $\det\Sigma=8\ne0$.
+  \item Trị riêng, vectơ riêng: $\lambda_1=4$, $\vect{e}_1=\tfrac{1}{\sqrt2}(1,1)\T$;
+        \ $\lambda_2=2$, $\vect{e}_2=\tfrac{1}{\sqrt2}(1,-1)\T$.
+  \item Vết: $\tr\Sigma=6=4+2$.
+  \item Kết luận: $PC_1=\tfrac{1}{\sqrt2}(X_1+X_2)$ (sau khi trừ trung bình) giải thích
+        $4/6\approx67\%$ tổng phương sai.
+\end{itemize}

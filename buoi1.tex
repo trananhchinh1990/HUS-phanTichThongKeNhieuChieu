@@ -30,12 +30,6 @@ Hạn (deadline) & 10/12 -- 5/1 & 20/1 -- 10/2 & 15/2 -- 15/3 \\ \hline
 \end{tabular}
 \end{center}
 
-\begin{dexuat}[title={Cần xác nhận}]
-Trên bảng chỉ ghi ``$(2\div 3)$'' dưới bài 1 và ``$(1)$'' dưới bài 2, không có chú thích.
-Có thể đó là số người mỗi nhóm (bài 1 làm nhóm 2--3 người, bài 2 làm cá nhân).
-Hỏi lại thầy hoặc bạn cùng lớp để ghi cho đúng.
-\end{dexuat}
-
 %====================================================================
 \subsection{Trao đổi}
 
@@ -114,7 +108,7 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         dữ liệu lên các trục mới: đây là phép biến đổi trực giao, nên dữ liệu không thay đổi
         (khoảng cách giữa các điểm và tổng phương sai được bảo toàn), chỉ đổi cách biểu diễn.
 
-        $\Rightarrow$ Sử dụng đặc trưng của ma trận:
+        $\Rightarrow$ Sử dụng đặc trưng của ma trận (xem thêm Phụ lục~\ref{pl:hang-vectorieng-vet}):
         \begin{itemize}[nosep]
           \item vectơ riêng, trị riêng: $A\vect{x}=\lambda\vect{x}$, \ $\vect{x}\ne\vect{0}$;
           \item hạng (rank): với ma trận đối xứng như $\Sigma$,
@@ -275,64 +269,6 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
                 $\hookrightarrow$ hồi quy logistic đa thức (multinomial logistic).
         \end{itemize}
 \end{enumerate}
-
-\begin{dexuat}[title={Đề xuất bổ sung: ứng dụng của hạng, vectơ riêng, vết ma trận}]
-Cả ba công cụ áp dụng cho ma trận hiệp phương sai $\Sigma=\Var(\vect{X})$
-($k\times k$, đối xứng, nửa xác định dương), phục vụ phân tích thành phần chính (PCA)
-và phân tích nhân tố.
-
-\textbf{1. Hạng: dữ liệu thực sự có bao nhiêu chiều.}
-\begin{itemize}[nosep]
-  \item Nếu $\rank\Sigma=r<k$ thì có $k-r$ quan hệ tuyến tính chính xác giữa các $X_i$
-        (ví dụ $X_3=X_1+X_2$): $\vect{X}$ chỉ nằm trong một không gian con $r$ chiều,
-        một số biến là thừa.
-  \item Với $\Nm[k]{\vect{\mu}}{\Sigma}$: nếu $\Sigma$ không đủ hạng thì $\det\Sigma=0$,
-        phân phối không có hàm mật độ trên $\R^k$ (phân phối suy biến).
-  \item Với mẫu cỡ $n$: hạng của ma trận hiệp phương sai mẫu $S$ không vượt quá
-        $\min(n-1,k)$, nên cần $n>k$ thì $S$ mới có khả năng khả nghịch.
-  \item $\rank\Sigma$ bằng số trị riêng khác $0$, cũng là số thành phần chính có ý nghĩa.
-\end{itemize}
-
-\textbf{2. Vectơ riêng, trị riêng: công cụ trung tâm của PCA.}
-Vì $\Sigma$ đối xứng nên
-\[
-\Sigma=P\Lambda P\T,\qquad \Lambda=\diag(\lambda_1\ge\dots\ge\lambda_k\ge0),
-\]
-với các cột $\vect{e}_1,\dots,\vect{e}_k$ của $P$ là các vectơ riêng trực chuẩn.
-\begin{itemize}[nosep]
-  \item Vectơ riêng là hướng của thành phần chính: $PC_j=\vect{e}_j\T(\vect{X}-\vect{\mu})$.
-  \item Trị riêng là phương sai của thành phần chính: $\Var(PC_j)=\lambda_j$;
-        các $PC_j$ đôi một không tương quan. $PC_1$ là tổ hợp tuyến tính có phương sai
-        lớn nhất; $PC_2$ có phương sai lớn nhất trong các tổ hợp không tương quan với $PC_1$; \dots
-  \item Ý nghĩa hình học với $N_k$: các mặt mức của hàm mật độ là ellipsoid, có trục
-        theo các hướng $\vect{e}_j$ và độ dài nửa trục tỉ lệ với $\sqrt{\lambda_j}$.
-  \item Phân tích nhân tố (phương pháp thành phần chính): hệ số tải được ước lượng
-        bằng $\sqrt{\lambda_j}\,\vect{e}_j$.
-\end{itemize}
-
-\textbf{3. Vết: tổng phương sai.}
-\[
-\tr\Sigma=\sum_{i=1}^{k}\Var(X_i)=\sum_{j=1}^{k}\lambda_j .
-\]
-\begin{itemize}[nosep]
-  \item Đổi sang các thành phần chính giữ nguyên tổng phương sai, chỉ phân bổ lại
-        sang các hướng mới.
-  \item Chọn số thành phần chính $m$: tỉ lệ phương sai giải thích bởi $m$ thành phần đầu là
-        $\dfrac{\lambda_1+\dots+\lambda_m}{\tr\Sigma}$; thường chọn $m$ nhỏ nhất để tỉ lệ này
-        đạt khoảng 80--90\%. Đây là lý do $PC$ chỉ có $m\le k$ thành phần.
-  \item Với ma trận tương quan $R$ (biến đã chuẩn hoá): $\tr R=k$.
-\end{itemize}
-
-\textbf{Ví dụ ($k=2$).} $\Sigma=\begin{pmatrix}3&1\\1&3\end{pmatrix}$.
-\begin{itemize}[nosep]
-  \item Hạng: $\rank\Sigma=2$ vì $\det\Sigma=8\ne0$.
-  \item Trị riêng, vectơ riêng: $\lambda_1=4$, $\vect{e}_1=\tfrac{1}{\sqrt2}(1,1)\T$;
-        \ $\lambda_2=2$, $\vect{e}_2=\tfrac{1}{\sqrt2}(1,-1)\T$.
-  \item Vết: $\tr\Sigma=6=4+2$.
-  \item Kết luận: $PC_1=\tfrac{1}{\sqrt2}(X_1+X_2)$ (sau khi trừ trung bình) giải thích
-        $4/6\approx67\%$ tổng phương sai.
-\end{itemize}
-\end{dexuat}
 
 \begin{dexuat}[title={Cần đối chiếu}]
 Sơ đồ SEM ghi $PC_1\dots PC_2$ (cả bảng và vở); (iv) điều kiện $\ell\ll m$ giữ như vở
