@@ -12,3 +12,6 @@ Nguồn: BGeometrics, https://bitcoin-data.com/v1/ (gói miễn phí).
 | `etf-flow-btc.csv` | Dòng BTC ròng vào/ra các ETF Bitcoin giao ngay |
 | `btc-liquidations-1d.csv` | Giá trị thanh lý hợp đồng phái sinh BTC trong ngày |
 | `sopr.csv` | SOPR: tỷ số giá bán / giá mua của coin được tiêu trong ngày |
+| `funding-rate.csv` | Funding rate hợp đồng vĩnh cửu BTC (đòn bẩy phe mua / phe bán) |
+| `open-interest-futures.csv` | Open interest hợp đồng tương lai BTC |
+| `etf-btc-total.csv` | Tổng BTC do các ETF Bitcoin giao ngay nắm giữ |

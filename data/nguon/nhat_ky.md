@@ -1,6 +1,6 @@
 # Nhật ký lần thu thập gần nhất
 
-Chạy lúc: 2026-12-10 14:31 UTC · commit kích hoạt: fb4a073
+Chạy lúc: 2026-12-10 15:55 UTC · commit kích hoạt: 9ae28f0
 
 ## Coin Metrics
 ```
@@ -16,28 +16,46 @@ eth: 4152 ngày × 31 chỉ số, 2015-07-30 → 2026-12-10; từ chối 0
 
 ## BGeometrics
 ```
-coins-addr-10K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['coinsAddr10Kbtc']
-coins-addr-10K-1K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['coinsAddr10Kto1Kbtc']
-coins-addr-1K-100-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['coinsAddr1Kto100btc']
-balance-addr-10K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['balAddr10Kbtc']
-balance-addr-10K-1K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['balAddr10Kto1Kbtc']
-cdd: 1458 ngày, 2022-12-10 → 2026-12-09, cột = ['cdd']
-hodl-waves-supply: 1461 ngày, 2022-12-10 → 2026-12-09, cột = ['age_0d_1d', 'age_1d_1w', 'age_1w_1m', 'age_1m_3m', 'age_3m_6m', 'age_6m_1y', 'age_1y_2y', 'age_2y_3y']
-etf-flow-btc: 718 ngày, 2024-01-11 → 2026-12-08, cột = ['etfFlow']
-btc-liquidations-1d: 249 ngày, 2026-03-01 → 2026-12-09, cột = ['totalLiquidationsUsd', 'longLiquidationsUsd', 'shortLiquidationsUsd']
+coins-addr-10K-BTC: đã có đến 2026-12-09, bỏ qua lần này
+coins-addr-10K-1K-BTC: đã có đến 2026-12-09, bỏ qua lần này
+coins-addr-1K-100-BTC: đã có đến 2026-12-09, bỏ qua lần này
+balance-addr-10K-BTC: đã có đến 2026-12-09, bỏ qua lần này
+balance-addr-10K-1K-BTC: đã có đến 2026-12-09, bỏ qua lần này
+cdd: đã có đến 2026-12-09, bỏ qua lần này
+hodl-waves-supply: đã có đến 2026-12-09, bỏ qua lần này
+etf-flow-btc: đã có đến 2026-12-08, bỏ qua lần này
+btc-liquidations-1d: đã có đến 2026-12-09, bỏ qua lần này
 sopr: 1455 ngày, 2022-12-10 → 2026-12-03, cột = ['sopr']
+funding-rate: 4362 ngày, 2022-12-10 00:00:00 → 2026-12-02 16:00:00, cột = ['fundingRate', 'markPrice']
+open-interest-futures: 1446 ngày, 2022-12-10 → 2026-12-08, cột = ['binance', 'bybit', 'okx', 'bitget', 'deribit', 'bitmex', 'huobi', 'bitfinex']
+etf-btc-total: 718 ngày, 2024-01-11 → 2026-12-08, cột = ['etfBtcTotal']
 ```
 
 ## Yahoo Finance
 ```
-/home/runner/work/HUS-phanTichThongKeNhieuChieu/HUS-phanTichThongKeNhieuChieu/tools/thu_du_lieu/yahoo.py:43: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
-  df = pd.concat(cols, axis=1).sort_index()
-^IXIC: 4260 phiên, 2010-01-04 → 2026-12-09
-^GSPC: 4260 phiên, 2010-01-04 → 2026-12-09
+^IXIC: 4261 phiên, 2010-01-04 → 2026-12-10
+^GSPC: 4261 phiên, 2010-01-04 → 2026-12-10
 ^VIX: 4264 phiên, 2010-01-04 → 2026-12-10
 DX-Y.NYB: 4262 phiên, 2010-01-04 → 2026-12-10
 ^TNX: 4259 phiên, 2010-01-04 → 2026-12-10
+^FVX: 4259 phiên, 2010-01-04 → 2026-12-10
+^IRX: 4259 phiên, 2010-01-04 → 2026-12-10
 GC=F: 4261 phiên, 2010-01-04 → 2026-12-10
+```
+
+## Vĩ mô Mỹ
+```
+effr: 4254 quan sát, 2010-01-04 → 2026-12-09
+fed_muc_tieu_duoi: 4254 quan sát, 2010-01-04 → 2026-12-09
+fed_muc_tieu_tren: 4254 quan sát, 2010-01-04 → 2026-12-09
+rrp: 3231 quan sát, 2014-01-02 → 2026-12-09
+tga: 2861 quan sát, 2015-01-02 → 2026-12-08
+ls_3t: 4236 quan sát, 2010-01-04 → 2026-12-09
+ls_2n: 4236 quan sát, 2010-01-04 → 2026-12-09
+ls_10n: 4236 quan sát, 2010-01-04 → 2026-12-09
+defillama: lỗi AttributeError: 'Series' object has no attribute 'normalize'
+fed_tong_tai_san: 1251 quan sát, 2002-12-18 → 2026-12-02
+m2: 814 quan sát, 1959-01-01 → 2026-10-01
 ```
 
 ## FRED
