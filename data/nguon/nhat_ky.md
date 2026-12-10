@@ -1,6 +1,6 @@
 # Nhật ký lần thu thập gần nhất
 
-Chạy lúc: 2026-12-10 14:21 UTC · commit kích hoạt: d05b1bc
+Chạy lúc: 2026-12-10 14:31 UTC · commit kích hoạt: fb4a073
 
 ## Coin Metrics
 ```
@@ -14,78 +14,39 @@ eth: danh mục community có 31 chỉ số tần suất ngày
 eth: 4152 ngày × 31 chỉ số, 2015-07-30 → 2026-12-10; từ chối 0
 ```
 
+## BGeometrics
+```
+coins-addr-10K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['coinsAddr10Kbtc']
+coins-addr-10K-1K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['coinsAddr10Kto1Kbtc']
+coins-addr-1K-100-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['coinsAddr1Kto100btc']
+balance-addr-10K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['balAddr10Kbtc']
+balance-addr-10K-1K-BTC: 1437 ngày, 2022-12-10 → 2026-12-09, cột = ['balAddr10Kto1Kbtc']
+cdd: 1458 ngày, 2022-12-10 → 2026-12-09, cột = ['cdd']
+hodl-waves-supply: 1461 ngày, 2022-12-10 → 2026-12-09, cột = ['age_0d_1d', 'age_1d_1w', 'age_1w_1m', 'age_1m_3m', 'age_3m_6m', 'age_6m_1y', 'age_1y_2y', 'age_2y_3y']
+etf-flow-btc: 718 ngày, 2024-01-11 → 2026-12-08, cột = ['etfFlow']
+btc-liquidations-1d: 249 ngày, 2026-03-01 → 2026-12-09, cột = ['totalLiquidationsUsd', 'longLiquidationsUsd', 'shortLiquidationsUsd']
+sopr: 1455 ngày, 2022-12-10 → 2026-12-03, cột = ['sopr']
+```
+
+## Yahoo Finance
+```
+/home/runner/work/HUS-phanTichThongKeNhieuChieu/HUS-phanTichThongKeNhieuChieu/tools/thu_du_lieu/yahoo.py:43: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  df = pd.concat(cols, axis=1).sort_index()
+^IXIC: 4260 phiên, 2010-01-04 → 2026-12-09
+^GSPC: 4260 phiên, 2010-01-04 → 2026-12-09
+^VIX: 4264 phiên, 2010-01-04 → 2026-12-10
+DX-Y.NYB: 4262 phiên, 2010-01-04 → 2026-12-10
+^TNX: 4259 phiên, 2010-01-04 → 2026-12-10
+GC=F: 4261 phiên, 2010-01-04 → 2026-12-10
+```
+
 ## FRED
 ```
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 540, in _make_request
-    response = conn.getresponse()
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 638, in getresponse
-    httplib_response = super().getresponse()
-                       ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1478, in getresponse
-    response.begin()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 343, in begin
-    version, status, reason = self._read_status()
-                              ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 304, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 720, in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1264, in recv_into
-    return self.read(nbytes, buffer)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1116, in read
-    return self._sslobj.read(len, buffer)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: The read operation timed out
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
-    resp = conn.urlopen(
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
-    retries = retries.increment(
-              ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 510, in increment
-    raise reraise(type(error), error, _stacktrace)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
-    raise value
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
-    response = self._make_request(
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 542, in _make_request
-    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
-    raise ReadTimeoutError(
-urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/HUS-phanTichThongKeNhieuChieu/HUS-phanTichThongKeNhieuChieu/tools/thu_du_lieu/fred.py", line 54, in <module>
-    main()
-  File "/home/runner/work/HUS-phanTichThongKeNhieuChieu/HUS-phanTichThongKeNhieuChieu/tools/thu_du_lieu/fred.py", line 32, in main
-    r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid}, timeout=120,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 87, in get
-    return request("get", url, params=params, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
-    return session.request(method=method, url=url, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
-    raise ReadTimeout(e, request=request)
-requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)
+M2SL: lỗi mạng ReadTimeout
+M2SL: lỗi mạng ReadTimeout
+M2SL: không tải được
+WALCL: lỗi mạng ReadTimeout
+WALCL: lỗi mạng ReadTimeout
+WALCL: không tải được
+Hai chuỗi đầu đều hỏng: FRED đang chặn máy GitHub, bỏ qua FRED lần này.
 ```
