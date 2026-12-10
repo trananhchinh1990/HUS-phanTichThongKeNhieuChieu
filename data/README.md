@@ -81,3 +81,18 @@ import pandas as pd
 d = pd.read_csv("data/btc_daily.csv", parse_dates=["date"], index_col="date")
 w = pd.read_csv("data/btc_weekly.csv", parse_dates=["week_end"], index_col="week_end")
 ```
+
+## Dữ liệu tự động cập nhật (`nguon/`) và bảng sự kiện (`su_kien/`)
+
+Workflow GitHub Actions `.github/workflows/thu-du-lieu.yml` chạy mỗi sáng thứ Hai (giờ Việt Nam). Nó cũng chạy khi các script trong `tools/thu_du_lieu/` thay đổi. Workflow tải dữ liệu về `data/nguon/`, rồi ghi kết quả từng nguồn vào `nguon/nhat_ky.md`.
+
+| Nguồn | File | Nội dung | Độ dài |
+|---|---|---|---|
+| Coin Metrics Community | `coinmetrics_btc.csv`, `coinmetrics_eth.csv` | 31 chỉ số miễn phí (giá, địa chỉ, giao dịch, dòng sàn…) | BTC từ 2009, ETH từ 2015 |
+| BGeometrics (bitcoin-data.com) | `bgeometrics/*.csv` | Số lượng và lượng BTC của nhóm ví >10k, 1k–10k, 100–1k BTC; Coin Days Destroyed; HODL waves; SOPR; dòng ETF; thanh lý phái sinh | 4 năm gần nhất (gói miễn phí); mỗi lần chạy gộp thêm dữ liệu mới, nên chuỗi dài dần |
+| Yahoo Finance | `thi_truong.csv` | Nasdaq, S&P 500, VIX, DXY, lợi suất 10 năm, vàng (biến kiểm soát) | từ 2010 |
+| FRED | `fred.csv` | M2, bảng cân đối Fed… | Hiện FRED chặn máy chủ GitHub nên chưa có file này |
+
+Lưu ý khi đọc "ví lớn": số liệu tính theo **địa chỉ**, không theo **chủ thể**. Ví lạnh của sàn và của quỹ ETF thường nằm trong nhóm >10k BTC. Vì vậy, một lần sàn gom coin về một địa chỉ có thể trông như "cá voi mua".
+
+`su_kien/su_kien.csv` là bảng các cú sốc cung lớn (chính phủ bán coin tịch thu, Mt.Gox trả nợ, LFG bán, ETF, thanh lý…), có nguồn đối chiếu; xem `su_kien/README.md`.
