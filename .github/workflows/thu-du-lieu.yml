@@ -36,6 +36,9 @@ jobs:
       - name: Yahoo Finance (Nasdaq, S&P 500, VIX, DXY, lợi suất 10 năm, vàng)
         run: python tools/thu_du_lieu/yahoo.py 2>&1 | tee /tmp/yh.log
         continue-on-error: true
+      - name: Vĩ mô Mỹ (NY Fed, Bộ Tài chính, DBnomics, DefiLlama)
+        run: timeout 1200 python tools/thu_du_lieu/vi_mo.py 2>&1 | tee /tmp/vm.log
+        continue-on-error: true
       - name: FRED
         run: timeout 600 python tools/thu_du_lieu/fred.py 2>&1 | tee /tmp/fred.log
         continue-on-error: true
@@ -49,6 +52,7 @@ jobs:
             echo; echo "## Coin Metrics"; echo '```'; cat /tmp/cm.log 2>/dev/null; echo '```'
             echo; echo "## BGeometrics"; echo '```'; cat /tmp/bg.log 2>/dev/null; echo '```'
             echo; echo "## Yahoo Finance"; echo '```'; cat /tmp/yh.log 2>/dev/null; echo '```'
+            echo; echo "## Vĩ mô Mỹ"; echo '```'; cat /tmp/vm.log 2>/dev/null; echo '```'
             echo; echo "## FRED"; echo '```'; cat /tmp/fred.log 2>/dev/null; echo '```'
           } > data/nguon/nhat_ky.md
       - name: Commit dữ liệu

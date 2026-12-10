@@ -27,7 +27,11 @@ ENDPOINT = {
     "etf-flow-btc": "Dòng BTC ròng vào/ra các ETF Bitcoin giao ngay",
     "btc-liquidations-1d": "Giá trị thanh lý hợp đồng phái sinh BTC trong ngày",
     "sopr": "SOPR: tỷ số giá bán / giá mua của coin được tiêu trong ngày",
+    "funding-rate": "Funding rate hợp đồng vĩnh cửu BTC (đòn bẩy phe mua / phe bán)",
+    "open-interest-futures": "Open interest hợp đồng tương lai BTC",
+    "etf-btc-total": "Tổng BTC do các ETF Bitcoin giao ngay nắm giữ",
 }
+MOI_NGAY = 5   # bỏ qua endpoint đã có số liệu trong 5 ngày gần đây, để dành lượt gọi miễn phí cho endpoint khác
 
 
 def lay(ep):
@@ -49,7 +53,18 @@ def lay(ep):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    goi = 0
     for ep, mota in ENDPOINT.items():
+        f = OUT / f"{ep}.csv"
+        if f.exists():
+            cuoi = pd.read_csv(f, usecols=["d"])["d"].max()
+            if pd.Timestamp(cuoi) >= pd.Timestamp.today().normalize() - pd.Timedelta(days=MOI_NGAY):
+                print(f"{ep}: đã có đến {cuoi}, bỏ qua lần này")
+                continue
+        if goi >= 9:
+            print("Đã dùng 9 lượt trong lần chạy này (giới hạn miễn phí 10/giờ), các endpoint còn lại để lần sau.")
+            break
+        goi += 1
         js = lay(ep)
         if js == "het_luot":
             print("Hết lượt gọi miễn phí, dừng; lần chạy sau sẽ tiếp tục.")
@@ -61,7 +76,6 @@ def main():
             print(f"{ep}: không có cột d, các cột = {list(moi.columns)[:10]}")
             continue
         moi = moi.drop(columns=[c for c in ("unixTs",) if c in moi.columns])
-        f = OUT / f"{ep}.csv"
         if f.exists():
             cu = pd.read_csv(f, dtype={"d": str})
             moi = pd.concat([cu, moi]).drop_duplicates("d", keep="last")

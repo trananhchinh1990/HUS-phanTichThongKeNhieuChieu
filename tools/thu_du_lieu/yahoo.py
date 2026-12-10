@@ -16,7 +16,9 @@ MA = {
     "^GSPC": "S&P 500",
     "^VIX": "Chỉ số biến động VIX",
     "DX-Y.NYB": "Chỉ số đô la Mỹ DXY",
-    "^TNX": "Lợi suất trái phiếu Mỹ 10 năm (×10 trước 2008, nay = %)",
+    "^TNX": "Lợi suất trái phiếu Mỹ 10 năm, %",
+    "^FVX": "Lợi suất trái phiếu Mỹ 5 năm, %",
+    "^IRX": "Lợi suất tín phiếu Mỹ 13 tuần, % (sát lãi suất Fed)",
     "GC=F": "Vàng kỳ hạn",
 }
 
@@ -40,7 +42,7 @@ def main():
         print(f"{ma}: {s.notna().sum()} phiên, {s.index.min().date()} → {s.index.max().date()}")
         time.sleep(1)
     if cols:
-        df = pd.concat(cols, axis=1).sort_index()
+        df = pd.concat(cols, axis=1, sort=True)
         df.index.name = "date"
         df.to_csv(OUT / "thi_truong.csv", float_format="%.6g")
         (OUT / "thi_truong_mo_ta.md").write_text("Nguồn: Yahoo Finance (giá đóng cửa ngày).\n\n| Mã | Mô tả |\n|---|---|\n"
