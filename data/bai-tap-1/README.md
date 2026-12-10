@@ -1,21 +1,29 @@
-# Bài tập 1: nhận diện pha chu kỳ Bitcoin qua dữ liệu on-chain
+# Bài tập 1: chu kỳ Bitcoin dưới hai giả định
 
-Áp dụng các nội dung (i)–(vi) của Buổi 1 lên dữ liệu tuần trong `data/btc_weekly.csv`. Nguồn dữ liệu được mô tả trong `data/README.md`.
+Trang kết quả có hai mục:
+
+- **Giả định 1 · Pha đọc từ trạng thái thị trường**: áp dụng các nội dung (i)–(vi) của Buổi 1 lên dữ liệu tuần trong `data/btc_weekly.csv`. Các phần dưới đây mô tả mục này.
+- **Giả định 2 · Cú sốc cung và ví lớn**: giá bị đẩy bởi cú sốc cung ngoại sinh và việc coin lâu năm / ví lớn dịch chuyển. Mục này kiểm tra giả định bằng (A) nghiên cứu sự kiện, (B) Hotelling T² kèm kiểm định hoán vị, (C) nhân quả Granger theo tuần. Dữ liệu lấy từ `data/nguon/` (GitHub Actions tải tự động) và `data/su_kien/su_kien.csv`; xem phần cuối README này.
+
+Nguồn dữ liệu được mô tả trong `data/README.md`.
 
 ## Các file
 
 | File | Nội dung |
 |---|---|
-| `phan_tich.py` | Toàn bộ phần tính toán. Kết quả ghi ra `ket_qua.json`, rồi dựng `index.html` |
+| `phan_tich.py` | Tính toán Giả định 1, ghi `ket_qua.json`, rồi gọi `dung_trang.py` |
+| `phan_tich_gd2.py` | Tính toán Giả định 2, ghi `ket_qua_gd2.json`, rồi gọi `dung_trang.py` |
+| `dung_trang.py` | Dựng `index.html` từ `giao_dien.html` và hai file kết quả |
 | `giao_dien.html` | Khuôn giao diện, chưa có số liệu |
 | `index.html` | Trang kết quả đã nhúng sẵn số liệu. Mở trực tiếp bằng trình duyệt, không cần máy chủ |
-| `ket_qua.json` | Mọi con số của bài, dạng JSON |
+| `ket_qua.json`, `ket_qua_gd2.json` | Mọi con số của từng giả định, dạng JSON |
 
 Chạy lại (cần `numpy`, `pandas`, `scipy`, `scikit-learn`):
 
 ```bash
 python data/prepare_btc.py
 python data/bai-tap-1/phan_tich.py
+python data/bai-tap-1/phan_tich_gd2.py
 ```
 
 Trang có các tab giống trang “Thực chiến”: chọn khung Tuần/Tháng, chọn khoảng thời gian, đổi giao diện sáng/tối. Trạng thái được ghi trên địa chỉ trang, ví dụ `index.html#pc&k=M&r=5`.
@@ -46,3 +54,17 @@ k = 8 biến, n = 734 tuần (29/04/2012 – 17/05/2026): log MVRV, lợi suất
 - Dữ liệu dòng tiền sàn phụ thuộc vào số sàn mà Coin Metrics theo dõi được.
 
 Không phải khuyến nghị đầu tư.
+
+## Giả định 2: tóm tắt kết quả (dữ liệu đến 09/12/2026)
+
+- **(A) Nghiên cứu sự kiện.** Ba đợt bán cung ngoại sinh là Mỹ bán BTC Silk Road (03/2023), Đức bán BTC (06/2024) và Mt.Gox trả nợ (07/2024).
+  - CAR trung bình trong 20 ngày sau sự kiện là +3,9% (p = 0,59): không có phản ứng giá bất thường.
+  - 10 ngày trước sự kiện, CAR là −9,6% (p = 0,058): thị trường phản ứng sớm với tin tức.
+  - Chỉ đợt thanh lý đòn bẩy 10/10/2025 có CAR âm rõ: −33,4% sau 60 ngày (p = 0,009).
+- **(B) Hotelling T².** Vectơ gồm AR, CDD, dòng ròng vào sàn và Δ BTC của ví ≥ 1.000 BTC.
+  - Gộp ba đợt bán: p theo phân phối F = 0,057, nhưng p hoán vị = 0,32.
+  - Dòng ròng vào sàn có tăng (t = 2,7), nghĩa là coin thực sự được chuyển lên sàn.
+- **(C) Granger.** Không biến on-chain nào dẫn trước lợi suất một cách vững.
+  - Kết quả duy nhất có p nhỏ (Δ tỷ trọng cung ≥ 1 năm tuổi) mất ý nghĩa sau khi winsorize.
+  - Chiều ngược lại có ý nghĩa: giá → dòng vào sàn (toàn lịch sử, p = 0,001).
+- **Hạn chế.** Dữ liệu ví lớn / CDD miễn phí chỉ có từ 12/2022, nên chưa nghiên cứu được ảnh hưởng lên độ dài chu kỳ. Ví lớn được tính theo địa chỉ, không theo chủ thể.

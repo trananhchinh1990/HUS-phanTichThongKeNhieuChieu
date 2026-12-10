@@ -3,7 +3,7 @@
 Chạy:  python data/bai-tap-1/phan_tich.py
 Vào:   data/btc_weekly.csv (tạo bởi data/prepare_btc.py)
 Ra:    data/bai-tap-1/ket_qua.json   (mọi con số của bài)
-       data/bai-tap-1/index.html     (giao diện, nhúng sẵn ket_qua.json, mở trực tiếp bằng trình duyệt)
+       data/bai-tap-1/index.html     (qua dung_trang.py: giao diện nhúng sẵn kết quả của cả hai giả định)
 
 Các bước theo nội dung Buổi 1:
  (i)   vectơ X = (X_1..X_k)^T, ước lượng mu, Sigma, R
@@ -206,9 +206,10 @@ def main() -> None:
                    y3=[None if np.isnan(v) else int(v) for v in d["y3"]]),
     )
     (HERE / "ket_qua.json").write_text(json.dumps(kq, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    tpl = (HERE / "giao_dien.html").read_text(encoding="utf-8")
-    (HERE / "index.html").write_text(tpl.replace("/*__KET_QUA__*/null", json.dumps(kq, ensure_ascii=False, separators=(",", ":"))),
-                                     encoding="utf-8")
+    import sys
+    sys.path.insert(0, str(HERE))
+    import dung_trang  # dựng lại index.html từ ket_qua.json và ket_qua_gd2.json
+    dung_trang.main()
 
     print(f"n={n} tuần ({kq['meta']['tu']} → {kq['meta']['den']}), k={k}")
     print("trị riêng:", r(lam, 3), "| giải thích tích luỹ %:", r(cum, 1), "| m =", m, "| Kaiser =", kaiser)
