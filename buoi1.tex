@@ -1,6 +1,6 @@
 \section{Buổi 1: Giới thiệu môn học}
 
-\emph{Ngày học: 10/12/2026. Nội dung chép từ bảng và vở; các chỗ sửa hoặc chưa rõ
+\emph{Ngày học: 10/12/2026. Nội dung chép từ bảng và vở, đã hiệu chỉnh theo logic toán học; các chỗ sửa
 được đánh dấu trong hộp màu cam.}
 
 %====================================================================
@@ -111,14 +111,16 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         \end{tikzpicture}
         \end{center}
 
-        $\Rightarrow$ Chiếu $\perp$ hay chiếu theo trục có góc $\alpha$
-        $\Rightarrow$ dữ liệu không thay đổi.
+        $\Rightarrow$ Quay hệ trục (trục mới hợp với trục cũ góc $\alpha$) rồi chiếu $\perp$
+        dữ liệu lên các trục mới: đây là phép biến đổi trực giao, nên dữ liệu không thay đổi
+        (khoảng cách giữa các điểm và tổng phương sai được bảo toàn), chỉ đổi cách biểu diễn.
 
         $\Rightarrow$ Sử dụng đặc trưng của ma trận:
         \begin{itemize}[nosep]
-          \item hạng (rank) $=$ vectơ riêng;
-          \item vectơ riêng, trị riêng: $A\vect{x}=\lambda\vect{x}$;
-          \item vết của ma trận $\langle$tập các giá trị riêng$\rangle$.
+          \item vectơ riêng, trị riêng: $A\vect{x}=\lambda\vect{x}$, \ $\vect{x}\ne\vect{0}$;
+          \item hạng (rank): với ma trận đối xứng như $\Sigma$,
+                $\rank\Sigma=$ số trị riêng khác $0$ (kể cả bội);
+          \item vết của ma trận: $\tr A=\sum_{i}a_{ii}=\sum_{j}\lambda_j$ (tổng các trị riêng).
         \end{itemize}
         $\Rightarrow$ \textbf{Phân tích thành phần chính} và ưu/nhược điểm:
         \[
@@ -128,9 +130,14 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         \]
         \[
         PC_j=\vect{e}_j\T\vect{X}=\ell_{j1}X_1+\dots+\ell_{jk}X_k,
-        \qquad PC_j=g(\vect{X})+\delta .
+        \qquad j=\overline{1,m},
         \]
-        $m$ thành phần của vectơ mới độc lập với nhau.
+        trong đó $\vect{e}_j=(\ell_{j1},\dots,\ell_{jk})\T$ là vectơ riêng đơn vị của $\Sigma$ ứng với
+        trị riêng lớn thứ $j$. Như vậy $PC_j=g(\vect{X})$ là hàm tuyến tính \emph{xác định} của
+        $\vect{X}$, không có thành phần sai số.
+
+        Các thành phần $PC_1,\dots,PC_m$ của vectơ mới đôi một \emph{không tương quan},
+        $\Var(PC_j)=\lambda_j$; nếu $\vect{X}$ có phân phối chuẩn thì chúng độc lập với nhau.
 %--------------------------------------------------------------------
   \item \textbf{Phân tích nhân tố:}
         \[
@@ -142,10 +149,12 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         sao cho với $i=\overline{1,k}$:
         \[
         \begin{aligned}
-        X_i &= L_i\,\vect{F},\\
-        X_i &= g(\vect{F})+\delta_i = L_{i1}F_1+\dots+L_{i\ell}F_\ell+\delta_i .
+        X_i &= g(\vect{F})+\delta_i = L_i\,\vect{F}+\delta_i
+             = L_{i1}F_1+\dots+L_{i\ell}F_\ell+\delta_i ,
         \end{aligned}
         \]
+        với $L_i=(L_{i1},\dots,L_{i\ell})$ là các hệ số tải và $\delta_i$ là sai số riêng của $X_i$
+        (có thể hiểu $X_i$ ở đây đã trừ trung bình).
 
         \textit{Sơ đồ (SEM):}
         \begin{center}
@@ -177,10 +186,17 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
           \draw[->] (f2) to[bend left=20] (f1);
         \end{tikzpicture}
         \end{center}
-        \emph{Phân biệt 2 phương pháp} (phân tích thành phần chính và phân tích nhân tố).
+        \emph{Phân biệt 2 phương pháp:}
+        \begin{itemize}[nosep]
+          \item Thành phần chính: $PC_j$ là hàm (tuyến tính) của các $X_i$, không có sai số
+                (mũi tên từ $X$ lên $PC$).
+          \item Nhân tố: $X_i$ được biểu diễn qua các nhân tố ẩn $F$ cộng sai số $\delta_i$
+                (mũi tên từ $F$ xuống $X$).
+        \end{itemize}
 
-        Ngoài ra: $\vect{X}=\E\vect{X}+\vect{\varepsilon}$, \quad
-        $\vect{\varepsilon}\sim N\big(\vect{0},\Var(\vect{X})\big)$.
+        Ngoài ra, nếu $\vect{X}\sim\Nm[k]{\vect{\mu}}{\Sigma}$ thì
+        $\vect{X}=\E\vect{X}+\vect{\varepsilon}$, \quad
+        $\vect{\varepsilon}\sim N_k\big(\vect{0},\Var(\vect{X})\big)$.
 %--------------------------------------------------------------------
   \item \textbf{Phân lớp dữ liệu $D$ của $\vect{X}=(X_1,\dots,X_k)\T$} \ (\emph{tự học}).
         \begin{center}
@@ -213,24 +229,27 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
           \item Để việc học trên dữ liệu là chính xác.
           \item Để việc xác định mô hình là phù hợp.
           \item Để xây dựng hàm likelihood.
-          \item Chia dữ liệu (làm nhiều lần để lấy $\beta$):
+          \item Chia dữ liệu thành hai phần rời nhau:
                 \[
                 D=D_{\text{học}}\cup D_{\text{thử}},\qquad
-                \underbrace{D_{\text{học}}}_{\hat g}\cap\underbrace{D_{\text{thử}}}_{\hat y}=\varnothing,
+                \underbrace{D_{\text{học}}}_{\hat g}\cap\underbrace{D_{\text{thử}}}_{\hat y}=\varnothing .
                 \]
+                Với mô hình $Y=g(\vect{X})+\varepsilon$: dùng $D_{\text{học}}$ để ước lượng $\hat g$,
+                rồi dùng $\hat g$ dự báo $\hat y$ trên $D_{\text{thử}}$.
+                Làm nhiều lần (chia lại dữ liệu) để lấy khoảng tin cậy mức $\beta$:
                 \[
-                Y=g(\vect{X})+\varepsilon,\qquad
-                \bar Y-\varepsilon<\hat y<\bar Y+\varepsilon
-                \ \longrightarrow\ \text{khoảng tin cậy } \beta .
+                \bar Y-\Delta<\hat y<\bar Y+\Delta
+                \quad\text{với xác suất (tần suất) } \beta .
                 \]
         \end{itemize}
         $\to$ Phân phối của $\vect{X}, Y$ trên tập học phải giống trên tập thử.
 %--------------------------------------------------------------------
   \item \textbf{Một số mô hình thống kê nhiều chiều:}
         \[
-        Y=g(\vect{X})+\varepsilon=\E(Y)+\varepsilon .
+        Y=g(\vect{X})+\varepsilon=\E(Y\mid\vect{X})+\varepsilon .
         \]
-        Dữ liệu $D$:
+        Dữ liệu $D$ (các dòng $1,\dots,n$ là $D_{\text{học}}$; các dòng $n+1,\dots,N$ là
+        $D_{\text{thử}}$, trên đó so sánh $\hat y$ với $y$):
         \begin{center}
         \begin{tabular}{c|cccc|c}
         $Y$ & $X_1$ & $X_2$ & $\dots$ & $X_k$ & \\ \hline
@@ -242,15 +261,19 @@ trong đó $X_i$ $(i=\overline{1,k})$ là biến ngẫu nhiên (BNN).
         \end{tabular}
         \end{center}
         \[
-        \Rightarrow\ g(\vect{X})=\E(Y\mid\vect{X}),\quad
-        \text{khi đó }\Var\ \sigma_\varepsilon^2 \text{ là nhỏ nhất},\qquad
-        \varepsilon\sim N(0,\sigma_\varepsilon^2).
+        \Rightarrow\ g(\vect{X})=\E(Y\mid\vect{X}),
         \]
+        vì trong mọi hàm $h$, hàm $h(\vect{X})=\E(Y\mid\vect{X})$ làm cho sai số bình phương trung bình
+        $\E\big[(Y-h(\vect{X}))^2\big]$ nhỏ nhất; giá trị nhỏ nhất đó là
+        $\sigma_\varepsilon^2=\Var(\varepsilon)$. Khi đó $\E(\varepsilon\mid\vect{X})=0$,
+        và thường giả thiết thêm $\varepsilon\sim N(0,\sigma_\varepsilon^2)$.
         $Y$ là biến gắn nhãn, nhận giá trị trong $\{1,\dots,K\}$:
         \begin{itemize}[nosep]
-          \item $K=2$: $Y\sim B(1,p)$;
-          \item $K>2$: $Y\sim P(K;p_1,\dots,p_K)$ $\to$ phân phối đa thức
-                $\hookrightarrow$ hồi quy logistic.
+          \item $K=2$ (mã hoá nhãn thành $0/1$): $Y\sim B(1,p)$ (Bernoulli)
+                $\hookrightarrow$ hồi quy logistic;
+          \item $K>2$: $Y$ có phân phối đa thức (một lần thử)
+                $\mathcal{M}(1;p_1,\dots,p_K)$, $\sum_{j=1}^{K}p_j=1$
+                $\hookrightarrow$ hồi quy logistic đa thức (multinomial logistic).
         \end{itemize}
 \end{enumerate}
 
@@ -312,23 +335,33 @@ với các cột $\vect{e}_1,\dots,\vect{e}_k$ của $P$ là các vectơ riêng 
 \end{itemize}
 \end{dexuat}
 
-\begin{dexuat}[title={Ghi chú đối chiếu vở và bảng}]
+\begin{dexuat}[title={Các chỗ đã hiệu chỉnh so với bảng và vở}]
+Bảng và vở đều có thể chép sai, nên nội dung ở trên đã được sửa theo logic toán học.
+Các chỗ sửa:
 \begin{itemize}[nosep]
-  \item Mục (iii): vở ghi ``hạng: rank $=$ vectơ riêng''. Có lẽ ý là hạng bằng số vectơ riêng
-        ứng với trị riêng khác $0$; giữ nguyên như vở.
-  \item Mục (iii): vở ghi vết ma trận là ``tập các giá trị riêng''. Chính xác hơn:
-        vết bằng \emph{tổng} các trị riêng, $\tr A=\sum_j\lambda_j$.
-  \item Mục (iii): vở ghi $PC_j=e_j\vect{X}$; ở đây viết $\vect{e}_j\T\vect{X}$
-        ($\vect{e}_j$ là vectơ riêng, vectơ cột).
-  \item Mục (iii): ``$m$ thành phần của vectơ mới độc lập với nhau'': các thành phần chính
-        luôn \emph{không tương quan}; chúng độc lập khi $\vect{X}$ có phân phối chuẩn.
-  \item Mục (iv): vở ghi dòng sau thiếu $+\delta_i$ ở vế phải; đã thêm vào cho khớp vế trái.
-        Ô thứ hai trên cùng của sơ đồ cả bảng và vở đều ghi $PC_2$.
-  \item Mục (v): hai hình chỉ minh hoạ dáng hình trong vở, không phải số liệu thật.
-  \item Phần Mục đích: cả bảng và vở ghi vế trái là ``$\bar Y+\varepsilon$''; đã sửa thành
-        $\bar Y-\varepsilon$ để bất đẳng thức có nghĩa.
-  \item Mục (vi): vở viết phương sai sai số là $\delta_\varepsilon^2$; ở đây viết
-        $\sigma_\varepsilon^2$ theo ký hiệu thông dụng. Vở ghi $Y=g(\vect{X})+\varepsilon=\E(Y)+\varepsilon$;
-        theo dòng $g(\vect{X})=\E(Y\mid\vect{X})$ ngay dưới thì nên hiểu là $\E(Y\mid\vect{X})+\varepsilon$.
+  \item (iii) ``Chiếu $\perp$ hay chiếu theo trục góc $\alpha$ $\Rightarrow$ dữ liệu không thay đổi'':
+        viết rõ là phép quay hệ trục (biến đổi trực giao) bảo toàn khoảng cách và tổng phương sai.
+  \item (iii) ``hạng $=$ vectơ riêng'' $\to$ hạng của $\Sigma$ bằng \emph{số trị riêng khác $0$}.
+  \item (iii) ``vết $=\langle$tập các giá trị riêng$\rangle$'' $\to$ vết bằng \emph{tổng} các trị riêng.
+  \item (iii) $PC_j=e_j\vect{X}$ $\to$ $\vect{e}_j\T\vect{X}$; bỏ ``$PC_j=g(\vect{X})+\delta$''
+        vì thành phần chính là hàm xác định của $\vect{X}$, không có sai số
+        (sai số $\delta$ thuộc về mô hình nhân tố).
+  \item (iii) ``độc lập với nhau'' $\to$ đôi một không tương quan; độc lập khi $\vect{X}$ chuẩn.
+  \item (iv) hai dòng $X_i=L_i\vect{F}$ và $X_i=g(\vect{F})+\delta_i=L_{i1}F_1+\dots+L_{i\ell}F_\ell$
+        không khớp nhau (dòng đầu thiếu $\delta_i$, dòng sau vế phải thiếu $\delta_i$);
+        gộp thành $X_i=L_i\vect{F}+\delta_i$.
+  \item (iv) $\vect{X}=\E\vect{X}+\vect{\varepsilon}$, $\vect{\varepsilon}\sim N(\vect{0},\Var\vect{X})$
+        chỉ đúng khi $\vect{X}$ có phân phối chuẩn; đã thêm điều kiện này.
+  \item Mục đích: ``$\bar Y+\varepsilon<\hat y<\bar Y+\varepsilon$'' $\to$
+        $\bar Y-\Delta<\hat y<\bar Y+\Delta$; đổi $\varepsilon$ thành $\Delta$ để không trùng
+        ký hiệu với sai số $\varepsilon$ trong $Y=g(\vect{X})+\varepsilon$.
+  \item (vi) $Y=g(\vect{X})+\varepsilon=\E(Y)+\varepsilon$ $\to$ $\E(Y\mid\vect{X})+\varepsilon$.
+  \item (vi) ``$\Var\ \delta_\varepsilon^2$ là nhỏ nhất'' $\to$ $\E(Y\mid\vect{X})$ làm sai số bình phương
+        trung bình nhỏ nhất, giá trị nhỏ nhất là $\sigma_\varepsilon^2$.
+  \item (vi) $Y\sim P(K;p_1,\dots,p_K)$ $\to$ phân phối đa thức một lần thử $\mathcal{M}(1;p_1,\dots,p_K)$;
+        hồi quy logistic dùng cho $K=2$, còn $K>2$ là hồi quy logistic đa thức.
 \end{itemize}
+\textbf{Giữ nguyên, cần đối chiếu:} sơ đồ SEM ghi $PC_1\dots PC_2$ (cả bảng và vở);
+(iv) điều kiện $\ell\ll m$ giữ như vở (bảng ghi $\ell\le m$), điều bắt buộc về mặt toán học
+chỉ là $\ell<k$; hai hình ở (v) chỉ minh hoạ dáng hình, không phải số liệu thật.
 \end{dexuat}
