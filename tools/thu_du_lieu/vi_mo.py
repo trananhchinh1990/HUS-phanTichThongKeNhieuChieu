@@ -172,6 +172,14 @@ ALFRED = {
     "FEDFUNDS": ("lai_suat_fed_thang", "Lãi suất quỹ liên bang hiệu dụng, %, trung bình tháng (từ 1954)"),
     "GS2": ("ls_2n_thang", "Lợi suất trái phiếu Mỹ 2 năm, %, trung bình tháng (từ 1976)"),
     "GS10": ("ls_10n_thang", "Lợi suất trái phiếu Mỹ 10 năm, %, trung bình tháng (từ 1953)"),
+    "CPIAUCSL": ("cpi", "Chỉ số giá tiêu dùng CPI Mỹ, tháng, đã điều chỉnh mùa vụ (từ 1947)"),
+    "UNRATE": ("that_nghiep", "Tỷ lệ thất nghiệp Mỹ, %, tháng (từ 1948)"),
+    "INDPRO": ("san_xuat_cong_nghiep", "Chỉ số sản xuất công nghiệp Mỹ, tháng (từ 1919)"),
+    "BAA": ("ls_baa", "Lợi suất trái phiếu doanh nghiệp Moody's Baa, %, tháng (từ 1919)"),
+    "AAA": ("ls_aaa", "Lợi suất trái phiếu doanh nghiệp Moody's Aaa, %, tháng (từ 1919)"),
+    "WTISPLC": ("dau_wti_thang", "Giá dầu WTI giao ngay, USD/thùng, tháng (từ 1946)"),
+    "USREC": ("suy_thoai_nber", "Chỉ báo suy thoái NBER (1 = suy thoái), tháng (từ 1854)"),
+    "GDPC1": ("gdp_thuc_quy", "GDP thực Mỹ, tỷ USD chuỗi 2017, quý (từ 1947)"),
 }
 
 
