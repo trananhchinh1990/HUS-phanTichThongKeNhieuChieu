@@ -180,6 +180,13 @@ ALFRED = {
     "WTISPLC": ("dau_wti_thang", "Giá dầu WTI giao ngay, USD/thùng, tháng (từ 1946)"),
     "USREC": ("suy_thoai_nber", "Chỉ báo suy thoái NBER (1 = suy thoái), tháng (từ 1854)"),
     "GDPC1": ("gdp_thuc_quy", "GDP thực Mỹ, tỷ USD chuỗi 2017, quý (từ 1947)"),
+    "GDP": ("gdp_danh_nghia_quy", "GDP danh nghĩa Mỹ, tỷ USD, quý, quy năm (từ 1947)"),
+    "CP": ("loi_nhuan_dn_quy", "Lợi nhuận doanh nghiệp Mỹ sau thuế, tỷ USD, quý, quy năm (từ 1947)"),
+    "BCNSDODNS": ("no_dn_phi_tc", "Nợ (trái phiếu và vay) của doanh nghiệp phi tài chính Mỹ, triệu USD, quý (từ 1945)"),
+    "TDSP": ("ganh_nang_no_ho_gia_dinh", "Tỷ lệ trả nợ trên thu nhập khả dụng của hộ gia đình Mỹ, %, quý (từ 1980)"),
+    "DRTSCILM": ("ngan_hang_siet_cho_vay_dn", "Tỷ lệ ròng ngân hàng Mỹ siết tiêu chuẩn cho vay doanh nghiệp lớn, %, quý (từ 1990)"),
+    "NFCI": ("chi_so_dieu_kien_tai_chinh", "Chỉ số điều kiện tài chính quốc gia Chicago Fed, tuần (từ 1971); dương = căng hơn trung bình"),
+    "BUSLOANS": ("cho_vay_cong_thuong", "Dư nợ cho vay công thương của ngân hàng Mỹ, tỷ USD, tháng (từ 1947)"),
 }
 
 

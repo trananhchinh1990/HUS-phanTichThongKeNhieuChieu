@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas requests
+      - run: pip install pandas requests xlrd openpyxl
       - name: Coin Metrics (BTC, ETH)
         run: python tools/thu_du_lieu/coinmetrics.py btc eth 2>&1 | tee /tmp/cm.log
         continue-on-error: true
@@ -41,6 +41,9 @@ jobs:
         continue-on-error: true
       - name: Vĩ mô Mỹ (NY Fed, Bộ Tài chính, DBnomics, DefiLlama)
         run: timeout 1200 python tools/thu_du_lieu/vi_mo.py 2>&1 | tee /tmp/vm.log
+        continue-on-error: true
+      - name: Lợi nhuận S&P 500 (Shiller)
+        run: python tools/thu_du_lieu/shiller.py 2>&1 | tee /tmp/sh.log
         continue-on-error: true
       - name: FRED
         run: timeout 600 python tools/thu_du_lieu/fred.py 2>&1 | tee /tmp/fred.log
@@ -57,6 +60,7 @@ jobs:
             echo; echo "## Yahoo Finance"; echo '```'; cat /tmp/yh.log 2>/dev/null; echo '```'
             echo; echo "## Rổ ETF chứng khoán"; echo '```'; cat /tmp/ck.log 2>/dev/null; echo '```'
             echo; echo "## Vĩ mô Mỹ"; echo '```'; cat /tmp/vm.log 2>/dev/null; echo '```'
+            echo; echo "## Shiller"; echo '```'; cat /tmp/sh.log 2>/dev/null; echo '```'
             echo; echo "## FRED"; echo '```'; cat /tmp/fred.log 2>/dev/null; echo '```'
           } > data/nguon/nhat_ky.md
       - name: Commit dữ liệu
