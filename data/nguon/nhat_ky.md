@@ -1,17 +1,17 @@
 # Nhật ký lần thu thập gần nhất
 
-Chạy lúc: 2026-12-20 09:37 UTC · commit kích hoạt: a24be4b
+Chạy lúc: 2026-12-21 08:57 UTC · commit kích hoạt: 8a5e473
 
 ## Coin Metrics
 ```
 btc: danh mục community có 31 chỉ số tần suất ngày
   nhóm 1: 28 cột
   nhóm 2: 15 cột
-btc: 6561 ngày × 31 chỉ số, 2009-01-03 → 2026-12-20; từ chối 0
+btc: 6562 ngày × 31 chỉ số, 2009-01-03 → 2026-12-21; từ chối 0
 eth: danh mục community có 31 chỉ số tần suất ngày
   nhóm 1: 28 cột
   nhóm 2: 15 cột
-eth: 4162 ngày × 31 chỉ số, 2015-07-30 → 2026-12-20; từ chối 0
+eth: 4163 ngày × 31 chỉ số, 2015-07-30 → 2026-12-21; từ chối 0
 ```
 
 ## BGeometrics
@@ -25,22 +25,22 @@ cdd: đã có đến 2026-12-18, bỏ qua lần này
 hodl-waves-supply: đã có đến 2026-12-18, bỏ qua lần này
 etf-flow-btc: đã có đến 2026-12-17, bỏ qua lần này
 btc-liquidations-1d: đã có đến 2026-12-18, bỏ qua lần này
-sopr: 1465 ngày, 2022-12-10 → 2026-12-13, cột = ['sopr']
-funding-rate: 4392 ngày, 2022-12-10 00:00:00 → 2026-12-12 16:00:00, cột = ['fundingRate', 'markPrice']
-open-interest-futures: 1457 ngày, 2022-12-10 → 2026-12-19, cột = ['binance', 'bybit', 'okx', 'bitget', 'deribit', 'bitmex', 'huobi', 'bitfinex']
-etf-btc-total: 725 ngày, 2024-01-11 → 2026-12-17, cột = ['etfBtcTotal']
+sopr: 1466 ngày, 2022-12-10 → 2026-12-14, cột = ['sopr']
+funding-rate: 4395 ngày, 2022-12-10 00:00:00 → 2026-12-13 16:00:00, cột = ['fundingRate', 'markPrice']
+open-interest-futures: đã có đến 2026-12-19, bỏ qua lần này
+etf-btc-total: đã có đến 2026-12-17, bỏ qua lần này
 ```
 
 ## Yahoo Finance
 ```
 ^IXIC: 14086 phiên, 1971-02-05 → 2026-12-18
 ^GSPC: 14110 phiên, 1971-01-04 → 2026-12-18
-^VIX: 9313 phiên, 1990-01-02 → 2026-12-18
-DX-Y.NYB: 14210 phiên, 1971-01-04 → 2026-12-20
+^VIX: 9314 phiên, 1990-01-02 → 2026-12-21
+DX-Y.NYB: 14211 phiên, 1971-01-04 → 2026-12-21
 ^TNX: 14012 phiên, 1971-01-04 → 2026-12-18
 ^FVX: 14012 phiên, 1971-01-04 → 2026-12-18
 ^IRX: 14012 phiên, 1971-01-04 → 2026-12-18
-GC=F: 6602 phiên, 2000-08-30 → 2026-12-18
+GC=F: 6603 phiên, 2000-08-30 → 2026-12-21
 ```
 
 ## Rổ ETF chứng khoán
@@ -78,9 +78,9 @@ tga: 3004 quan sát, 2015-01-02 → 2026-12-17
 ls_3t: 4243 quan sát, 2010-01-04 → 2026-12-18
 ls_2n: 4243 quan sát, 2010-01-04 → 2026-12-18
 ls_10n: 4243 quan sát, 2010-01-04 → 2026-12-18
-stablecoin_tong: 3309 quan sát, 2017-11-29 → 2026-12-20
-usdt: 3309 quan sát, 2017-11-29 → 2026-12-20
-usdc: 3023 quan sát, 2018-09-11 → 2026-12-20
+stablecoin_tong: 3310 quan sát, 2017-11-29 → 2026-12-21
+usdt: 3310 quan sát, 2017-11-29 → 2026-12-21
+usdc: 3024 quan sát, 2018-09-11 → 2026-12-21
 fed_tong_tai_san: 1253 quan sát, 2002-12-18 → 2026-12-16
 m2: 814 quan sát, 1959-01-01 → 2026-10-01
 ecb_tong_tai_san: 1459 quan sát, 1999-01-01 → 2026-12-11
