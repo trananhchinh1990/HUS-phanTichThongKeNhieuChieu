@@ -39,6 +39,9 @@ jobs:
       - name: Rổ ETF chứng khoán (ngành, trái phiếu, vàng, quốc tế)
         run: python tools/thu_du_lieu/chung_khoan.py 2>&1 | tee /tmp/ck.log
         continue-on-error: true
+      - name: VN-Index và chỉ số các nước (nội tệ)
+        run: timeout 900 python tools/thu_du_lieu/chi_so_quoc_te.py 2>&1 | tee /tmp/qt.log
+        continue-on-error: true
       - name: Vĩ mô Mỹ (NY Fed, Bộ Tài chính, DBnomics, DefiLlama)
         run: timeout 1200 python tools/thu_du_lieu/vi_mo.py 2>&1 | tee /tmp/vm.log
         continue-on-error: true
@@ -59,6 +62,7 @@ jobs:
             echo; echo "## BGeometrics"; echo '```'; cat /tmp/bg.log 2>/dev/null; echo '```'
             echo; echo "## Yahoo Finance"; echo '```'; cat /tmp/yh.log 2>/dev/null; echo '```'
             echo; echo "## Rổ ETF chứng khoán"; echo '```'; cat /tmp/ck.log 2>/dev/null; echo '```'
+            echo; echo "## VN-Index và chỉ số các nước"; echo '```'; cat /tmp/qt.log 2>/dev/null; echo '```'
             echo; echo "## Vĩ mô Mỹ"; echo '```'; cat /tmp/vm.log 2>/dev/null; echo '```'
             echo; echo "## Shiller"; echo '```'; cat /tmp/sh.log 2>/dev/null; echo '```'
             echo; echo "## FRED"; echo '```'; cat /tmp/fred.log 2>/dev/null; echo '```'
