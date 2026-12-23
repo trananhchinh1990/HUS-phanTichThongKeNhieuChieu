@@ -1,0 +1,12 @@
+import numpy as np,pandas as pd,json
+from scipy.special import erfcx
+from scipy.stats import norm
+from scipy.optimize import brentq
+from scipy.integrate import quad
+from scipy.interpolate import PchipInterpolator as PI
+import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix','font.size':10,'axes.spines.top':False,'axes.spines.right':False})
+c=.705452;F=lambda v:2*norm.cdf(-1/np.sqrt(v));f=lambda v:norm.pdf(1/np.sqrt(v))*v**-1.5
+fig,ax=plt.subplots(1,2,figsize=(7.2,2.9));v=np.linspace(1e-4,2.6,800);a=ax[0];a.plot(v,F(v),c='#12324f',lw=1.8,label='constant volatility');e=np.where(v<c,v/c*F(c),F(v));a.plot(v,e,c='#c4601d',lw=1.4,ls='--',label='independent volatility (Theorem 2)');from scipy.integrate import cumulative_trapezoid as ct;ww=np.geomspace(1e-4,60,6000);cc=ww[0]+ct(1-F(ww),ww,initial=0);rr=F(ww)/cc;iw=rr.argmax();a.plot(v,np.where(v<cc[iw],v*rr[iw],np.interp(v,cc,F(ww))),c='#7a4fa3',lw=1.5,ls=(0,(6,1.5)),label='leverage (Theorem 7)');a.plot(v,v/(1+v),c='#6b8e3d',lw=1.4,ls='-.',label='any dependence (Theorem 9)');a.plot(c,F(c),'o',c='#c4601d',ms=5);a.axvline(c,ymax=.24,c='gray',lw=.8,ls=':');a.text(c+.04,.02,'$v^*=c^*d^2$',color='#555');a.set(xlabel='expected integrated variance $/\\,d^2$',ylabel='recovery probability',xlim=(0,2.6),ylim=(0,1.12),title='(a)');a.legend(frameon=False,loc='upper left',fontsize=9)
+rho=lambda v,m:quad(lambda s:s**-1.5*np.exp(-(1/s-1)/(2*v)+m*m*v*(1-s)/2),0,1)[0];R=lambda x:np.sqrt(np.pi/2)*erfcx(x/np.sqrt(2));K=lambda x,al:R(x*(1-al))+R(x*(1+al))*(1+2*al*x*x)-x
+u=np.linspace(0,3,61);a=ax[1];a.plot(u,[brentq(lambda v:rho(v,m)-1,.01,2) for m in u],c='#12324f',lw=1.8,label='drift $\\propto$ variance, against $|m|d$');w=np.linspace(-1,.999,160);a.plot(w,[1/brentq(lambda x:K(x,q),.05,3000)**2 for q in w],c='#c4601d',lw=1.4,ls='--',label='calendar drift, against $\\nu h/d$');a.plot(0,c,'o',c='k',ms=4);a.text(.08,.76,'$c^*=0.7055$');a.set(xlabel='drift parameter',ylabel='threshold $v^*/d^2$',xlim=(-1,3),ylim=(0,2.3),title='(b)');a.legend(frameon=False,fontsize=9,loc='upper right',bbox_to_anchor=(1.02,.98));plt.tight_layout();plt.savefig('fig3a.pdf');plt.savefig('fig3a.png',dpi=110)

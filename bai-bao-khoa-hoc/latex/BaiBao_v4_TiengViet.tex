@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}\setmainfont{TeX Gyre Termes}
+\usepackage[margin=2.6cm]{geometry}\usepackage{booktabs,graphicx,enumitem,setspace,caption,float}
+\usepackage[authoryear,round]{natbib}\usepackage[hidelinks]{hyperref}
+\setstretch{1.25}\setlength{\emergencystretch}{3em}\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Định lý}\newtheorem{proposition}[theorem]{Mệnh đề}\newtheorem{lemma}[theorem]{Bổ đề}\newtheorem{corollary}[theorem]{Hệ quả}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Nhận xét}
+\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathcal F}\newcommand{\1}{\mathbf 1}\newcommand{\T}{^{\top}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\usepackage{icomma}\renewcommand{\proofname}{Chứng minh}\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}\renewcommand{\abstractname}{Tóm tắt}\renewcommand{\refname}{Tài liệu tham khảo}
+\title{\Large\bfseries Sự bất định của biến động làm thay đổi xác suất thị trường\\về lại đỉnh cũ như thế nào: các cận chặt và phòng hộ vững}
+\author{[Tên tác giả]\thanks{[Khoa], Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội. E-mail: [địa chỉ]. ORCID: [mã số]. Bản dịch tiếng Việt của bản thảo ``How volatility uncertainty changes the probability of recovery from a drawdown: sharp bounds and robust hedges''; bản tiếng Anh là bản dùng để nộp.}}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Một tài sản đang thấp hơn đỉnh cũ một khoảng $d$ tính theo logarit. Bài báo nghiên cứu xác suất tài sản đó về lại đỉnh trong một thời hạn cho trước khi chỉ biết phương sai tích lũy kỳ vọng $\bar v$, và đưa ra các cận trên chặt dưới ba giả thiết về biến động. Nếu biến động độc lập với các cú sốc giá, biến động không đổi là trường hợp cực trị khi $\bar v\ge c^*d^2$ với $c^*\approx0,7055$, hằng số tốt nhất đúng cho mọi độ dịch tỉ lệ với phương sai. Nếu biến động có xu hướng giảm khi giá tăng, biến động không đổi không còn là cực trị theo nghĩa này. Khi độ dịch không quá mạnh, nó lại là cực trị, ở trên một ngưỡng thứ hai, khi phương sai chỉ được tính đến lúc về đỉnh. Kết quả này bao quát biến động địa phương giảm theo giá và các mô hình một nhân tố có tương quan không dương, như mô hình Heston, SABR loga-chuẩn và Ornstein--Uhlenbeck mũ. Chứng minh kết hợp một phép ghép cặp các cầu theo thời gian đảo ngược với hình dạng của tỉ suất rủi ro của thời điểm chạm đầu tiên. Nếu sự phụ thuộc là tùy ý, cận là xác suất để chuyển động Brown thoát khỏi một khoảng tại đầu trên; kết quả này mở rộng một bất đẳng thức martingale cổ điển cho quá trình có độ dịch. Với quyền chọn một chạm, cận cuối được bảo đảm bằng danh mục phòng hộ bán tĩnh dùng hợp đồng logarit, và chúng tôi chỉ ra cận trên và cận dưới chặt dần thế nào khi thêm giá quyền chọn mua. Trong một mẫu nhỏ các hợp đồng một chạm trên Bitcoin có giá niêm yết, mọi giá trừ một đều thấp hơn cận không cần giả thiết về sự phụ thuộc. Một minh họa với S\&P 500 và VIX xem xét chi phí và rủi ro còn lại của danh mục phòng hộ.
+
+\medskip\noindent\textbf{Từ khóa:} mức sụt giảm; thời điểm chạm đầu tiên; biến động ngẫu nhiên; hiệu ứng đòn bẩy; quyền chọn một chạm; phòng hộ vững
+
+\noindent\textbf{Phân loại JEL:} C41, G13, G17\qquad\textbf{MSC 2020:} 60G40, 60E15, 91G20
+\end{abstract}
+
+\section{Mở đầu}
+Khả năng một thị trường về lại đỉnh cũ trong hai năm là bao nhiêu? Nếu logarit giá là chuyển động Brown có độ dịch thì thời gian về đỉnh là một thời điểm chạm đầu tiên, tuân theo phân phối Gauss ngược, và câu trả lời có công thức hiện. Nhưng biến động là ngẫu nhiên và phụ thuộc giá, và thường ta chỉ có thể tin cậy vào mức trung bình của nó. Bài báo này hỏi: riêng mức trung bình ấy cho biết điều gì?
+
+Ta cố định khoảng cách $d$ tới đỉnh và phương sai tích lũy kỳ vọng $\bar v$ trong thời hạn đang xét, rồi tìm xác suất về đỉnh lớn nhất trên các quá trình biến động. Câu trả lời phụ thuộc vào giả thiết về mối liên hệ giữa biến động và giá.
+
+\emph{Độc lập.} Bài toán quy về việc so sánh $\E F(V)$ với $F(\E V)$, trong đó $F$ là hàm phân phối của thời điểm chạm đầu tiên, xem như hàm của phương sai. Không thể áp dụng trực tiếp bất đẳng thức Jensen vì $F$ lồi khi phương sai nhỏ và lõm khi phương sai lớn. Chúng tôi chứng minh rằng $F$ nằm dưới tiếp tuyến của nó tại $\bar v$ đúng khi $\bar v$ vượt một ngưỡng, không quá $c^*d^2$ với $c^*\approx0,7055$, dù độ dịch trên một đơn vị phương sai là bao nhiêu (Định lý~\ref{thm:V}). Trên ngưỡng, biến động không đổi cho xác suất cao nhất. Với độ dịch theo thời gian lịch, một ngưỡng tương tự tồn tại nếu riêng độ dịch chưa đủ lấp khoảng cách, còn nếu riêng độ dịch đã đưa giá vượt đỉnh thì biến động không đổi không bao giờ là cực trị (Định lý~\ref{thm:C}). Nếu biết thêm một cận cho phương sai của phương sai tích lũy thì có cả cận dưới (Mệnh đề~\ref{prop:two}).
+
+\emph{Đòn bẩy.} Ở thị trường cổ phiếu, biến động tăng khi giá giảm. Có thể nghĩ rằng biến động không đổi vẫn là cận trên, vì khi đó phương sai bị tiêu tốn vào những quỹ đạo ở xa đỉnh. Điều này sai: biến động tắt dần sau khi về đỉnh cũng có quan hệ nghịch với giá, và nó tiết kiệm phần phương sai không còn quan trọng. Nếu phương sai chỉ được tính đến lúc về đỉnh, ảnh hưởng này không còn, và biến động không đổi lại là trường hợp cực trị ở trên một ngưỡng (Định lý~\ref{thm:L}). Điều kiện là: trong các quỹ đạo chưa về đỉnh, quỹ đạo có giá cao hơn thì dễ đã dùng hết phương sai hơn. Chúng tôi chứng minh điều kiện này cho biến động địa phương giảm theo giá, nhân với một nhân tử độc lập bất kỳ, và cho các mô hình biến động ngẫu nhiên một nhân tố có tương quan không dương, trong đó có mô hình Heston, SABR loga-chuẩn và Ornstein--Uhlenbeck mũ. Kết quả cũng cho một cận chặt theo $\bar v$.
+
+\emph{Phụ thuộc tùy ý.} Khi không có hạn chế nào, quá trình biến động cực trị để phương sai tích lũy cho đến khi giá về đỉnh hoặc rơi xuống một mức nhất định, và bằng không sau đó (Định lý~\ref{thm:D}). Khi không có độ dịch, đây là một bất đẳng thức cổ điển của \citet{Mar}; chúng tôi mở rộng nó cho độ dịch tỉ lệ với phương sai.
+
+Với quyền chọn một chạm, cận cuối nhận được từ một danh mục nắm giữ tài sản và một hợp đồng logarit, chỉ giao dịch một lần khi giá chạm rào (Định lý~\ref{thm:hedge}). Tổng quát hơn, chúng tôi chứng minh rằng với mọi tập lồi các thông tin về phân phối cuối kỳ, cận tốt nhất nhận được bằng cách thay giá quyền chọn mua cao nhất có thể vào công thức cổ điển (Định lý~\ref{thm:red}). Điều này nối cận của chúng tôi với cận dùng mọi giá quyền chọn mua, và cho thấy mỗi giá niêm yết thêm vào đáng giá bao nhiêu. Cùng lập luận ấy cho các cận dưới: chúng tầm thường khi chỉ có hợp đồng logarit, nhưng không còn tầm thường khi thêm quyền chọn mua. Chúng tôi so các cận với các hợp đồng một chạm trên Bitcoin có giá niêm yết, minh họa chi phí và rủi ro của danh mục bằng S\&P 500 và VIX, trong đó VIX đóng vai trò hợp đồng logarit được niêm yết, và xem xét độ lớn của các ảnh hưởng trong các mô hình mô phỏng. Một phụ lục áp dụng kết quả về độ dịch theo lịch cho các đợt sụt giảm ở 34 thị trường cổ phiếu.
+
+\paragraph{Các nghiên cứu liên quan.} Về mức sụt giảm của các quá trình khuếch tán và quá trình L\'evy, xem \citet{MI} về mức sụt giảm lớn nhất, \citet{ZH} về tốc độ sụp đổ, \citet{LLZ15,LLZ17} về tần suất và độ dài, và \citet{Mah} về độ dài như một thước đo rủi ro. \citet{RSB} nghiên cứu độ dài và độ sâu của đợt sụt giảm cuối cùng của chuyển động Brown có độ dịch, còn \citet{Flint} nghiên cứu xác suất phục hồi theo độ sâu và thời hạn. Thời điểm chạm đầu tiên khi biến động ngẫu nhiên đã được tính trong các mô hình cụ thể \citep{MP}, cho phép đổi thời gian liên tục bằng biến đổi Laplace \citep{HS}, và cho quyền chọn rào chắn dưới đồng hồ ngẫu nhiên, kèm khai triển theo hệ số tương quan \citep{Gui2}; \citet{EHS} tính giá quyền chọn rào chắn trong một số mô hình có biến động độc lập, và \citet{Gui} xét nhiễu của một đồng hồ tất định. Các bài này tính xác suất cho một phân phối biến động cho trước và không so sánh các phân phối với nhau. Cách quy về trung bình theo phương sai tích lũy là của \citet{HW}, những người gắn sai lệch định giá quyền chọn với độ cong theo phương sai. Công trình đi trước gần nhất với Định lý~\ref{thm:V} là \citet{HH}. Các tác giả viết giá quyền chọn passport khi biến động độc lập dưới dạng trung bình của giá quyền chọn lookback theo phương sai tích lũy, quan sát bằng số rằng các giá này lồi khi phương sai nhỏ và lõm khi phương sai lớn, rồi dùng bất đẳng thức Jensen một cách địa phương để suy ra rằng mô hình Black--Scholes định giá quá cao khi biến động lớn. Chúng tôi nghiên cứu xác suất đạt tới một mức thay cho giá lookback, và thay tính lõm địa phương bằng phép so sánh với tiếp tuyến. Nhờ đó có một ngưỡng tường minh và một cận chặt, đúng với mọi phân phối của biến động có kỳ vọng cho trước. Các tác giả để lại trường hợp biến động có tương quan, chủ đề của Mục~\ref{sec:L}, cho nghiên cứu sau.
+
+Bài toán không có giả thiết độc lập là bài toán điều khiển một quá trình khuếch tán tới đích, như trong \citet{PS}, và trong thời gian hữu hạn như \citet{SW}, ở đây có thêm ngân sách cho phương sai kỳ vọng; chứng minh dùng nhân tử Lagrange, như trong các bất đẳng thức cực đại có chi phí thời gian của \citet{GP}. \citet{DS} chặn kỳ vọng của giá trị lớn nhất của một martingale theo biến phân bậc hai kỳ vọng, còn chúng tôi chặn xác suất đạt tới một mức. Khi không có độ dịch, cận của chúng tôi là bất đẳng thức Kolmogorov một phía của \citet{Mar}; \citet{GS} chứng minh rằng nói chung các bất đẳng thức Chebyshev chặt đều chuyển được sang martingale. Điều mới trong Định lý~\ref{thm:D} là độ dịch và quá trình biến động cực trị. \citet{DSa} xét độ dịch tỉ lệ với phương sai có điều kiện, nhưng không giới hạn tổng phương sai. Danh mục phòng hộ cho quyền chọn một chạm theo cách dựng của \citet{BHR}, được \citet{HL} mở rộng cho nhiều kỳ hạn: nắm giữ một quyền lợi kiểu Âu từ đầu và bán một hợp đồng kỳ hạn khi chạm rào. Các tác giả đó dùng quyền chọn mua; chúng tôi thay quyền chọn mua bằng hợp đồng logarit, nhờ đó có danh mục tối ưu dạng hiện và chỉ ra rằng cận đạt được. \citet{HK} và \citet{CL} xét bài toán ngược lại là phòng hộ hoán đổi phương sai và quyền chọn trên phương sai. \citet{Hob} tổng quan hướng tiếp cận này. Chúng tôi chưa tìm thấy phát biểu nào trước đây về các ngưỡng trong Định lý~\ref{thm:V} và Định lý~\ref{thm:C}, về kết quả so sánh xác suất chạm rào khi có hiệu ứng đòn bẩy, hoặc về cận cho quyền chọn một chạm khi biết giá một hợp đồng logarit.
+
+Khi biết giá quyền chọn mua ở mọi giá thực hiện, đã có các cận vững cho quyền chọn một chạm, chạm hai rào và không chạm hai rào \citep{BHR,CO1,CO2}, kể cả khi theo dõi hằng ngày và chỉ có hữu hạn giá thực hiện \citep{Zha}, và chúng chặt hơn cận của chúng tôi vì dùng nhiều thông tin hơn. Nếu thêm giả thiết độc lập và chi phí nắm giữ bằng không, giá quyền chọn còn xác định chính xác giá các quyền lợi có rào: có thể sao chép chúng nhờ tính đối xứng mua--bán \citep{PCS}, kể cả khi khoản chi trả phụ thuộc phương sai thực hiện \citep{CLL}. Các cận của chúng tôi dành cho tình huống chỉ có phương sai trung bình, như trong dự báo, hoặc khi có giá hoán đổi phương sai nhưng không có quyền chọn thanh khoản gần rào.
+
+\section{Mô hình}\label{sec:set}
+Gọi $X$ là logarit giá, $\bar x$ là logarit của đỉnh cũ và $d=\bar x-X_0>0$. Thời gian về đỉnh là $R=\inf\{u>0:X_u\ge\bar x\}$. Ký hiệu $\Phi$, $\varphi$ là hàm phân phối và hàm mật độ chuẩn tắc. Với $v>0$ và $m\in\R$, đặt
+\begin{equation}F_m(v)=\Phi\Big(\frac{mv-d}{\sqrt v}\Big)+e^{2md}\,\Phi\Big(\frac{-mv-d}{\sqrt v}\Big),\qquad F_m(0)=0,\label{eq:F}\end{equation}
+là xác suất để $mt+B_t$, với $B$ là chuyển động Brown chuẩn, đạt mức $d$ không muộn hơn thời điểm $v$. Mật độ của nó là mật độ Gauss ngược (có thể khuyết) \citep{FC}
+\begin{equation}f_m(v)=\frac{d}{\sqrt{2\pi v^3}}\exp\Big(-\frac{(d-mv)^2}{2v}\Big).\label{eq:f}\end{equation}
+Khi độ dịch $\nu$ và biến động $\sigma$ trên một đơn vị thời gian không đổi, $\P(R\le h)=F_{\nu/\sigma^2}(\sigma^2h)$. Ta xét hai cách đưa biến động ngẫu nhiên vào mô hình.
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item[(V)] \emph{Độ dịch tỉ lệ với phương sai.} $X_u=X_0+mV_u+\int_0^u\sigma_s\dd W_s$ với $V_u=\int_0^u\sigma_s^2\dd s$, trong đó $W$ là chuyển động Brown, $\sigma\ge0$ đo được lũy tiến và $\E V_h<\infty$. Trường hợp $m=0$ là không có độ dịch; $m=-\frac12$ làm $e^X$ thành martingale địa phương; $m=\lambda-\frac12$ ứng với lợi suất kỳ vọng $\lambda$ trên một đơn vị phương sai, như trong một mô hình của \citet{Mer}.
+\item[(C)] \emph{Độ dịch theo lịch.} $X_u=X_0+\nu u+\vartheta W_u$, trong đó $\vartheta>0$ ngẫu nhiên, độc lập với $W$ và không đổi trong thời hạn; $V_h=\vartheta^2h$.
+\end{itemize}
+Trong toàn bài, $\bar v=\E V_h$. Biến động độc lập với $W$ ở Mục~\ref{sec:bounds}, có quan hệ nghịch với giá ở Mục~\ref{sec:L}, và tùy ý ở Mục~\ref{sec:dep}. Các chứng minh dài nằm ở phụ lục.
+
+\section{Biến động độc lập với cú sốc giá}\label{sec:bounds}
+\subsection{Một bổ đề về tiếp tuyến}
+\begin{lemma}\label{lem:tan}Cho $G:[0;\infty)\to[0;1]$ với $G(0)=0$ liên tục, tăng ngặt và thuộc lớp $C^2$ trên $(0;\infty)$. Giả sử có $v^*>0$ sao cho $G(v)-vG'(v)$ âm trên $(0;v^*)$, dương trên $(v^*;\infty)$, và $G''<0$ trên $(v^*;\infty)$. Khi đó với mọi biến ngẫu nhiên $V\ge0$ có $\E V=\bar v\in(0;\infty)$,
+\begin{equation}\E G(V)\le\widehat G(\bar v):=\begin{cases}\bar v\,G(v^*)/v^*,&\bar v<v^*,\\ G(\bar v),&\bar v\ge v^*.\end{cases}\label{eq:env}\end{equation}
+Cận này đạt được. Khi $\bar v>v^*$, nó chỉ đạt được khi $V=\bar v$ hầu chắc chắn; khi $\bar v<v^*$, nó đạt được với $V\in\{0;v^*\}$, và $\widehat G(\bar v)>G(\bar v)$.\end{lemma}
+\begin{proof}Vì $(G(v)/v)'=(vG'(v)-G(v))/v^2$ nên tỉ số $G(v)/v$ tăng ngặt trên $(0;v^*)$ và giảm ngặt trên $(v^*;\infty)$. Do đó
+\begin{equation}G(v)\le vG(v^*)/v^*\quad\text{với mọi }v\ge0,\text{ dấu bằng chỉ xảy ra tại }0\text{ và }v^*.\label{eq:ray}\end{equation}
+Lấy kỳ vọng hai vế của \eqref{eq:ray} ta được trường hợp $\bar v<v^*$, kể cả tính đạt được và tính ngặt. (Lập luận này cũng cho cận tại $\bar v=v^*$.)
+
+Cho $\bar v>v^*$ và đặt $\ell(v)=G(\bar v)+G'(\bar v)(v-\bar v)$. Do $G$ lõm ngặt trên $[v^*;\infty)$, ta có $\ell\ge G$ trên đó, dấu bằng chỉ tại $\bar v$. Tại $0$, $\ell(0)=G(\bar v)-\bar vG'(\bar v)>0$. Với $v\in[0;v^*]$, tính tuyến tính của $\ell$ và \eqref{eq:ray} cho
+\[\ell(v)=\Big(1-\frac v{v^*}\Big)\ell(0)+\frac v{v^*}\ell(v^*)>\frac v{v^*}G(v^*)\ge G(v)\]
+nếu $v<v^*$, và $\ell(v^*)>G(v^*)$. Vậy $\ell\ge G$ trên $[0;\infty)$, dấu bằng chỉ tại $\bar v$, và $\E G(V)\le\ell(\bar v)=G(\bar v)$, dấu bằng chỉ khi $V=\bar v$ hầu chắc chắn.\end{proof}
+Nói cách khác, $\widehat G$ là hàm lõm nhỏ nhất chặn trên $G$. Đây là lời giải tổng quát của bài toán mômen với một kỳ vọng cho trước \citep{Kem}; điều riêng của trường hợp này là nó chỉ khác $G$ ở dưới $v^*$. Cận dưới tương ứng là tầm thường: khi $V$ gần $0$ với xác suất gần $1$, $\E G(V)$ có thể nhỏ tùy ý với mọi $\bar v$.
+
+\subsection{Độ dịch tỉ lệ với phương sai}
+\begin{theorem}\label{thm:V}Cho biến động theo (V) với $\sigma$ độc lập với $W$. Với mọi thời hạn $h$ mà $\bar v=\E V_h<\infty$,
+\[\P(R\le h)\le\widehat F_m(\bar v),\]
+trong đó $\widehat F_m$ cho bởi \eqref{eq:env} với $G=F_m$ và $v^*=v^*_m$ là nghiệm duy nhất của $F_m(v)=vf_m(v)$. Ngoài ra:
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item $v^*_m=d^2\psi(|m|d)$ với $\psi$ là một hàm giảm ngặt trên $[0;\infty)$;
+\item $\psi(0)=c^*=1/x_*^2\approx0,7055$, trong đó $x_*\approx1,1906$ là nghiệm dương duy nhất của $2(1-\Phi(x))=x\varphi(x)$;
+\item không thể cải thiện cận: với mỗi $\bar v$, nó là cận trên đúng trên tập các quá trình $\sigma$ thỏa mãn (V) và độc lập với $W$.
+\end{enumerate}\end{theorem}
+\begin{corollary}\label{cor:V}Theo (V), nếu $\E V_h\ge c^*d^2$ thì với mọi hệ số độ dịch $m$ và mọi quá trình biến động độc lập với $W$,
+\[\P(R\le h)\le F_m(\E V_h),\]
+dấu bằng chỉ xảy ra khi $V_h$ là hằng số hầu chắc chắn. Hằng số $c^*$ là nhỏ nhất có tính chất này với mọi $m$.\end{corollary}
+\begin{proof}[Chứng minh Định lý~\ref{thm:V}]\emph{Trộn.} Lấy điều kiện theo quỹ đạo của $\sigma$. Do tính độc lập, khi đó $u\mapsto\int_0^u\sigma_s\dd W_s$ là quá trình Gauss có số gia độc lập và phương sai $V_u$, nên $X-X_0$ có cùng phân phối với $mV_u+B_{V_u}$. Vì $u\mapsto V_u$ liên tục, không giảm và xuất phát từ $0$, quỹ đạo tới thời điểm $h$ đi qua đúng các giá trị mà $mt+B_t$ đi qua tới $t=V_h$. Vậy $\P(R\le h\mid\sigma)=F_m(V_h)$ và $\P(R\le h)=\E F_m(V_h)$.
+
+\emph{Ngưỡng.} Từ \eqref{eq:f}, với $s\in(0;1)$,
+\begin{equation}\frac{F_m(v)}{vf_m(v)}=\int_0^1\frac{f_m(sv)}{f_m(v)}\dd s=\int_0^1s^{-3/2}\exp\Big\{-\frac{d^2}{2v}\Big(\frac1s-1\Big)+\frac{m^2v}2(1-s)\Big\}\dd s.\label{eq:ratio}\end{equation}
+Các số hạng chứa $md$ triệt tiêu. Với mỗi $s$, biểu thức dưới dấu tích phân tăng ngặt theo $v$, nên tỉ số tăng ngặt; nó dần tới $0$ khi $v\to0$ và tới một giới hạn không nhỏ hơn $\int_0^1s^{-3/2}\dd s=\infty$ khi $v\to\infty$. Vậy $F_m-vf_m$ đổi dấu đúng một lần, từ âm sang dương, tại một điểm $v_m^*$.
+
+\emph{Tính lõm.} Từ \eqref{eq:f}, $(\ln f_m)'(v)=(d^2-3v-m^2v^2)/(2v^2)$, nên $f_m$ tăng ngặt tới điểm mốt rồi giảm ngặt. Nếu $v$ không vượt điểm mốt thì $F_m(v)=\int_0^vf_m<vf_m(v)$. Vậy $v_m^*$ nằm bên phải điểm mốt và $F_m''=f_m'<0$ trên $(v^*_m;\infty)$. Áp dụng Bổ đề~\ref{lem:tan} với $G=F_m$.
+
+\emph{(i)--(ii).} Phép thế $v=d^2w$ biến \eqref{eq:ratio} thành hàm của $w$ và $(md)^2$, tăng ngặt theo cả hai; nên nghiệm $w=\psi(|m|d)$ giảm ngặt theo $|m|d$. Khi $m=0$ và $x=d/\sqrt v$, ta có $F_0(v)=2(1-\Phi(x))$ và $vf_0(v)=x\varphi(x)$.
+
+\emph{(iii).} Với $\bar v\ge v^*_m$, lấy $\sigma$ không đổi. Với $\bar v<v^*_m$, lấy $\sigma_s^2\equiv v_m^*/h$ với xác suất $q$ và $\sigma_s^2\equiv\varepsilon$ trong trường hợp còn lại, chọn $q$ để $\E V_h=\bar v$, rồi cho $\varepsilon\downarrow0$.\end{proof}
+\begin{proof}[Chứng minh Hệ quả~\ref{cor:V}]Theo (i)--(ii), $\E V_h\ge c^*d^2\ge v_m^*$. Nếu $m\neq0$ thì $c^*d^2>v_m^*$ và Bổ đề~\ref{lem:tan} cho trường hợp dấu bằng. Nếu $m=0$ và $\E V_h=c^*d^2$, dấu bằng trong \eqref{eq:ray} buộc $V_h\in\{0;v^*\}$, và $\E V_h=v^*$ cho $V_h=v^*$. Với $m=0$ và $\bar v<c^*d^2$, Định lý~\ref{thm:V}(iii) cho một quá trình có $\P(R\le h)>F_0(\bar v)$.\end{proof}
+Với biến động $5\%$ một tháng và mức giảm $16\%$ ($d=0,174$), điều kiện $\bar v\ge c^*d^2$ trở thành $h\ge8,6$ tháng. Hình~\ref{fig:thm}(a) vẽ cận khi $m=0$. Nếu dùng trực tiếp bất đẳng thức Jensen thì phải đòi hỏi $V_h$ hầu chắc chắn vượt điểm mốt của $f_m$, tức là một điều kiện lên toàn bộ phân phối của biến động. Các mức giá đã công bố của \citet{EHS} minh họa cho định lý: khi tương quan bằng không và biến động trung bình như nhau, quyền chọn số bị vô hiệu khi chạm rào của họ có giá cao hơn trong mô hình Heston và Stein--Stein so với Black--Scholes, tức là rào bị chạm ít hơn.
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig3vi.pdf}\caption{(a) Xác suất về đỉnh khi không có độ dịch: biến động không đổi và các cận trên chặt khi độc lập, khi có đòn bẩy và khi phụ thuộc tùy ý. (b) Ngưỡng $v^*/d^2$ trong Định lý~\ref{thm:V} và Định lý~\ref{thm:C}.}\label{fig:thm}\end{figure}
+
+\subsection{Độ dịch theo lịch}
+Đặt $a=\nu h$. Theo (C), xác suất về đỉnh trong thời hạn $h$ khi biết $V_h=v$ là
+\begin{equation}P_a(v)=\Phi\Big(\frac{a-d}{\sqrt v}\Big)+e^{2ad/v}\,\Phi\Big(-\frac{a+d}{\sqrt v}\Big).\label{eq:P}\end{equation}
+\begin{theorem}\label{thm:C}Cho biến động theo (C), với $a=\nu h$ và $\bar v=\E V_h<\infty$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item Nếu $a<d$ thì $\P(R\le h)\le\widehat P_a(\bar v)$, trong đó $\widehat P_a$ cho bởi \eqref{eq:env} với $G=P_a$ và $v^*=d^2\chi(a/d)$. Không thể cải thiện cận này. Hàm $\chi$ giảm ngặt trên $[-1;1)$, với $\chi(-1)\approx2,211$ và $\chi(0)=c^*$, và $\chi(\alpha)\le\max\{2|\alpha|;\,|\alpha|+2+1/|\alpha|\}$ khi $\alpha<-1$.
+\item Nếu $a=d$ thì $\P(R\le h)\le P_a(\bar v)$ với mọi $\bar v>0$.
+\item Nếu $a>d$ thì với mọi $\bar v>0$, cận trên đúng của $\P(R\le h)$ bằng $1$, trong khi $P_a(\bar v)<1$.
+\end{enumerate}
+Nói riêng, với $0\le\nu h\le d$, biến động không đổi là trường hợp cực trị ngay khi $\bar v\ge c^*d^2$.\end{theorem}
+Chứng minh ở Phụ lục~\ref{app:C}. Khi độ dịch âm và thời hạn dài, ngưỡng gần bằng $2|\nu|hd$, tức là phương sai kỳ vọng $2|\nu|d$ trên một đơn vị thời gian. Vì vậy, riêng việc kéo dài thời hạn không làm cho biến động không đổi trở thành trường hợp cực trị.
+
+\subsection{Một cận dưới}
+Khi không có thêm thông tin, cận dưới bằng không. Nó trở nên có ích nếu biết độ phân tán của phương sai tích lũy.
+\begin{proposition}\label{prop:two}Cho $G=F_m$ dưới các giả thiết của Định lý~\ref{thm:V}, hoặc $G=P_a$ dưới các giả thiết của Định lý~\ref{thm:C}(i), và cho $\bar v>v^*$. Khi đó
+\begin{equation}G(\bar v)-C\,\Var(V_h)\le\P(R\le h)\le G(\bar v),\quad C=\sup_{v\ge0,\,v\ne\bar v}\frac{G(\bar v)+G'(\bar v)(v-\bar v)-G(v)}{(v-\bar v)^2}<\infty,\label{eq:two}\end{equation}
+và không thể thay $C$ bằng hằng số nhỏ hơn.\end{proposition}
+\begin{proof}Theo chứng minh Bổ đề~\ref{lem:tan}, tử số dương khi $v\neq\bar v$. Tỉ số dần tới $-G''(\bar v)/2$ khi $v\to\bar v$ và tới không khi $v\to\infty$, nên $C$ hữu hạn. Lấy kỳ vọng ta được bất đẳng thức. Với $v_1\neq\bar v$, cho $V_h$ bằng $v_1$ với xác suất $p$ và bằng $(\bar v-pv_1)/(1-p)$ trong trường hợp còn lại. Khi $p\to0$, $\{G(\bar v)-\E G(V_h)\}/\Var(V_h)$ dần tới giá trị của tỉ số tại $v_1$.\end{proof}
+Với $m=0$ và $\bar v=2d^2$, $C\bar v^2=0,317$. Nếu hệ số biến thiên của $V_h$ là $0,3$ thì xác suất về đỉnh nằm giữa $0,451$ và $0,480$; với $V_h$ loga-chuẩn, nó bằng $0,468$. Hằng số $C$ là tốt nhất cho mọi giá trị của $\Var(V_h)$ cùng lúc; với riêng giá trị này, cận dưới chính xác là $0,453$.
+
+\section{Biến động giảm khi giá tăng}\label{sec:L}
+\subsection{Điều kiện}
+Bằng phép đổi thời gian, $X_u-X_0=Y_{V_u}$ với $Y_t=mt+B_t$ và $B$ là chuyển động Brown. Đặt $\tau=\inf\{t:Y_t\ge d\}$. Khi đó việc về đỉnh trong thời hạn $h$ là biến cố $\{\tau\le V_h\}$, và $V_{R\wedge h}=\tau\wedge V_h$ là phương sai tích lũy đến lúc về đỉnh. Giả sử có phần tử ngẫu nhiên $U$ độc lập với $B$ sao cho $\{V_h\le t\}\in\sigma(U)\vee\sigma(Y_s,s\le t)$ với mọi $t$. Ta nói biến động thỏa mãn điều kiện (L) nếu
+\begin{equation}y\mapsto\P(V_h\le t\mid Y_t=y,\ \tau>t)\ \text{ không giảm trên }(-\infty;d)\text{ với mọi }t>0.\label{eq:L}\end{equation}
+Nói bằng lời: hãy kéo dài mọi quỹ đạo theo đồng hồ $V$ quá thời điểm hết hạn. Trong các quỹ đạo kéo dài chưa về đỉnh tại thời điểm $t$ của đồng hồ, giá càng cao thì càng dễ là phương sai của thời hạn đã được dùng hết. Biến động độc lập với $W$ hiển nhiên thỏa mãn (L).
+\begin{proposition}\label{prop:L}Với các quỹ đạo xuất phát từ cùng một điểm, viết $y\preceq y'$ nếu $y'-y$ không âm và không giảm theo thời gian. Điều kiện (L) đúng trong các trường hợp sau.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $V_h=\mathcal V(Y,U)$, trong đó $\mathcal V(y,\cdot)\ge\mathcal V(y',\cdot)$ mỗi khi $y\preceq y'$.
+\item $\sigma_u=\theta_u\,\ell(X_u)$, trong đó $\ell>0$ không tăng và $\theta$ là quá trình dương độc lập với $W$.
+\item Biến động do một nhân tố chi phối, với các cú sốc có tương quan $\rho\le0$ với $W$, như trong các mô hình sau, ở đó $Z=\rho W+\sqrt{1-\rho^2}W'$ với $W'$ độc lập với $W$, giá trị ban đầu có thể ngẫu nhiên nhưng độc lập với $(W,W')$, và mọi tham số khác đều dương:
+\begin{align*}&\text{SABR loga-chuẩn \citep{SABR}:}&&\dd\sigma_u=\alpha\sigma_u\dd Z_u;\\&\text{\citet{Hes}:}&&\sigma_u^2=\upsilon_u,\quad\dd\upsilon_u=\kappa(\bar\upsilon-\upsilon_u)\dd u+\alpha\sqrt{\upsilon_u}\dd Z_u;\\&\text{Ornstein--Uhlenbeck mũ:}&&\dd\ln\sigma_u=\kappa(\mu-\ln\sigma_u)\dd u+\alpha\dd Z_u.\end{align*}
+\end{enumerate}\end{proposition}
+Chứng minh ở Phụ lục~\ref{app:L}. Phần (a) dựa trên một phép ghép cặp. Khi biết $Y_t=y$ và $\tau>t$, khoảng cách tới đỉnh là một cầu Bessel ba chiều. Nếu cho chạy ngược thời gian với cùng các cú sốc, hai cầu như vậy xuất phát từ hai điểm khác nhau sẽ tiến lại gần nhau. Đọc theo chiều thuận, quỹ đạo kết thúc cao hơn có số gia lớn hơn ở mọi lúc. Các phép ghép cặp giữ thứ tự của những cầu như vậy đã được biết rõ \citep{CH}; ở đây các số gia cũng được sắp thứ tự. Trong (c), các số gia lớn hơn này đẩy nhân tố biến động xuống ở mọi thời điểm, và sự hồi quy về trung bình không thể xóa điều đó, vì nó chỉ tác động lên chính khoảng chênh lệch mà các số gia tạo ra. Lập luận ở (c) áp dụng được cho các mô hình một nhân tố khác, dưới các điều kiện chính quy nêu trong phụ lục. Trường hợp (b) bao gồm cách mô tả tự nhiên cho các đợt sụt giảm, trong đó biến động là hàm không giảm của độ sâu hiện tại.
+
+\subsection{Cận}
+Đặt $c_m(w)=\E[\tau\wedge w]=\int_0^w\{1-F_m(t)\}\dd t$, là phương sai kỳ vọng đến lúc về đỉnh khi biến động không đổi và tổng phương sai là $w$, và gọi $\lambda_m=f_m/(1-F_m)$ là tỉ suất rủi ro của $\tau$.
+\begin{theorem}\label{thm:L}Nếu $md<2$ thì tồn tại duy nhất $w^*_m>0$ sao cho $F_m(w)=\lambda_m(w)c_m(w)$. Khi đó đặt
+\[\widetilde F_m(x)=\begin{cases}x\,F_m(w_m^*)/c_m(w_m^*),&x<c_m(w_m^*),\\F_m\big(c_m^{-1}(x)\big),&c_m(w^*_m)\le x<c_m(\infty),\\F_m(\infty),&x\ge c_m(\infty).\end{cases}\]
+Nếu $md\ge2$, đặt $\widetilde F_m(x)=\min\{mx/d;1\}$. Nếu biến động thỏa mãn (L) thì
+\begin{equation}\P(R\le h)\le\widetilde F_m(\E V_{R\wedge h})\le\widetilde F_m(\bar v).\label{eq:Lb}\end{equation}
+Cả hai cận đều chặt trong lớp (L).\end{theorem}
+Với $m=0$, $w_0^*=0,917\,d^2$ và $c_0(w_0^*)=0,792\,d^2$. Bất đẳng thức đầu nói rằng, khi $md<2$, trong các mô hình thỏa mãn (L) có cùng phương sai kỳ vọng đến lúc về đỉnh, biến động không đổi cho xác suất về đỉnh cao nhất khi phương sai ấy vượt $c_m(w^*_m)$. Nếu tính theo tổng phương sai thì không phải như vậy (Mệnh đề~\ref{prop:ce}). Khi $md\ge2$, tức là độ dịch mạnh so với độ sâu, không có ngưỡng và cận là tuyến tính; trong các ứng dụng cho cổ phiếu, $md$ nhỏ hơn một khá nhiều.
+\begin{proposition}\label{prop:ce}Cho $md<2$. Với mọi $w>w_m^*$ và $\varepsilon>0$, có một hàm biến động địa phương không tăng sao cho $\P(R\le h)=F_m(w)$ và $\bar v<c_m(w)+\varepsilon$. Vì $c_m(w)<w$ nên khi $\varepsilon$ nhỏ, $\P(R\le h)>F_m(\bar v)$.\end{proposition}
+\begin{proof}Lấy $\sigma(x)=\sqrt{w/h}$ khi $x<\bar x$ và $\sigma(x)=\delta$ khi $x\ge\bar x$, với $\delta$ nhỏ. Trước khi về đỉnh biến động không đổi nên $\P(R\le h)=F_m(w)$, và $\bar v\to\E[\tau\wedge w]=c_m(w)$ khi $\delta\downarrow0$, vì sau khi về đỉnh, thời hạn kết thúc chậm nhất khi quá trình đã tiêu tốn phương sai $\delta^2h$ ở phía trên $\bar x$. Theo đồng hồ $V$, điều này xảy ra tại một thời điểm dần tới $0$ khi $\delta\downarrow0$, vì chuyển động Brown đi vào $(\bar x;\infty)$ ngay lập tức, và phương sai thêm vào bị chặn bởi $w+\delta^2h$.\end{proof}
+Ý tưởng chứng minh Định lý~\ref{thm:L} như sau. Theo (L), những quỹ đạo đã dùng hết phương sai trước một thời điểm của đồng hồ $V$ thường là những quỹ đạo cao, tức là những quỹ đạo dễ sớm về đỉnh nhất. Dừng chúng lại gây mất mát nhiều hơn so với dừng một quỹ đạo trung bình, còn để các quỹ đạo khác đi tiếp thì được lợi ít hơn. Vì giá hiện tại tóm gọn triển vọng của một quỹ đạo, việc so sánh với quỹ đạo trung bình là một bất đẳng thức hiệp phương sai cho hai hàm đơn điệu của $Y_t$. Nó dẫn tới một bài toán một chiều trong đó tốc độ lợi ích là tỉ suất rủi ro $\lambda_m$. Tỉ suất này tăng rồi giảm, từ đó có ngưỡng. Lập luận cần đúng dấu của sự phụ thuộc: khi biến động tăng theo giá, cận có thể sai (Mục~\ref{sec:sim}).
+
+\section{Phụ thuộc tùy ý}\label{sec:dep}
+Bây giờ cho $\sigma$ phụ thuộc quá khứ của giá theo cách bất kỳ. Với $z\in\R$, đặt
+\begin{equation}g_m(z)=\frac1m\Big(z-\frac{1-e^{-2mz}}{2m}\Big)\ (m\neq0),\qquad g_0(z)=z^2.\label{eq:g}\end{equation}
+Khi đó $\frac12g_m''+mg_m'=1$, $g_m(0)=g_m'(0)=0$, và $g_m$ lồi, không âm.
+\begin{theorem}\label{thm:D}Theo (V), không giả thiết gì về sự phụ thuộc giữa $\sigma$ và $W$,
+\begin{equation}\P(R\le h)\le\min\Big\{1,\ \inf_{b\ge0}\frac{g_m(b)+\bar v}{g_m(b+d)}\Big\}.\label{eq:D}\end{equation}
+Cận đạt được với mọi $m\in\R$ và $\bar v>0$. Nếu $m\le0$, hoặc nếu $m>0$ và $\bar v<d/m$, nó bằng xác suất để $Y_t=mt+B_t$ thoát khỏi $(-b;d)$ tại $d$, trong đó $b$ được chọn để thời gian thoát kỳ vọng bằng $\bar v$. Khi $m=0$, nó bằng $\bar v/(\bar v+d^2)$. Nếu $m>0$ và $\bar v\ge d/m$, nó bằng $1$.\end{theorem}
+\begin{proof}Lấy $X_0=0$, $b\ge0$, $\lambda=1/g_m(b+d)$, và $u(x)=\lambda g_m(x+b)$ khi $x\ge-b$, $u(x)=0$ khi $x<-b$. Khi đó $u$ thuộc lớp $C^1$ với đạo hàm cấp hai liên tục từng khúc, $u\ge0$, $u(d)=1$, $u'$ bị chặn trên $(-\infty;d]$, và $\frac12u''+mu'\le\lambda$ trừ tại $-b$. Đặt $\theta=R\wedge h$. Theo công thức thời gian lưu trú, tập $\{s:X_s=-b\}$ có độ đo không đối với $\dd V_s$, nên công thức It\^o áp dụng được và cho
+\[\1_{\{R\le h\}}\le u(X_\theta)\le u(0)+\lambda V_\theta+\int_0^\theta u'(X_s)\sigma_s\dd W_s.\]
+Tích phân ngẫu nhiên là martingale bình phương khả tích vì $\E V_h<\infty$. Lấy kỳ vọng, ta được $\P(R\le h)\le u(0)+\lambda\bar v$, chính là \eqref{eq:D}.
+
+\emph{Tính đạt được.} Gọi $\tau_b$ là thời điểm $Y$ thoát khỏi $(-b;d)$. $\E\tau_b$ liên tục và tăng theo $b$, bằng $0$ tại $b=0$, dần tới $\infty$ nếu $m\le0$ và tới $\E\tau_\infty=d/m$ nếu $m>0$. Trong hai trường hợp đầu, chọn $b$ để $\E\tau_b=\bar v$. Trên $(-b;d)$ có dấu bằng $\frac12u''+mu'=\lambda$, và $u(Y_{\tau_b})=\1_{\{Y_{\tau_b}=d\}}$, nên $\P(Y_{\tau_b}=d)=u(0)+\lambda\bar v$, là tỉ số trong \eqref{eq:D} tại $b$ này. Nó vừa là cận trên vừa đạt được, nên bằng cận dưới đúng. Trong trường hợp cuối, $Y$ đạt $d$ hầu chắc chắn với thời gian kỳ vọng $d/m\le\bar v$. Để thể hiện một thời điểm dừng $\tau$ dưới dạng $V_h$, dùng đồng hồ $c(s)=s/(h-s)$, $0\le s<h$, và $X_s=Y_{c(s)\wedge\tau}$; quá trình này thuộc (V) với $\sigma_s^2=c'(s)\1_{\{c(s)<\tau\}}$ và $W_s=\int_0^sc'(r)^{-1/2}\dd B_{c(r)}$. (Nếu $\bar v>d/m$, phương sai thêm vào sau khi đã đạt $d$ nâng $\E V_h$ lên $\bar v$.)
+
+Khi $m=0$, xác suất thoát là $b/(b+d)$ và $\E\tau_b=bd$, nên $b=\bar v/d$.\end{proof}
+Khi $m=0$, giá trị $\bar v/(\bar v+d^2)$ là cận của \citet{Mar}. Biến động cực trị dừng lại khi giá đã rơi một khoảng $b$: phương sai không bị tiêu tốn vào những quỹ đạo khó phục hồi. Điều này trái với những gì quan sát được ở thị trường cổ phiếu, nơi biến động tăng sau khi thua lỗ. Hình~\ref{fig:thm}(a) so sánh các cận. Với $m=0$ và $\bar v=d^2$, chúng là $0,317$ khi độc lập, $0,367$ theo (L) và $0,5$ trong trường hợp chung; với $\bar v=4d^2$, chúng là $0,617$, $0,745$ và $0,8$. Định lý này dành cho độ dịch tỉ lệ với phương sai; bài toán tương ứng cho độ dịch theo lịch còn để ngỏ.
+
+\section{Quyền chọn một chạm}\label{sec:ot}
+\subsection{Cận từ một hợp đồng logarit}
+Quyền chọn một chạm trả một đơn vị tại $T$ nếu giá $S$ đạt mức $K>S_0$ không muộn hơn $T$. Giả sử chi phí nắm giữ bằng không, và kỳ vọng lấy theo một độ đo định giá mà dưới đó $S$ là martingale dương có quỹ đạo liên tục phải và $\E|\ln S_T|<\infty$. Đặt $\bar v=-2\,\E\ln(S_T/S_0)$, tức hai lần giá trị kỳ hạn của vị thế bán hợp đồng logarit. Nếu $S$ liên tục, $\bar v$ là tổng phương sai hợp lý của một hoán đổi phương sai. Đặt $d=\ln(K/S_0)$.
+\begin{corollary}\label{cor:ot}Nếu $S$ liên tục và biến động độc lập với các cú sốc giá, giá quyền chọn một chạm không vượt $\widehat F_{-1/2}(\bar v)$. Khi $\bar v\ge d^2\psi(d/2)$, nói riêng khi $\bar v\ge c^*d^2$, giá trị này là giá Black--Scholes của quyền chọn một chạm tại mức biến động của hoán đổi phương sai.\end{corollary}
+Đây là Định lý~\ref{thm:V} với $m=-\frac12$. Theo (L), cận là $\widetilde F_{-1/2}(\bar v)$ nhờ Định lý~\ref{thm:L}; nếu có niêm yết hoán đổi phương sai bị vô hiệu khi chạm rào $K$, có thể dùng giá thực hiện hợp lý $\E V_{R\wedge T}$ của nó thay cho $\bar v$ và được cận chặt hơn. Khi không có cả hai giả thiết, Định lý~\ref{thm:D} áp dụng với $g_{-1/2}(z)=2(e^z-1-z)$, và trong trường hợp này cận có thể được bảo đảm bằng giao dịch. Danh mục dưới đây có cấu trúc như của \citet{BHR}, với hàm lồi $H_L$ thay cho khoản chi trả của quyền chọn mua.
+\begin{theorem}\label{thm:hedge}Với $0<L<K$, đặt
+\[H_L(s)=\frac{s/L-1-\ln(s/L)}{K/L-1-\ln(K/L)},\qquad s>0.\]
+Nắm giữ quyền lợi kiểu Âu $H_L(S_T)$, gồm tài sản, tiền mặt và một vị thế bán hợp đồng logarit, và bán kỳ hạn $H_L'(S_\tau)$ đơn vị tài sản tại thời điểm đầu tiên $\tau$ mà $S\ge K$, sẽ siêu sao chép quyền chọn một chạm, dù $S$ có bước nhảy hay không. Vì vậy giá của quyền chọn không vượt
+\begin{equation}\inf_{0<L\le S_0}\frac{S_0/L-1-\ln(S_0/L)+\bar v/2}{K/L-1-\ln(K/L)}=\frac{S_0-L^*}{K-L^*},\label{eq:hedge}\end{equation}
+trong đó $L^*\in(0;S_0)$ là nghiệm của $\bar v=-2\{p\ln(K/S_0)+(1-p)\ln(L^*/S_0)\}$ với $p=(S_0-L^*)/(K-L^*)$. Cận đạt được bởi một martingale liên tục.\end{theorem}
+\begin{proof}$H_L$ lồi, không âm, đạt giá trị nhỏ nhất $0$ tại $L$, có $H_L(K)=1$, và tăng trên $[L;\infty)$. Nếu giá không chạm rào, khoản nhận cuối cùng là $H_L(S_T)\ge0$. Nếu giá chạm rào tại $\tau$, khoản nhận là $H_L(S_T)-H_L'(S_\tau)(S_T-S_\tau)\ge H_L(S_\tau)\ge1$ do tính lồi. Vì $H_L'$ bị chặn trên $[K;\infty)$, vị thế kỳ hạn khả tích và có kỳ vọng bằng không. Chi phí là $\E H_L(S_T)$, tức tỉ số trong \eqref{eq:hedge}. Với $L=S_0e^{-b}$, đây là tỉ số trong \eqref{eq:D} khi $m=-\frac12$, và Định lý~\ref{thm:D} đồng nhất cận dưới đúng với xác suất để $S$ thoát khỏi $(L^*;K)$ tại $K$, bằng $(S_0-L^*)/(K-L^*)$ vì $S$ là martingale; phương trình của $L^*$ nói rằng $-2\,\E\ln(S_\tau/S_0)=\bar v$.\end{proof}
+\subsection{Thêm giá quyền chọn mua}
+Khi biết giá quyền chọn mua $C(\zeta)=\E(S_T-\zeta)^+$ ở mọi giá thực hiện, cận trên tốt nhất của giá quyền chọn một chạm là $\inf_{\zeta<K}C(\zeta)/(K-\zeta)$ \citep{BHR,Hob}. Khi chỉ có hữu hạn giá thực hiện và không có thông tin nào khác, cận tốt nhất là giá trị nhỏ nhất trên các giá thực hiện được niêm yết \citep{Zha}. Kết quả sau dành cho thông tin lồi tổng quát, chẳng hạn một hợp đồng logarit, có hoặc không kèm quyền chọn mua.
+\begin{theorem}\label{thm:red}Cho $\mathcal M$ là một tập lồi khác rỗng các phân phối trên $(0;\infty)$ có kỳ vọng $S_0<K$, biểu diễn những gì đã biết về $S_T$, và đặt $\overline C(\zeta)=\sup_{\mu\in\mathcal M}\int(s-\zeta)^+\mu(\dd s)$. Nếu $\overline C(K)>0$ thì cận trên đúng của giá quyền chọn một chạm trên mọi martingale có quỹ đạo liên tục phải, với $S_0$ cho trước và $S_T\sim\mu\in\mathcal M$, là
+\begin{equation}\inf_{0\le\zeta<K}\frac{\overline C(\zeta)}{K-\zeta}.\label{eq:red}\end{equation}
+Cận dưới đúng của giá quyền chọn một chạm trên các martingale có quỹ đạo liên tục trong số đó là
+\begin{equation}\max_{0\le\zeta\le S_0}\ \inf_{\mu\in\mathcal M}\Big\{\mu([K;\infty))+\frac{\int(s-K)^+\mu(\dd s)-\int(\zeta-s)^+\mu(\dd s)}{K-\zeta}\Big\}.\label{eq:low}\end{equation}\end{theorem}
+\begin{proof}Với $\mu\in\mathcal M$, đặt $\phi(\mu,\zeta)=\int(s-\zeta)^+\mu(\dd s)/(K-\zeta)$. Theo kết quả vừa dẫn, cận trên đúng là $\sup_\mu\inf_{\zeta<K}\phi(\mu,\zeta)\le\inf_{\zeta<K}\sup_\mu\phi(\mu,\zeta)$, và vế phải là \eqref{eq:red}; gọi nó là $p$. Chú ý rằng $p\le\overline C(0)/K<1$. Để chứng minh chiều ngược lại, cố định $\delta\in(0;1)$ và $\mu_1\in\mathcal M$ với $q:=\int(s-K)^+\mu_1(\dd s)>0$. Vì $\phi(\mu_1,\zeta)\ge q/(K-\zeta)$ nên có $\varepsilon>0$ sao cho $\delta\phi(\mu_1,\zeta)\ge1$ với $\zeta\in(K-\varepsilon;K)$. Trang bị cho $\mathcal M$ tôpô yếu nhất làm cho các ánh xạ $\mu\mapsto\int(s-\zeta)^+\mu(\dd s)$ liên tục. Trên $\mathcal M\times[0;K-\varepsilon]$, hàm $\phi$ affine theo $\mu$, liên tục và tựa lồi theo $\zeta$, vì là tỉ số của một hàm lồi và một hàm affine dương, và $[0;K-\varepsilon]$ compact. Định lý minimax của \citet{Sion} cho $\mu_2\in\mathcal M$ với $\phi(\mu_2,\zeta)\ge p-\delta$ với mọi $\zeta\le K-\varepsilon$. Khi đó $\mu=(1-\delta)\mu_2+\delta\mu_1\in\mathcal M$ thỏa mãn $\inf_{\zeta<K}\phi(\mu,\zeta)\ge(1-\delta)(p-\delta)$, và cho $\delta\downarrow0$ ta được \eqref{eq:red}.
+
+Với phần thứ hai, gọi $\kappa(\mu,\zeta)$ là biểu thức trong ngoặc nhọn ở \eqref{eq:low}, $S$ là một martingale liên tục có $S_T\sim\mu$, và $H$ là biến cố giá đạt $K$. Với $\zeta<K$,
+\[\1_H\ge\1_{\{S_T\ge K\}}+\frac{(S_T-K)^+-(\zeta-S_T)^+}{K-\zeta}-\1_H\frac{S_T-K}{K-\zeta},\]
+như có thể kiểm tra riêng cho $S_T\ge K$, $\zeta\le S_T<K$ và $S_T<\zeta$. Số hạng cuối có kỳ vọng bằng không vì $S$ bằng $K$ khi chạm rào, nên $\P(H)\ge\kappa(\mu,\zeta)$. Với $\mu$ cho trước, cận $\sup_{\zeta<K}\kappa(\mu,\zeta)$ đạt được \citep{BHR,Hob}. Vì $\int(\zeta-s)^+\mu(\dd s)\ge\int(K-s)^+\mu(\dd s)-(K-\zeta)$ và $\int(s-K)^+\mu(\dd s)-\int(K-s)^+\mu(\dd s)=S_0-K$, phân số trong \eqref{eq:low} không vượt $1-(K-S_0)/(K-\zeta)<0$ khi $\zeta>S_0$, còn tại $\zeta=0$ nó không âm. Vậy cận trên đúng được lấy trên tập compact $[0;S_0]$. Trên $\mathcal M\times[0;S_0]$, $\kappa$ affine theo $\mu$, liên tục và tựa lõm theo $\zeta$, và định lý của Sion, với một tôpô làm cho cả ánh xạ $\mu\mapsto\mu([K;\infty))$ liên tục, cho $\inf_\mu\max_\zeta\kappa=\max_\zeta\inf_\mu\kappa$.\end{proof}
+Danh mục phòng hộ có dạng tương ứng: nắm giữ $1/(K-\zeta)$ đơn vị của danh mục rẻ nhất, lập từ các công cụ được niêm yết, trội hơn quyền chọn mua có giá thực hiện $\zeta$, và bán kỳ hạn tài sản khi giá chạm rào. Khi chỉ có hợp đồng logarit, \eqref{eq:red} trở thành \eqref{eq:hedge}. Khi có hợp đồng logarit và hữu hạn quyền chọn mua, cả \eqref{eq:red} và \eqref{eq:low} là các bài toán quy hoạch tuyến tính.
+\begin{table}[H]\centering\caption{Cận trên của giá quyền chọn một chạm khi hợp đồng logarit được niêm yết ở mức biến động $20\%$. BS: giá Black--Scholes ở $20\%$. ĐL: Hệ quả~\ref{cor:ot}. ĐB: Định lý~\ref{thm:L} với $\bar v$. Log: Định lý~\ref{thm:hedge}. Các cột tiếp theo thêm vào hợp đồng logarit một quyền chọn mua ($\zeta/S_0=1$) hoặc ba quyền chọn mua ($0,9$; $1$; $1,1$), và cột cuối dùng quyền chọn mua ở mọi giá thực hiện; quyền chọn mua được định giá ở mức biến động $20\%$.}\label{tab:ot}\small
+\begin{tabular}{llcccccccc}\toprule & & & \multicolumn{2}{c}{Giả thiết về biến động} & \multicolumn{4}{c}{Không giả thiết}\\\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+$K/S_0$ & $T$ & BS & ĐL & ĐB & Log & $+1$ QCM & $+3$ QCM & Mọi QCM\\\midrule
+1,05 & 1/4 & 0,610 & 0,610 & 0,730 & 0,784 & 0,781 & 0,714 & 0,689\\
+ & 1 & 0,787 & 0,787 & 0,895 & 0,913 & 0,892 & 0,880 & 0,847\\
+1,10 & 1/4 & 0,324 & 0,324 & 0,374 & 0,499 & 0,399 & 0,399 & 0,388\\
+ & 1 & 0,603 & 0,603 & 0,715 & 0,768 & 0,763 & 0,679 & 0,679\\
+1,20 & 1/4 & 0,062 & 0,091 & 0,101 & 0,214 & 0,199 & 0,095 & 0,079\\
+ & 1 & 0,330 & 0,330 & 0,379 & 0,496 & 0,398 & 0,398 & 0,392\\\bottomrule\end{tabular}\end{table}
+Bảng~\ref{tab:ot} cho thấy giá trị của thông tin. Riêng hợp đồng logarit cho cận cao hơn cận từ mọi quyền chọn mua 7 đến 14 điểm phần trăm. Một quyền chọn mua ngang giá xóa phần lớn chênh lệch trong một số trường hợp và hầu như không giảm được gì trong các trường hợp khác, tùy giá thực hiện của nó gần giá thực hiện tối ưu đến đâu. Ba quyền chọn mua đưa cận về cách giới hạn khoảng ba điểm. Các cận khi độc lập và khi có đòn bẩy không so được với cận từ quyền chọn mua, vì chúng dùng một giả thiết về động học thay cho đường biến động hàm ý. Cột đòn bẩy dùng tổng phương sai $\bar v$, nên cận cao hơn cận khi độc lập.
+\begin{table}[H]\centering\caption{Cận dưới của giá quyền chọn một chạm khi giá là martingale liên tục, theo \eqref{eq:low}, với dữ kiện của Bảng~\ref{tab:ot}. Sáu quyền chọn mua: giá thực hiện $0,8$; $0,9$; $1$; $1,1$; $1,3$ và $K$ (năm quyền chọn khi $K=1,1$).}\label{tab:low}\small
+\begin{tabular}{llcccccc}\toprule $K/S_0$ & $T$ & Log & $+1$ QCM & $+3$ QCM & $+6$ QCM & Mọi QCM & BS\\\midrule
+1,05 & 1/4 & 0,000 & 0,012 & 0,088 & 0,312 & 0,391 & 0,610\\
+ & 1 & 0,000 & 0,288 & 0,316 & 0,512 & 0,556 & 0,787\\
+1,10 & 1/4 & 0,000 & 0,000 & 0,069 & 0,077 & 0,189 & 0,324\\
+ & 1 & 0,000 & 0,026 & 0,224 & 0,268 & 0,388 & 0,603\\
+1,20 & 1/4 & 0,000 & 0,000 & 0,000 & 0,016 & 0,034 & 0,062\\
+ & 1 & 0,000 & 0,000 & 0,010 & 0,147 & 0,194 & 0,330\\\bottomrule\end{tabular}\end{table}
+Cận dưới cần nhiều thông tin hơn (Bảng~\ref{tab:low}). Riêng hợp đồng logarit không cho gì, vì giá có thể gần như đứng yên với xác suất cao. Với sáu quyền chọn mua, cận dưới bằng từ khoảng một phần tư đến hai phần ba giá Black--Scholes, và ngay cả khi có mọi quyền chọn mua, khoảng giữa hai cận vẫn rộng.
+
+\section{Các ảnh hưởng lớn đến đâu?}\label{sec:size}
+\subsection{Ba mô hình biến động ngẫu nhiên}\label{sec:sim}
+Ta mô phỏng xác suất chạm rào trong ba mô hình với $m=-\frac12$ và biến động ban đầu hoặc trung bình khoảng $20\%$: mô hình SABR loga-chuẩn với $\alpha=1$; logarit biến động theo quá trình Ornstein--Uhlenbeck có độ lệch chuẩn $0,5$ và tốc độ hồi quy $2$; và mô hình Heston với tốc độ hồi quy $2$, phương sai dài hạn $0,04$ và biến động của phương sai $0,5$. Hệ số tương quan $\rho$ giữa cú sốc giá và cú sốc biến động là $-0,7$ hoặc $+0,7$. Rào là $K/S_0=1,10$. Ta dùng 200.000 quỹ đạo với 5.040 bước mỗi năm và hiệu chỉnh liên tục của \citet{BGK}.
+\begin{table}[H]\centering\caption{Xác suất mô phỏng để đạt $K=1,1S_0$ và các cận tính từ $\E V_{R\wedge T}$ và $\bar v$ mô phỏng. Sai số chuẩn Monte Carlo không quá $0,0012$. In đậm: cận bị vi phạm.}\label{tab:sim}\small
+\begin{tabular}{lccccccc}\toprule & & & & Biến động & \multicolumn{2}{c}{Cận đòn bẩy với} & Phụ thuộc\\\cmidrule(lr){6-7}
+Mô hình & $\rho$ & $T$ & Mô phỏng & không đổi, $\bar v$ & $\E V_{R\wedge T}$ & $\bar v$ & tùy ý\\\midrule
+SABR & $-0,7$ & 1/4 & 0,280 & 0,354 & 0,389 & 0,411 & 0,529\\
+ & & 1 & 0,574 & 0,681 & 0,752 & 0,794 & 0,829\\
+ & $+0,7$ & 1/4 & 0,331 & 0,353 & \textbf{0,288} & 0,411 & 0,528\\
+ & & 1 & 0,536 & 0,681 & \textbf{0,507} & 0,794 & 0,829\\
+Exp-OU & $-0,7$ & 1/4 & 0,208 & 0,324 & 0,331 & 0,374 & 0,498\\
+ & & 1 & 0,541 & 0,603 & 0,645 & 0,715 & 0,768\\
+ & $+0,7$ & 1/4 & 0,270 & 0,324 & \textbf{0,253} & 0,373 & 0,498\\
+ & & 1 & 0,536 & 0,603 & \textbf{0,518} & 0,714 & 0,767\\
+Heston & $-0,7$ & 1/4 & 0,228 & 0,324 & 0,356 & 0,374 & 0,498\\
+ & & 1 & 0,550 & 0,603 & 0,654 & 0,714 & 0,767\\
+ & $+0,7$ & 1/4 & 0,321 & 0,324 & \textbf{0,265} & 0,374 & 0,499\\
+ & & 1 & 0,548 & 0,603 & \textbf{0,510} & 0,714 & 0,767\\\bottomrule\end{tabular}\end{table}
+Khi tương quan âm, cả hai cận đòn bẩy đều đúng trong Bảng~\ref{tab:sim}, như Định lý~\ref{thm:L} đòi hỏi. Để kiểm tra độc lập Mệnh đề~\ref{prop:L}(c), chúng tôi ước lượng xác suất trong \eqref{eq:L} cho hai mô hình sau, với $\rho\in\{-1;-0,7;-0,3\}$ và tốc độ hồi quy $1$, $2$, $8$, ở mười hai nhóm của $Y_t$, cho ba giá trị của $t$ và bốn thời hạn, từ 150.000 quỹ đạo mỗi trường hợp. Trong 2.376 phép so sánh giữa các nhóm kề nhau, không có mức giảm nào vượt quá nhiễu lấy mẫu. Chúng tôi cũng kiểm tra Định lý~\ref{thm:L} trên một du động ngẫu nhiên, trong đó quy tắc tốt nhất trong mọi quy tắc thỏa dạng rời rạc của (L) là nghiệm của một bài toán quy hoạch tuyến tính. Với $md\in\{-0,5;0;1;3\}$, giá trị tối ưu trùng với dạng rời rạc của cận với sai khác dưới $10^{-6}$. Khi tương quan dương, cận dựa trên $\E V_{R\wedge T}$ bị vi phạm trong mọi trường hợp, nên không thể bỏ điều kiện về dấu trong Định lý~\ref{thm:L}. Trong cả mười hai trường hợp, xác suất thấp hơn giá trị ứng với biến động không đổi tại $\bar v$. Mệnh đề~\ref{prop:ce} cho thấy đây không phải là tính chất chung.
+
+\subsection{Hợp đồng một chạm trên Bitcoin có giá niêm yết}\label{sec:btc}
+Các hợp đồng dạng ``Bitcoin có lên tới (xuống tới) $K$ trước ngày $T$ không?'' trên thị trường dự đoán Polymarket trả một đô la nếu giá Bitcoin chạm $K$ trước $T$.\footnote{Chẳng hạn, các hợp đồng của tháng 11/2025 được thanh toán theo giá cao nhất và thấp nhất của các nến một phút trên sàn Binance (sự kiện ``What price will Bitcoin hit in November 2025?'', polymarket.com/event/what-price-will-bitcoin-hit-in-november-2025, truy cập tháng 10/2026).} Đó là các quyền chọn một chạm có giá công khai. \citet{DeS} ghép các giá này với giá Bitcoin và với DVOL, chỉ số biến động hàm ý 30 ngày của sàn quyền chọn Deribit, được xây dựng tương tự VIX. Bộ dữ liệu đầy đủ không công khai, nhưng có một mẫu công khai, chứa 40 quan sát loại này từ tháng 4/2024 đến tháng 5/2026. Chúng tôi dùng 39 quan sát còn ít nhất một ngày tới đáo hạn (19 rào trên và 20 rào dưới, 38 hợp đồng, kỳ hạn trung vị 22 ngày). Chúng tôi đặt $\bar v=\mathrm{DVOL}^2T$, bỏ qua lãi suất, và xử lý rào dưới qua $1/S$, tức là với $d=\ln(S_0/K)$ và $m=\frac12$. Mục đích là so các cận với mức giá mà các hợp đồng này được niêm yết, không phải kiểm định một mô hình.
+\begin{table}[H]\centering\caption{Hợp đồng một chạm trên Bitcoin và các giá trị theo mô hình. Cột cuối là trung bình của giá niêm yết trừ giá trị ứng với biến động không đổi, tính bằng điểm phần trăm, kèm khoảng $95\%$ từ lấy mẫu lại theo tháng, và trong ngoặc tròn là số giá thấp hơn giá trị ứng với biến động không đổi.}\label{tab:btc}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccccl}\toprule & & & Giá & Biến động & Cận khi & Cận, hợp & Giá niêm yết trừ\\Vùng & Rào & $n$ & niêm yết & không đổi & độc lập & đồng logarit & biến động không đổi\\\midrule
+$\bar v\ge c^*d^2$ & trên & 6 & 0,566 & 0,563 & 0,563 & 0,718 & $+0,2$ [$-4,8$; $5,9$] (3)\\
+ & dưới & 10 & 0,457 & 0,554 & 0,554 & 0,752 & $-9,6$ [$-12,5$; $-6,0$] (10)\\
+$\bar v<c^*d^2$ & trên & 13 & 0,029 & 0,019 & 0,042 & 0,107 & $+1,0$ [$0,0$; $2,0$] (1)\\
+ & dưới & 10 & 0,070 & 0,045 & 0,077 & 0,172 & $+2,5$ [$0,5$; $5,0$] (1)\\\bottomrule\end{tabular}\end{table}
+Cận từ hợp đồng logarit, đúng với mọi kiểu phụ thuộc, bị vượt một lần, với mức vượt $0,002$, ở một hợp đồng còn gần một năm tới đáo hạn; với kỳ hạn đó, chỉ số 30 ngày là thước đo kém của $\bar v$. Cận khi độc lập bị vượt ở bảy trong 39 giá, và giá thứ tám bằng cận này đến ba chữ số thập phân.
+
+Nếu biến động độc lập với giá thì ở trên ngưỡng, giá niêm yết phải thấp hơn giá trị ứng với biến động không đổi với cả hai loại rào. Điều này đúng với cả mười rào dưới nhưng chỉ đúng với ba trong sáu rào trên (Bảng~\ref{tab:btc}). Sự bất đối xứng ấy cho thấy vai trò của độ lệch của phân phối lợi suất, của lợi suất kỳ vọng hoặc của phần bù rủi ro, chứ không riêng ảnh hưởng trong Định lý~\ref{thm:V}. Ở dưới ngưỡng, tính độc lập cho phép giá nằm ở cả hai phía của giá trị ứng với biến động không đổi. Giá cao hơn giá trị ấy, như quan sát được, cũng xuất hiện nếu người đặt cược định giá quá cao các biến cố khó xảy ra.
+
+Các con số cũng cho thấy vì sao phải chọn chuẩn so sánh đúng với khoản chi trả. Trung bình, giá niêm yết cao hơn xác suất cuối kỳ $\P(S_T\ge K)$ (hoặc $\P(S_T\le K)$), chuẩn so sánh trong tài liệu nguồn, $10,6$ điểm, nhưng chỉ khác giá trị một chạm ứng với biến động không đổi $-1,5$ điểm. Các trung bình được công bố cho bộ dữ liệu đầy đủ, gồm 10.323 quan sát của 584 hợp đồng, phù hợp với điều này \citep{DeS}. Giá niêm yết trung bình bằng $1,82$ lần xác suất cuối kỳ trung bình với rào dưới ($0,148$ và $0,081$) và $2,12$ lần với rào trên ($0,187$ và $0,088$), còn nguyên lý phản xạ cho hệ số hai khi $m=0$.
+
+Mẫu này nhỏ và do tác giả của nó chọn để minh họa. DVOL là giá trị theo ngày, chênh lệch giá mua--bán không được ghi lại, kỳ hạn khác 30 ngày, và các giá trong cùng một tháng không độc lập với nhau.
+
+\subsection{Một minh họa với S\&P 500 và VIX}\label{sec:vix}
+Bình phương của VIX, sai khác do rời rạc hóa, là giá của một hợp đồng logarit 30 ngày trên S\&P 500, nên $\bar v=\mathrm{VIX}^2\times30/365$ được niêm yết hằng ngày. Vào phiên đầu mỗi tháng từ tháng 2/1990 đến tháng 11/2026, ta xét các quyền chọn một chạm kỳ hạn 30 ngày lịch, với rào cao hơn logarit giá $k\sqrt{\bar v}$, $k=0,5$; $1$; $1,5$; $2$, và với rào là đỉnh lịch sử trước đó khi chỉ số đang thấp hơn đỉnh. Rào được theo dõi theo giá đóng cửa hằng ngày. Ta bỏ qua lãi suất và cổ tức, vì ảnh hưởng ròng trong 30 ngày nhỏ, và dùng mức chỉ số thay cho hợp đồng kỳ hạn giao dịch được. Dữ liệu của chúng tôi không có giá niêm yết của quyền chọn một chạm trên chỉ số này, nên phép so sánh là về phòng hộ, không phải về định giá.
+
+Theo Định lý~\ref{thm:hedge}, danh mục phủ được khoản chi trả trên mọi quỹ đạo, nên lãi trước phí không thể âm và dữ liệu không phải là phép kiểm định định lý. Câu hỏi là sự bảo vệ này tốn bao nhiêu và còn lại bao nhiêu sau phí giao dịch. Ta xét một người bán thu mức cận \eqref{eq:hedge} và giữ danh mục, và một người bán phòng hộ delta mỗi khi đóng cửa, dùng giá trị Black--Scholes tại mức VIX. Người phòng hộ delta thu giá Black--Scholes đã hiệu chỉnh cho việc theo dõi hằng ngày, hoặc thu cùng mức cận như người bán vững. Giao dịch chỉ số tốn 5 điểm cơ bản. Trong một phương án khác, người bán vững còn phải mua hợp đồng logarit đắt hơn VIX một điểm biến động mà không tính vào giá bán.
+\begin{table}[H]\centering\caption{Quyền chọn một chạm trên S\&P 500, 30 ngày, 1990--2026, tính trên một đơn vị chi trả. Lỗ: tỉ lệ quyền chọn có lãi âm.}\label{tab:vix}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\toprule & \multicolumn{4}{c}{Rào tại $k\sqrt{\bar v}$} & Đỉnh\\\cmidrule(lr){2-5}
+ & $k=0,5$ & $k=1$ & $k=1,5$ & $k=2$ & cũ\\\midrule
+Số quyền chọn & 442 & 442 & 442 & 442 & 405\\
+Tần suất chạm & 0,484 & 0,106 & 0,014 & 0,002 & 0,306\\
+Giá Black--Scholes & 0,608 & 0,309 & 0,128 & 0,043 & 0,374\\
+\quad hiệu chỉnh theo dõi hằng ngày & 0,521 & 0,251 & 0,099 & 0,031 & 0,324\\
+Cận đòn bẩy & 0,731 & 0,355 & 0,158 & 0,088 & 0,432\\
+Cận vững (hợp đồng logarit) & 0,787 & 0,486 & 0,297 & 0,191 & 0,486\\\midrule
+\multicolumn{6}{l}{\emph{Phòng hộ vững, giá bán: cận vững}}\\
+Lãi trung bình & 0,273 & 0,322 & 0,222 & 0,138 & 0,179\\
+Tỉ lệ lỗ; tệ nhất & 5\%; $-0,021$ & 5\%; $-0,019$ & 7\%; $-0,004$ & 7\%; $-0,002$ & 5\%; $-0,013$\\
+\quad thêm một điểm biến động & 13\%; $-0,048$ & 17\%; $-0,065$ & 20\%; $-0,043$ & 24\%; $-0,030$ & 18\%; $-0,041$\\
+\multicolumn{6}{l}{\emph{Phòng hộ delta, giá bán: cận vững}}\\
+Lãi trung bình & 0,316 & 0,392 & 0,283 & 0,190 & 0,200\\
+Tỉ lệ lỗ; tệ nhất & 4\%; $-0,664$ & 2\%; $-0,493$ & 0\%; $0,010$ & 0\%; $0,087$ & 3\%; $-0,348$\\
+\multicolumn{6}{l}{\emph{Phòng hộ delta, giá bán: Black--Scholes đã hiệu chỉnh}}\\
+Lãi trung bình & 0,050 & 0,158 & 0,085 & 0,030 & 0,038\\
+Tỉ lệ lỗ; tệ nhất & 51\%; $-0,933$ & 31\%; $-0,730$ & 30\%; $-0,187$ & 31\%; $-0,072$ & 42\%; $-0,537$\\\bottomrule\end{tabular}\end{table}
+Bảng~\ref{tab:vix} cho thấy một sự đánh đổi rõ ràng. Cận vững cao hơn giá Black--Scholes đã hiệu chỉnh 16 đến 27 điểm phần trăm. Với giá đó, danh mục vững giới hạn khoản lỗ tệ nhất ở khoảng hai phần trăm khoản chi trả khi có phí giao dịch chỉ số, và dưới bảy phần trăm nếu hợp đồng logarit còn bị mua đắt một điểm. Phòng hộ delta với cùng giá bán lãi trung bình nhiều hơn và lỗ ít lần hơn, nhưng khoản lỗ tệ nhất là 35 đến 66\% khoản chi trả với các rào gần. Với các rào xa ($k\ge1,5$), cận cao hơn giá Black--Scholes nhiều đến mức phòng hộ delta không lỗ lần nào trong mẫu, và danh mục vững không có lợi thế.
+
+Cột cuối trả lời câu hỏi ở phần mở đầu. Trong các tháng bắt đầu dưới đỉnh cũ, chỉ số lấy lại đỉnh trong vòng 30 ngày ở $31\%$ số trường hợp. Bảng~\ref{tab:peak} phân nhóm chúng theo $\bar v/d^2$. Tần suất về đỉnh gần với giá trị ứng với biến động không đổi đã hiệu chỉnh cho việc theo dõi hằng ngày, và thấp hơn mọi cận. Phép so sánh này trộn hai độ đo, vì VIX chứa phần bù rủi ro phương sai: trong mẫu này phương sai thực hiện trung bình bằng $71\%$ của $\bar v$. Đây chỉ là phép kiểm tra bậc độ lớn.
+\begin{table}[H]\centering\caption{S\&P 500 lấy lại đỉnh cũ trong 30 ngày, theo tỉ số giữa phương sai hàm ý và bình phương độ sâu.}\label{tab:peak}\small
+\begin{tabular}{lcccccc}\toprule $\bar v/d^2$ & $<0,05$ & $0,05$--$0,2$ & $0,2$--$0,71$ & $0,71$--$2$ & $2$--$8$ & $>8$\\\midrule
+Số tháng & 72 & 61 & 58 & 46 & 64 & 104\\
+Tần suất về đỉnh & 0,000 & 0,000 & 0,052 & 0,261 & 0,531 & 0,721\\
+Biến động không đổi & 0,000 & 0,004 & 0,105 & 0,357 & 0,600 & 0,870\\
+\quad hiệu chỉnh theo dõi hằng ngày & 0,000 & 0,002 & 0,081 & 0,294 & 0,514 & 0,769\\
+Cận đòn bẩy & 0,009 & 0,035 & 0,140 & 0,417 & 0,718 & 0,953\\
+Cận vững & 0,024 & 0,086 & 0,264 & 0,535 & 0,776 & 0,962\\\bottomrule\end{tabular}\end{table}
+
+\section{Kết luận}
+Phương sai trung bình cho biết gì về khả năng về đỉnh phụ thuộc vào mối liên hệ giữa biến động và giá. Khi độc lập, biến động không đổi là trường hợp cực trị ở trên một ngưỡng tường minh. Khi có đòn bẩy, nó là cực trị, ở trên một ngưỡng thứ hai, nếu phương sai được tính đến lúc về đỉnh; nếu tính trên toàn thời hạn, cận chặt cao hơn. Khi không có giả thiết, cận là một xác suất thoát, và với quyền chọn một chạm có thể bảo đảm nó bằng một hợp đồng logarit và một giao dịch.
+
+Còn một số câu hỏi để ngỏ. Khi có đòn bẩy và khi phụ thuộc tùy ý, chúng tôi xét độ dịch tỉ lệ với phương sai; với độ dịch theo lịch, đồng hồ và giá tác động lẫn nhau, và chúng tôi chỉ có kết quả cho biến động độc lập, không đổi trong thời hạn. Các mô hình có nhiều nhân tố biến động hoặc biến động thô chưa được các điều kiện đủ cho (L) bao quát. Về mặt thực nghiệm, một mẫu lớn hơn các hợp đồng một chạm có giá niêm yết, kèm biến động hàm ý đúng kỳ hạn, sẽ cho phép kiểm định đồng thời tính độc lập và thước đo phương sai, điều đòi hỏi giá ở trên ngưỡng phải thấp hơn giá trị ứng với biến động không đổi.
+
+\section*{Khai báo}
+\noindent\textbf{Sử dụng AI tạo sinh.} [Tác giả phải điền đúng sự thật trước khi nộp. Bản nháp:] Tác giả đã dùng Claude (Anthropic; các mô hình Claude Sonnet 5.5 và Claude Opus 5.6) trong khoảng [thời gian] để phát biểu và chứng minh các kết quả, viết mã mô phỏng và phân tích, tìm tài liệu và soạn văn bản. Tác giả đã kiểm chứng [nêu chính xác đã kiểm những gì và bằng cách nào] và chịu toàn bộ trách nhiệm về nội dung.
+
+\noindent\textbf{Dữ liệu và mã.} Dữ liệu chỉ số và VIX lấy từ nguồn công khai (Yahoo Finance, DNSE). Giá các hợp đồng Bitcoin lấy từ mẫu dữ liệu công khai của De Stefano (2026), phát hành theo giấy phép MIT. Mã sẽ được cung cấp tại [kho mã].
+
+\noindent\textbf{Xung đột lợi ích.} [Tác giả khai không có xung đột lợi ích.] \quad\textbf{Tài trợ.} [Không có / chi tiết.]
+
+\appendix
+\section{Chứng minh Định lý~\ref{thm:C}}\label{app:C}
+Gọi $\mathcal R(y)=\Phi(-y)/\varphi(y)=\int_0^\infty e^{-yt-t^2/2}\dd t$ là tỉ số Mills, $\alpha=a/d$, $x=d/\sqrt v$ và $y_\pm=(1\pm\alpha)x$. Khi đó
+\begin{equation}\mathcal R'(y)=y\mathcal R(y)-1<0,\qquad0<\mathcal R''(y)=\mathcal R(y)+y\mathcal R'(y)\le\mathcal R(y)\ \ (y\ge0),\label{eq:R}\end{equation}
+và $\mathcal R''$ giảm. Ta cũng dùng, với $y>0$,
+\begin{equation}\frac1{y^2+3}\le1-y\mathcal R(y)\le\frac1{y^2+1}.\label{eq:mills}\end{equation}
+Cận trên là của \citet{Gor}. Với cận dưới, đặt $r(y)=(y^2+2)/(y^3+3y)$; khi đó $r'-yr+1=-6/\{y^2(y^2+3)^2\}<0$, nên $\{(r-\mathcal R)e^{-y^2/2}\}'<0$, và vì hàm này dần tới $0$ tại vô cực nên $r>\mathcal R$.
+
+Vì $e^{2ad/v}\varphi(y_+)=\varphi(y_-)$, ta có $P_a=\varphi(y_-)\{\mathcal R(y_-)+\mathcal R(y_+)\}$ và
+\begin{equation}vP_a'(v)=\varphi(y_-)\{x-2\alpha x^2\mathcal R(y_+)\},\qquad P_a(v)-vP_a'(v)=\varphi(y_-)K_\alpha(x),\label{eq:dP}\end{equation}
+\begin{equation}K_\alpha(x)=\mathcal R(y_-)+(1+2\alpha x^2)\mathcal R(y_+)-x.\label{eq:K}\end{equation}
+
+\emph{Bước 1: $P_a$ tăng khi $|\alpha|\le1$.} Với $\alpha\le0$, điều này thấy ngay từ \eqref{eq:dP}. Với $\alpha>0$, $\mathcal R(y_+)<1/y_+$ cho $2\alpha x\mathcal R(y_+)<2\alpha/(1+\alpha)\le1$.
+
+\emph{Bước 2: $K_\alpha'<0$ khi $|\alpha|\le1$.} Ta có
+\[K_\alpha'(x)=(1-\alpha)\mathcal R'(y_-)-1+H,\quad H=4\alpha x\mathcal R(y_+)+(1+\alpha)(1+2\alpha x^2)\mathcal R'(y_+),\]
+trong đó số hạng đầu không dương. Đặt $y=y_+$ và $q=y\mathcal R(y)$. Với $\alpha>0$, đặt $\beta=\alpha/(1+\alpha)\le\frac12$, khi đó $H=\beta\{4q-2y^2(1-q)\}-(1+\alpha)(1-q)$. Theo \eqref{eq:mills}, $1/(y^2+3)\le1-q$, và vì $4q-2y^2(1-q)$ tăng theo $q$ nên
+\[H\le\beta\,\frac{2y^2+8}{y^2+3}-\frac{1+\alpha}{y^2+3}=2\beta+\frac{2\beta-1-\alpha}{y^2+3}<2\beta\le1.\]
+Với $\alpha=0$, $H=\mathcal R'(x)<0$. Với $-1<\alpha<0$, theo \eqref{eq:mills},
+\[H\le-4|\alpha|x\mathcal R(y)+2|\alpha|(1+\alpha)x^2(1-q)\le-4|\alpha|x\mathcal R(y)+2|\alpha|x\,\frac{y}{y^2+1}\le-2|\alpha|x\mathcal R(y)<0,\]
+và với $\alpha=-1$, $H=-4x\mathcal R(0)<0$. Trong mọi trường hợp $K_\alpha'<0$.
+
+\emph{Bước 3: chứng minh (i) khi $a\ge-d$.} $K_\alpha(0+)=2\mathcal R(0)>0$. Nếu $0\le\alpha<1$ thì $K_\alpha(x)\le o(1)-x(1-\alpha)/(1+\alpha)$ khi $x\to\infty$ vì $\mathcal R(y_+)<1/y_+$; nếu $-1\le\alpha<0$ thì $K_\alpha(x)\le2\mathcal R(0)-x$. Vậy $K_\alpha$ có nghiệm duy nhất $x_\alpha$, và $P_a-vP_a'$ âm khi $v<v^*:=d^2/x_\alpha^2$, dương khi $v>v^*$. Đạo hàm của $\varphi(y_-)K_\alpha(x)$ theo $x$ là $\varphi(y_-)\{K_\alpha'-(1-\alpha)^2xK_\alpha\}$, âm tại những điểm mà $K_\alpha>0$. Do đó $P_a-vP_a'$ tăng theo $v$ trên $(v^*;\infty)$; đạo hàm của nó là $-vP_a''$, nên $P_a''<0$ trên đó. Ngoài ra $P_a(0+)=0$ vì $a<d$. Áp dụng Bổ đề~\ref{lem:tan}; cận được tiến tới như trong Định lý~\ref{thm:V}(iii).
+
+\emph{Bước 4: tính đơn điệu của $\chi$.} Với $x$ cố định,
+\[\tfrac1x\,\partial_\alpha K_\alpha(x)=-\mathcal R'(y_-)+(1+2\alpha x^2)\mathcal R'(y_+)+2x\mathcal R(y_+).\]
+Cho $0<\alpha<1$. Do tính lồi, $-\mathcal R'(y_-)>-\mathcal R'(y_+)$, nên với $x=y/(1+\alpha)$, vế phải lớn hơn $\frac2{1+\alpha}\{q-\beta y^2(1-q)\}$. Theo \eqref{eq:mills}, $y^2(1-q)\le y^2/(y^2+1)\le q$, nên biểu thức này dương. Với $\alpha=0$, vế phải là $2x\mathcal R(x)$. Cho $-1\le\alpha<0$. Vì $\mathcal R''$ giảm và $y_--y_+=2|\alpha|x$, từ \eqref{eq:R} suy ra $\mathcal R'(y_-)-\mathcal R'(y_+)\le2|\alpha|x\mathcal R(y_+)$, nên vế phải không nhỏ hơn $2(1-|\alpha|)x\mathcal R(y_+)+2|\alpha|x^2|\mathcal R'(y_+)|>0$. Vậy $K_\alpha(x)$ tăng theo $\alpha$, $x_\alpha$ tăng, và $\chi(\alpha)=1/x_\alpha^2$ giảm. Với $\alpha=0$, $\varphi(x)K_0(x)=2(1-\Phi(x))-x\varphi(x)$, nên $\chi(0)=c^*$.
+
+\emph{Bước 5: chứng minh (ii).} Theo \eqref{eq:mills}, $K_1(x)\ge(1+2x^2)\frac{2x}{4x^2+1}-x=\frac{x}{4x^2+1}>0$. Cùng với Bước 2, lập luận ở Bước 3 cho $P_a''<0$ trên $(0;\infty)$, và bất đẳng thức Jensen áp dụng được vì $V_h>0$.
+
+\emph{Bước 6: chứng minh (iii).} Theo \eqref{eq:P}, $P_a(v)\to1$ cả khi $v\to0$ lẫn khi $v\to\infty$. Cho $V_h$ nhận giá trị $M$ với xác suất $p$ và $1/M$ trong trường hợp còn lại, với kỳ vọng $\bar v$. Khi $M\to\infty$, $\E P_a(V_h)\to1$. Mặt khác $P_a(\bar v)<1$, vì với xác suất dương $a\,s+\sqrt{\bar v}\,W_s<d$ với mọi $s\le1$.
+
+\emph{Bước 7: $a<-d$.} Đặt $\beta=|\alpha|>1$, $b=\beta+1$, $c=\beta-1$, và $u=x=d/\sqrt v$. Với $\mathcal T(z)=\Phi(z)/\varphi(z)$, \eqref{eq:P} trở thành $P_a=\varphi(bu)\{\mathcal R(bu)+\mathcal T(cu)\}=:\mathcal H(u)$, và
+\[-\mathcal H'(u)=\varphi(bu)\{2+4\beta u\,\mathcal T(cu)\}.\]
+Do đó $P_a$ tăng theo $v$. Ta chứng minh tỉ suất rủi ro $r=-\mathcal H'/\mathcal H$ tăng theo $u$. Viết $\mathcal R,\mathcal T$ thay cho $\mathcal R(bu),\mathcal T(cu)$ và dùng $\mathcal T'(z)=1+z\mathcal T(z)$ và $c^2-b^2=-4\beta$, ta thấy $r'\mathcal H^2/\varphi(bu)^2$ bằng
+\[4+16\beta u\mathcal T+4\beta\mathcal T^2+4\beta\mathcal R\mathcal T(1-4\beta u^2)-ku(\mathcal R+\mathcal T),\qquad k=2+8\beta-2\beta^2.\]
+Vì $u\mathcal R<1/b$ nên $16\beta^2u^2\mathcal R\mathcal T<16\beta^2u\mathcal T/b$, và biểu thức trên lớn hơn
+\[4\beta\mathcal T(\mathcal R+\mathcal T)+\Big\{4-ku\mathcal R\Big\}+u\mathcal T\Big\{\frac{16\beta}{\beta+1}-k\Big\}.\]
+Nếu $k\le0$, biểu thức này dương. Nếu $k>0$ thì $ku\mathcal R<k/(\beta+1)<4$, vì $4(\beta+1)-k=2(\beta-1)^2>0$, và $16\beta-k(\beta+1)=2(\beta-1)^3>0$. Vậy $r'>0$. Mặt khác $P_a-vP_a'=\mathcal H+\frac u2\mathcal H'=\mathcal H\{1-\frac12ur(u)\}$, và $ur(u)$ tăng từ $0$ tới $\infty$. Do đó $P_a-vP_a'$ đổi dấu đúng một lần, tại một điểm $v^*$, và khi $v>v^*$ nó là tích của hai nhân tử dương tăng theo $v$, nên $P_a''<0$. Áp dụng Bổ đề~\ref{lem:tan}.
+
+Để chặn $\chi$, chú ý rằng $ur(u)$ là trung bình có trọng số, với trọng số tỉ lệ với $\mathcal T$ và $\mathcal R$, của $4\beta u^2$ và $2u/\mathcal R(bu)$. Theo \eqref{eq:mills}, $1/\mathcal R(y)\le y+1/y$, nên đại lượng thứ hai không vượt $2bu^2+2/b$. Cả hai không vượt $2$ nếu $1/u^2\ge\max\{2\beta;\,b^2/\beta\}$, và $b^2/\beta=\beta+2+1/\beta$.\hfill$\square$
+
+\section{Chứng minh Mệnh đề~\ref{prop:L} và Định lý~\ref{thm:L}}\label{app:L}
+Ta viết $F$, $f$, $\lambda$, $c$ thay cho $F_m$, $f_m$, $\lambda_m$, $c_m$ và $V$ thay cho $V_h$. Nhắc lại rằng $c'=1-F$.
+\begin{lemma}\label{lem:cpl}Cho $t>0$ và $y<y'<d$. Có thể ghép các phân phối của $(Y_s)_{s\le t}$ khi biết $\{Y_t=y,\tau>t\}$ và khi biết $\{Y_t=y',\tau>t\}$ sao cho quỹ đạo thứ nhất $\preceq$ quỹ đạo thứ hai hầu chắc chắn.\end{lemma}
+\begin{proof}Khi biết $\{Y_t=y,\tau>t\}$, $\xi_s=d-Y_s$ là cầu Bessel ba chiều từ $d$ tới $\eta=d-y$, với mọi giá trị của $m$. Quá trình đảo ngược thời gian $\hat\xi_s=\xi_{t-s}$ là cầu từ $\eta$ tới $d$, là nghiệm của
+\[\dd\hat\xi_s=q_{t-s}(\hat\xi_s)\dd s+\dd\beta_s,\qquad q_r(\xi)=\frac dr\coth\frac{\xi d}r-\frac\xi r,\]
+với $s<t$. Gọi $\hat\xi'$ là cầu từ $\eta'=d-y'<\eta$ tới $d$ với cùng chuyển động Brown $\beta$. Vì $q_r$ giảm ngặt, $D=\hat\xi-\hat\xi'$ thỏa mãn $\dot D_s=q_{t-s}(\hat\xi_s)-q_{t-s}(\hat\xi'_s)<0$ chừng nào $D>0$. Do tính duy nhất nghiệm, $D$ không về không trước thời điểm $t$. Vậy $D$ dương và giảm trên $[0;t)$ và triệt tiêu tại $t$. Theo chiều thời gian ban đầu, hiệu $\xi_s-\xi'_s=Y'_s-Y_s$ tăng từ $0$ tới $y'-y$.\end{proof}
+\begin{proof}[Chứng minh Mệnh đề~\ref{prop:L}](a) Theo Bổ đề~\ref{lem:cpl}, với $U$ độc lập với cặp quỹ đạo đã ghép và cả hai quỹ đạo được kéo dài sau $t$ bằng cùng các số gia, $V_h$ không lớn hơn trên quỹ đạo kết thúc cao hơn.
+
+(b) Từ $\dd V_u=\theta_u^2\ell(X_0+Y_{V_u})^2\dd u$ ta có $\int_0^{V_h}\ell(X_0+Y_t)^{-2}\dd t=\int_0^h\theta_u^2\dd u$. Biểu thức dưới dấu tích phân bên trái không giảm theo $Y$, nên $V_h$ không tăng theo $Y$ và áp dụng được (a).
+
+(c) Theo đồng hồ $V$, trong đó $\dd u=\hat\sigma_t^{-2}\dd t$, đặt $\hat Z=\rho B+\sqrt{1-\rho^2}B'$ với $B'$ là chuyển động Brown độc lập với $B$. Một bội $\hat g$ của $\hat\sigma$ hoặc $\hat\sigma^2$ thỏa mãn
+\begin{equation}\hat g_t=g_0+\int_0^t\beta(\hat g_s)\dd s+\hat Z_t,\label{eq:fac}\end{equation}
+với $\hat g=\hat\sigma/\alpha$ và $\beta=0$ cho mô hình SABR; $\hat g=\hat\upsilon/\alpha$ và $\beta(\hat\upsilon/\alpha)=\kappa(\bar\upsilon-\hat\upsilon)/(\alpha\hat\upsilon)$ cho mô hình Heston; và $\hat g=\hat\sigma/\alpha$, $\beta(\hat\sigma/\alpha)=\{\kappa(\mu-\ln\hat\sigma)+\frac12\alpha^2\}/(\alpha\hat\sigma)$ cho mô hình Ornstein--Uhlenbeck mũ. Trong trường hợp cuối, $\hat g$ luôn ở trong $(0;\infty)$, nơi $\beta$ Lipschitz địa phương. Trong trường hợp Heston, $\beta$ giảm, và \eqref{eq:fac} là, sai khác một độ dịch hằng số, phương trình của quá trình Bessel có số chiều $1+2\kappa\bar\upsilon/\alpha^2>1$; phương trình này đúng với $\int_0^t\hat\upsilon_s^{-1}\dd s<\infty$ kể cả khi quá trình chạm không. Trong trường hợp SABR, ta xét $\hat g$ đến khi nó chạm không; điều này xảy ra sau $V_h$ vì $\int\hat\sigma_t^{-2}\dd t$ phân kỳ tại đó.
+
+Cố định $B'$ và $g_0$, và cho $Y\preceq Y'$. Vì $B_t=Y_t-mt$ và $\rho\le0$, hiệu của hai nguồn nhiễu, $\rho(Y'-Y)$, không tăng. Đặt $D=\hat g'-\hat g$, giả sử $D_s>0$ tại một $s$ nào đó, và gọi $r$ là không điểm cuối cùng của $D$ trước $s$. Khi đó
+\[D_s\le\int_r^s\{\beta(\hat g'_q)-\beta(\hat g_q)\}\dd q.\]
+Nếu $\beta$ không tăng, vế phải không vượt quá không; nếu $\beta$ Lipschitz địa phương, bổ đề Gronwall cho $D_s\le0$. Cả hai đều mâu thuẫn với $D_s>0$. Vậy $\hat\sigma'\le\hat\sigma$, và vì $\int_0^{V_h}\hat\sigma_t^{-2}\dd t=h$, $V_h$ ứng với $Y'$ không lớn hơn $V_h$ ứng với $Y$. Đây là giả thiết ở (a). Cùng phép so sánh ấy với $Y=Y'$ cho tính duy nhất theo quỹ đạo của \eqref{eq:fac}, nên $\hat g$ thích nghi với $(Y,B',g_0)$ và $\{V_h\le t\}$ đo được như Mục~\ref{sec:L} đòi hỏi. Vì \eqref{eq:fac} đúng với hầu hết quỹ đạo, tính đơn điệu trong \eqref{eq:L} nhận được với hầu hết $y$; như vậy là đủ, vì xác suất có điều kiện có một phiên bản đơn điệu. Lập luận này áp dụng cho mọi mô hình mà biến động là hàm tăng của một nhân tố thỏa mãn \eqref{eq:fac} theo đồng hồ $V$ với một trong hai tính chất trên của $\beta$.\end{proof}
+\begin{lemma}\label{lem:haz}$\lambda$ tăng ngặt trên $(0;t_0)$ và giảm ngặt trên $(t_0;\infty)$ với một $t_0>0$ nào đó. Nếu $md<2$ thì $F-\lambda c$ có nghiệm duy nhất $w^*$ trên $(0;\infty)$, $w^*>t_0$, và $F>\lambda c$ trên $(w^*;\infty)$.\end{lemma}
+\begin{proof}Đặt $r=1/\lambda$ và $\eta=-f'/f=\frac3{2t}+\frac{m^2}2-\frac{d^2}{2t^2}$. Khi đó $r'=r\eta-1$, và tại một nghiệm của $r'$, $r''=r\eta'$. Vì $\eta'>0$ khi $t<\frac23d^2$ và $\eta'<0$ khi $t>\frac23d^2$, các điểm tới hạn của $r$ là cực tiểu ngặt ở trước $\frac23d^2$ và cực đại ngặt ở sau đó (tại đúng $\frac23d^2$, $r'=r''=0$ và $r'''=r\eta''<0$, nên ở đó $r'$ không đổi dấu từ âm sang dương). Vì $r(0+)=\infty$ nên ban đầu $r$ giảm. Nếu không có điểm tới hạn nào thì $\lambda$ tăng trên $(0;\infty)$; nếu có nhiều hơn một thì điểm thứ hai là cực đại, và sau đó $r$ giảm mãi. Cả hai đều không thể. Với $m\le0$, $\lambda(t)\to0$ khi $t\to\infty$. Với $m>0$, $\lambda(t)\to m^2/2$, nên nếu $r$ cuối cùng giảm thì $r>2/m^2$, trong khi $r'\le0$ nghĩa là $r\le1/\eta<2/m^2$ khi $t>\frac13d^2$. Vậy $r$ có đúng một điểm tới hạn $t_0$, là cực tiểu.
+
+Tiếp theo, $(F-\lambda c)'=f-\lambda(1-F)-\lambda'c=-\lambda'c$. Do đó $F-\lambda c$ xuất phát từ $0$, giảm trên $(0;t_0)$ và tăng trên $(t_0;\infty)$. Giới hạn của nó tại vô cực là $1$ nếu $m=0$, vì $\lambda\sim1/(2t)$ và $c=O(\sqrt t)$; là $e^{2md}$ nếu $m<0$, vì $\lambda$ giảm theo hàm mũ và $c=O(t)$; và là $1-\frac{m^2}2\cdot\frac dm=1-\frac{md}2$ nếu $m>0$. Giới hạn này dương nếu $md<2$.\end{proof}
+\begin{lemma}\label{lem:fkg}Giả sử (L) đúng và đặt $n(t)=\P(V\le t\mid\tau>t)$. Với $0\le t<t'$,
+\begin{align}\P(V\le t<\tau\le t')&\ge n(t)\{F(t')-F(t)\},\label{eq:a}\\\P(V>t,\ t<\tau\le t')&\le\{1-n(t)\}\{F(t')-F(t)\}.\label{eq:b}\end{align}\end{lemma}
+\begin{proof}Hai khẳng định tương đương, và với $t=0$ có dấu bằng vì $\{V=0\}$ độc lập với $B$. Cho $t>0$. Theo tính Markov của $Y$ và tính độc lập của $U$, khi biết $Y_t$ và $\tau>t$, các biến cố $\{V\le t\}$ và $\{\tau\le t'\}$ độc lập. Xác suất có điều kiện của chúng là các hàm không giảm của $Y_t$: hàm thứ nhất do (L), hàm thứ hai vì nó là xác suất để $Y$ đi hết khoảng $d-Y_t$ trong $t'-t$. Hai hàm không giảm của cùng một biến ngẫu nhiên có hiệp phương sai không âm, nên $\P(V\le t,\tau\le t'\mid\tau>t)\ge n(t)\,\P(\tau\le t'\mid\tau>t)$. Nhân với $\P(\tau>t)$ ta được \eqref{eq:a}.\end{proof}
+\begin{proof}[Chứng minh Định lý~\ref{thm:L}]Trước hết cho $md<2$. Cố định $w\ge w^*$ và đặt $\ell=\lambda(w)$. Ta chứng minh
+\begin{equation}\P(\tau\le V)-F(w)\le\ell\,\{\E[\tau\wedge V]-c(w)\}.\label{eq:lag}\end{equation}
+Đặt $N(t)=\P(V\le t<\tau)=n(t)\{1-F(t)\}$ và $D(t)=\P(V<\tau\le t)$. Khi đó
+\begin{align*}\P(\tau\le V)-F(w)&=\P(w<\tau\le V)-D(w),\\\E[\tau\wedge V]-c(w)&=\int_w^\infty\P(V>t,\tau>t)\dd t-\int_0^wN(t)\dd t.\end{align*}
+\emph{Phía sau $w$.} Cộng \eqref{eq:b} theo một phân hoạch ngày càng mịn của $(w;\infty)$, và vì $\lambda\le\ell$ trên $(w;\infty)$,
+\[\P(w<\tau\le V)\le\int_w^\infty\{1-n(t)\}f(t)\dd t=\int_w^\infty\P(V>t,\tau>t)\lambda(t)\dd t\le\ell\int_w^\infty\P(V>t,\tau>t)\dd t.\]
+\emph{Phía trước $w$.} Còn phải chứng minh $D(w)\ge\ell\int_0^wN\dd t$. Ta có $N=Q-D$, trong đó $Q(t)=\P(V\le t,V<\tau)$ không giảm. Vậy $N$ và $n$ có biến phân bị chặn trên $[0;w]$, và từ $\dd N=(1-F)\dd n-nf\dd t$ suy ra
+\[\dd D=\dd Q-(1-F)\dd n+nf\dd t\ge nf\dd t-(1-F)\dd n.\]
+Theo \eqref{eq:a}, ta cũng có $\dd D\ge nf\dd t$. Do đó, với $\dd n=\dd n^+-\dd n^-$ là phân tích Jordan, $\dd D\ge nf\dd t+(1-F)\dd n^-$. Đặt
+\[\gamma(t)=\ell\{c(w)-c(t)\}-\{F(w)-F(t)\},\qquad\gamma'=(1-F)(\lambda-\ell),\qquad\gamma(w)=0.\]
+Vì $\lambda(w)=\ell$ và $w>t_0$, $\lambda-\ell$ âm rồi dương trên $(0;w)$, nên $\gamma$ giảm rồi tăng tới $0$; vì $\gamma(0)=\ell c(w)-F(w)\le0$ theo Bổ đề~\ref{lem:haz}, $\gamma\le0$ trên $[0;w]$. Tích phân từng phần,
+\begin{align*}D(w)-\ell\int_0^wN\dd t&\ge\int_0^wn\gamma'\dd t+\int_{(0;w]}(1-F)\dd n^-\\&=-n(0)\gamma(0)-\int_{(0;w]}\gamma\dd n^++\int_{(0;w]}(\gamma+1-F)\dd n^-.\end{align*}
+Hai số hạng đầu không âm vì $\gamma\le0$, và số hạng thứ ba không âm vì $\gamma+1-F=\ell\{c(w)-c\}+1-F(w)\ge0$. Vậy \eqref{eq:lag} được chứng minh.
+
+\emph{Kết thúc.} Đặt $x=\E[\tau\wedge V]=\E V_{R\wedge h}$. Nếu $c(w^*)\le x<c(\infty)$, lấy $w=c^{-1}(x)$ trong \eqref{eq:lag}. Nếu $x<c(w^*)$, lấy $w=w^*$, khi đó $F(w^*)=\ell c(w^*)$, và được $\P(R\le h)\le\ell x$. Nếu $x\ge c(\infty)$ thì không có gì phải chứng minh. Bất đẳng thức thứ hai trong \eqref{eq:Lb} đúng vì $\widetilde F$ không giảm và $V_{R\wedge h}\le V_h$.
+
+\emph{Tính chặt.} Với $x\ge c(w^*)$, biến động không đổi đạt cận thứ nhất, và Mệnh đề~\ref{prop:ce} cho thấy cận thứ hai được tiến tới. Với $x<c(w^*)$, nhân biến động của các ví dụ này, lấy $w=w^*$, với một nhân tử độc lập bằng $1$ với xác suất $x/c(w^*)$ và gần $0$ trong trường hợp còn lại; tích này thỏa mãn (L) theo Mệnh đề~\ref{prop:L}(b).
+
+\emph{Trường hợp $md\ge2$.} Bây giờ $\tau<\infty$ hầu chắc chắn, $c(\infty)=\E\tau=d/m$, và $\lambda$ tăng từ $0$ rồi giảm tới $m^2/2$. Đặt $\ell=m/d\le m^2/2$. Khi đó $\lambda-\ell$ đổi dấu đúng một lần, từ âm sang dương, và
+\[\gamma(t)=\ell\{c(\infty)-c(t)\}-\{1-F(t)\}\]
+thỏa mãn $\gamma(0)=\gamma(\infty)=0$ và $\gamma'=(1-F)(\lambda-\ell)$, nên $\gamma\le0$, trong khi $\gamma+1-F\ge0$. Lập luận ở trên, với $w=\infty$, cho $\P(V<\tau)\ge\ell\int_0^\infty N\dd t=\ell\{d/m-\E[\tau\wedge V]\}=1-\ell\,\E[\tau\wedge V]$, tức là $\P(\tau\le V)\le mx/d$. Cận được tiến tới bởi biến động không đổi rất lớn với xác suất $mx/d$ và gần không trong trường hợp còn lại, kết hợp với biến động gần không sau khi về đỉnh.\end{proof}
+
+\section{Dự báo về đỉnh ở 34 thị trường cổ phiếu}\label{app:M}
+Ta áp dụng Định lý~\ref{thm:C} cho dự báo về đỉnh của chỉ số chính ở 23 thị trường phát triển và 11 thị trường mới nổi, tính bằng nội tệ, đến ngày 21/12/2026.\footnote{Giá đóng cửa hằng ngày từ Yahoo Finance, riêng Việt Nam từ DNSE. Các thị trường mới nổi: Brazil (từ 1995), Trung Quốc, Hy Lạp, Ấn Độ, Indonesia, Hàn Quốc, Malaysia, Mexico, Nam Phi, Đài Loan, Việt Nam. Thổ Nhĩ Kỳ bị loại vì lạm phát rất cao.} Một đợt sụt giảm bắt đầu tại cuối tháng đầu tiên mà chỉ số thấp hơn ít nhất $15\%$ so với giá đóng cửa cao nhất của 24 tháng trước đó, và kết thúc khi mức cao ấy được lấy lại. Dự báo được lập vào mỗi cuối tháng trong đợt giảm kể từ năm 2000, cho các thời hạn 12, 24, 36 và 60 tháng, tổng cộng 25.440 dự báo từ 123 đợt giảm.
+
+Các tham số được ước lượng lại mỗi năm chỉ từ lợi suất quá khứ: độ dịch của từng thị trường bằng cách gộp một phần các trung bình lợi suất logarit, và phương sai kỳ vọng từ hồi quy logarit biến động 36 tháng tới theo biến động quá khứ. Dự báo với biến động không đổi là $P_a(h\E\sigma^2)$. Dự báo với biến động ngẫu nhiên lấy trung bình $P_a$ theo $\sigma$ có phân phối loga-chuẩn với cùng $\E\sigma^2$ và độ phân tán $0,27$--$0,34$, ước lượng từ phần dư của hồi quy biến động ở thời hạn 24 tháng sau khi trừ nhiễu lấy mẫu. Mọi độ dịch ước lượng đều dương. Cả hai dự báo dùng hiệu chỉnh liên tục, làm độ sâu tăng $2\%$ ở trường hợp trung vị và $10\%$ ở phân vị 95.
+\begin{table}[H]\centering\caption{Dự báo ngoài mẫu, 2000--2026. Cải thiện: phần trăm giảm điểm Brier so với biến động không đổi, kèm khoảng $95\%$ từ lấy mẫu lại các khối 84 tháng. Trừ đều: cùng đại lượng khi hạ mọi dự báo với biến động không đổi một lượng bằng ảnh hưởng trung bình của biến động ngẫu nhiên trong vùng.}\label{tab:test}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccccc}\toprule & & \multicolumn{3}{c}{Xác suất trung bình} & \multicolumn{2}{c}{Điểm Brier} & \multicolumn{2}{c}{Cải thiện (\%)}\\\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Vùng & $n$ & Thực tế & K. đổi & N. nhiên & K. đổi & N. nhiên & N. nhiên & Trừ đều\\\midrule
+$\nu h<d$, $\bar v\ge c^*d^2$ & 8.123 & 0,443 & 0,564 & 0,532 & 0,2431 & 0,2361 & 2,9~[0,2; 5,4] & 2,7\\
+$\nu h\ge d$, $\bar v\ge c^*d^2$ & 5.540 & 0,725 & 0,846 & 0,844 & 0,2049 & 0,2052 & $-0,1$~[$-0,7$; 0,5] & 0,2\\
+$\bar v<c^*d^2$ & 11.777 & 0,083 & 0,136 & 0,125 & 0,0745 & 0,0719 & 3,5~[0,3; 8,7] & 1,5\\\bottomrule\end{tabular}\end{table}
+Ở vùng thứ nhất của Bảng~\ref{tab:test}, Định lý~\ref{thm:C} đòi hỏi biến động ngẫu nhiên phải hạ mọi dự báo. Mức hạ trung bình là $3,1$ điểm phần trăm. Như vậy, với độ phân tán ước lượng từ các chỉ số cổ phiếu, ảnh hưởng của biến động ngẫu nhiên lên xác suất về đỉnh vào cỡ ba điểm khi $\nu h<d$, và gần bằng không khi độ dịch chi phối.
+
+Kết quả thực tế không phải là phép kiểm định lý thuyết. Ở vùng thứ nhất, dự báo với biến động không đổi cao hơn thực tế khoảng 12 điểm, nên mọi cách hạ dự báo đều cải thiện điểm Brier, và việc trừ đều một lượng cho kết quả gần tốt bằng hiệu chỉnh theo mô hình. Chênh lệch mức cải thiện là $0,2$ điểm phần trăm với khoảng tin cậy $[-0,2;\,0,4]$, và hai mức cải thiện gần nhau ở từng thời hạn (4,3 và 3,9\% ở 12 tháng; 3,3 và 3,3\% ở 24 tháng; 2,1 và 2,1\% ở 36 tháng; 1,6 và 1,5\% ở 60 tháng). Các khoảng tin cậy dựa trên năm khối thời gian và chỉ có tính mô tả. Biến động ngẫu nhiên giải thích khoảng một phần tư phần vượt; phần còn lại phải có nguồn khác, chẳng hạn sai số của độ dịch.
+
+\paragraph{Một ví dụ.}
+Ngày 21/12/2026, VN-Index thấp hơn $16,0\%$ so với đỉnh tháng 5/2026 ($d=0,175$). Với $\nu=0,5\%$ và $\sqrt{\E\sigma^2}=5,4\%$ một tháng, biến động không đổi cho xác suất về đỉnh là 0,44; 0,64; 0,74 và 0,84 ở 12, 24, 36 và 60 tháng. Với biến động loga-chuẩn có độ phân tán $0,34$ và cùng phương sai kỳ vọng, các giá trị là 0,39; 0,61; 0,73 và 0,85. Các giá trị tương ứng của $\nu h/d$ là 0,34; 0,69; 1,03 và 1,72. Biến động ngẫu nhiên hạ xác suất khoảng năm điểm ở một năm, và ảnh hưởng này không còn ở năm năm, khi riêng độ dịch đã đủ lấp khoảng cách. Sự không chắc chắn về độ dịch lớn hơn nhiều: thay $\nu$ bằng không cho 0,33; 0,49; 0,57 và 0,66. Các con số này minh họa cho các định lý và không phải là dự báo để ra quyết định đầu tư.
+
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem[Broadie et al.(1997)]{BGK} Broadie, M., Glasserman, P. and Kou, S. (1997). A continuity correction for discrete barrier options. \emph{Mathematical Finance} 7(4), 325--349. doi:10.1111/1467-9965.00035.
+\bibitem[Brown et al.(2001)]{BHR} Brown, H., Hobson, D. and Rogers, L.C.G. (2001). Robust hedging of barrier options. \emph{Mathematical Finance} 11(3), 285--314. doi:10.1111/1467-9965.00116.
+\bibitem[Carr and Lee(2009)]{PCS} Carr, P. and Lee, R. (2009). Put--call symmetry: extensions and applications. \emph{Mathematical Finance} 19(4), 523--560. doi:10.1111/j.1467-9965.2009.00379.x.
+\bibitem[Carr and Lee(2010)]{CL} Carr, P. and Lee, R. (2010). Hedging variance options on continuous semimartingales. \emph{Finance and Stochastics} 14(2), 179--207. doi:10.1007/s00780-009-0110-3.
+\bibitem[Carr et al.(2021)]{CLL} Carr, P., Lee, R. and Lorig, M. (2021). Semi-robust replication of barrier-style claims on price and volatility. \emph{Applied Mathematical Finance} 28(6), 534--559. doi:10.1080/1350486X.2022.2110130.
+\bibitem[Corwin and Hammond(2014)]{CH} Corwin, I. and Hammond, A. (2014). Brownian Gibbs property for Airy line ensembles. \emph{Inventiones Mathematicae} 195(2), 441--508. doi:10.1007/s00222-013-0462-3.
+\bibitem[Cox and Ob\l\'oj(2011a)]{CO1} Cox, A.M.G. and Ob\l\'oj, J. (2011a). Robust hedging of double touch barrier options. \emph{SIAM Journal on Financial Mathematics} 2(1), 141--182. doi:10.1137/090777487.
+\bibitem[Cox and Ob\l\'oj(2011b)]{CO2} Cox, A.M.G. and Ob\l\'oj, J. (2011b). Robust pricing and hedging of double no-touch options. \emph{Finance and Stochastics} 15(3), 573--605. doi:10.1007/s00780-011-0154-z.
+\bibitem[De Stefano(2026)]{DeS} De Stefano, G. (2026). Cross-market mispricing in Bitcoin prediction markets: evidence from Polymarket, Kalshi, and Deribit. MSc thesis, Luiss Guido Carli University. Data sample: github.com/giannandreadestefano/btc-prediction-market-efficiency.
+\bibitem[Dubins and Savage(1965)]{DSa} Dubins, L.E. and Savage, L.J. (1965). A Tchebycheff-like inequality for stochastic processes. \emph{Proceedings of the National Academy of Sciences} 53(2), 274--275. doi:10.1073/pnas.53.2.274.
+\bibitem[Dubins and Schwarz(1988)]{DS} Dubins, L.E. and Schwarz, G. (1988). A sharp inequality for sub-martingales and stopping-times. \emph{Ast\'erisque} 157--158, 129--145.
+\bibitem[Escobar et al.(2014)]{EHS} Escobar, M., Hieber, P. and Scherer, M. (2014). Efficiently pricing double barrier derivatives in stochastic volatility models. \emph{Review of Derivatives Research} 17(2), 191--216. doi:10.1007/s11147-013-9094-4.
+\bibitem[Flint et al.(2026)]{Flint} Flint, E., Chikurunhe, F. and van Schaik, L. (2026). Understanding drawdowns: evidence, models and decision rules. SSRN working paper. doi:10.2139/ssrn.7685787.
+\bibitem[Folks and Chhikara(1978)]{FC} Folks, J.L. and Chhikara, R.S. (1978). The inverse Gaussian distribution and its statistical application---a review. \emph{Journal of the Royal Statistical Society, Series B} 40(3), 263--275. doi:10.1111/j.2517-6161.1978.tb01039.x.
+\bibitem[Gilat and Sudderth(1976)]{GS} Gilat, D. and Sudderth, W.D. (1976). Generalized Kolmogorov inequalities for martingales. \emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete} 36(1), 67--73. doi:10.1007/BF00533209.
+\bibitem[Gordon(1941)]{Gor} Gordon, R.D. (1941). Values of Mills' ratio of area to bounding ordinate and of the normal probability integral for large values of the argument. \emph{Annals of Mathematical Statistics} 12(3), 364--366. doi:10.1214/aoms/1177731721.
+\bibitem[Graversen and Peskir(1998)]{GP} Graversen, S.E. and Peskir, G. (1998). Optimal stopping and maximal inequalities for geometric Brownian motion. \emph{Journal of Applied Probability} 35(4), 856--872. doi:10.1239/jap/1032438381.
+\bibitem[Guillaume(2026a)]{Gui} Guillaume, T. (2026a). Boundary non-crossing probabilities as functionals of the deterministic variance clock. \emph{Axioms} 15(5), 321. doi:10.3390/axioms15050321.
+\bibitem[Guillaume(2026b)]{Gui2} Guillaume, T. (2026b). Extrema, barrier options, and semi-analytic leverage corrections in stochastic-clock volatility models. arXiv:2605.06677.
+\bibitem[Hagan et al.(2002)]{SABR} Hagan, P.S., Kumar, D., Lesniewski, A.S. and Woodward, D.E. (2002). Managing smile risk. \emph{Wilmott Magazine}, September, 84--108.
+\bibitem[Henderson and Hobson(2001)]{HH} Henderson, V. and Hobson, D. (2001). Passport options with stochastic volatility. \emph{Applied Mathematical Finance} 8(2), 97--118. doi:10.1080/13504860110068863.
+\bibitem[Henry-Labord\`ere et al.(2016)]{HL} Henry-Labord\`ere, P., Ob\l\'oj, J., Spoida, P. and Touzi, N. (2016). The maximum maximum of a martingale with given $\mathbf{n}$ marginals. \emph{Annals of Applied Probability} 26(1), 1--44. doi:10.1214/14-AAP1084.
+\bibitem[Heston(1993)]{Hes} Heston, S.L. (1993). A closed-form solution for options with stochastic volatility with applications to bond and currency options. \emph{Review of Financial Studies} 6(2), 327--343. doi:10.1093/rfs/6.2.327.
+\bibitem[Hieber and Scherer(2012)]{HS} Hieber, P. and Scherer, M. (2012). A note on first-passage times of continuously time-changed Brownian motion. \emph{Statistics \& Probability Letters} 82(1), 165--172. doi:10.1016/j.spl.2011.09.018.
+\bibitem[Hobson(2011)]{Hob} Hobson, D. (2011). The Skorokhod embedding problem and model-independent bounds for option prices. In \emph{Paris--Princeton Lectures on Mathematical Finance 2010}, Lecture Notes in Mathematics 2003, 267--318. Springer. doi:10.1007/978-3-642-14660-2\_4.
+\bibitem[Hobson and Klimmek(2012)]{HK} Hobson, D. and Klimmek, M. (2012). Model-independent hedging strategies for variance swaps. \emph{Finance and Stochastics} 16(4), 611--649. doi:10.1007/s00780-012-0190-3.
+\bibitem[Hull and White(1987)]{HW} Hull, J. and White, A. (1987). The pricing of options on assets with stochastic volatilities. \emph{Journal of Finance} 42(2), 281--300. doi:10.1111/j.1540-6261.1987.tb02568.x.
+\bibitem[Kemperman(1968)]{Kem} Kemperman, J.H.B. (1968). The general moment problem, a geometric approach. \emph{Annals of Mathematical Statistics} 39(1), 93--122. doi:10.1214/aoms/1177698508.
+\bibitem[Landriault et al.(2015)]{LLZ15} Landriault, D., Li, B. and Zhang, H. (2015). On the frequency of drawdowns for Brownian motion processes. \emph{Journal of Applied Probability} 52(1), 191--208. doi:10.1239/jap/1429282615.
+\bibitem[Landriault et al.(2017)]{LLZ17} Landriault, D., Li, B. and Zhang, H. (2017). On magnitude, asymptotics and duration of drawdowns for L\'evy models. \emph{Bernoulli} 23(1), 432--458. doi:10.3150/15-BEJ748.
+\bibitem[Magdon-Ismail et al.(2004)]{MI} Magdon-Ismail, M., Atiya, A.F., Pratap, A. and Abu-Mostafa, Y.S. (2004). On the maximum drawdown of a Brownian motion. \emph{Journal of Applied Probability} 41(1), 147--161. doi:10.1239/jap/1077134674.
+\bibitem[Mahmoud(2017)]{Mah} Mahmoud, O. (2017). The temporal dimension of risk. \emph{Journal of Risk} 19(3), 57--83.
+\bibitem[Marshall(1960)]{Mar} Marshall, A.W. (1960). A one-sided analog of Kolmogorov's inequality. \emph{Annals of Mathematical Statistics} 31(2), 483--487. doi:10.1214/aoms/1177705912.
+\bibitem[Masoliver and Perell\'o(2009)]{MP} Masoliver, J. and Perell\'o, J. (2009). First-passage and risk evaluation under stochastic volatility. \emph{Physical Review E} 80(1), 016108. doi:10.1103/PhysRevE.80.016108.
+\bibitem[Merton(1980)]{Mer} Merton, R.C. (1980). On estimating the expected return on the market: an exploratory investigation. \emph{Journal of Financial Economics} 8(4), 323--361. doi:10.1016/0304-405X(80)90007-0.
+\bibitem[Pestien and Sudderth(1985)]{PS} Pestien, V.C. and Sudderth, W.D. (1985). Continuous-time red and black: how to control a diffusion to a goal. \emph{Mathematics of Operations Research} 10(4), 599--611. doi:10.1287/moor.10.4.599.
+\bibitem[Rej et al.(2018)]{RSB} Rej, A., Seager, P. and Bouchaud, J.-P. (2018). You are in a drawdown. When should you start worrying? \emph{Wilmott} 2018(93), 56--59. doi:10.1002/wilm.10646.
+\bibitem[Sion(1958)]{Sion} Sion, M. (1958). On general minimax theorems. \emph{Pacific Journal of Mathematics} 8(1), 171--176. doi:10.2140/pjm.1958.8.171.
+\bibitem[Sudderth and Weerasinghe(1989)]{SW} Sudderth, W.D. and Weerasinghe, A. (1989). Controlling a process to a goal in finite time. \emph{Mathematics of Operations Research} 14(3), 400--409. doi:10.1287/moor.14.3.400.
+\bibitem[Zhang and Hadjiliadis(2012)]{ZH} Zhang, H. and Hadjiliadis, O. (2012). Drawdowns and the speed of market crash. \emph{Methodology and Computing in Applied Probability} 14(3), 739--752. doi:10.1007/s11009-011-9262-7.
+\bibitem[Zhang(2026)]{Zha} Zhang, W. (2026). Model-free barrier hedges under daily execution and finite strikes. arXiv:2612.31083.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}\setmainfont{TeX Gyre Termes}
+\usepackage[margin=2.6cm]{geometry}\usepackage{booktabs,graphicx,enumitem,setspace,caption,float}
+\usepackage[authoryear,round]{natbib}\usepackage[hidelinks]{hyperref}
+\setstretch{1.25}\setlength{\emergencystretch}{3em}\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathcal F}\newcommand{\1}{\mathbf 1}\newcommand{\T}{^{\top}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\title{\Large\bfseries How volatility uncertainty changes the probability\\of recovery from a drawdown: sharp bounds and robust hedges}
+\author{[Author name]\thanks{[Department], VNU University of Science, Vietnam National University, Hanoi. E-mail: [address]. ORCID: [id].}}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+An asset stands a log-distance $d$ below its previous peak. We study the probability that it regains the peak within a given horizon when only the expected integrated variance $\bar v$ is known, and give sharp upper bounds under three assumptions on volatility. If volatility is independent of the price shocks, constant volatility is extremal whenever $\bar v\ge c^*d^2$ with $c^*\approx0.7055$, the best constant valid for all drifts proportional to variance. If volatility tends to fall when the price rises, constant volatility is no longer extremal in this sense. For moderate drift it is extremal again, above a second threshold, when variance is counted only until recovery. This covers decreasing local volatility and one-factor models with non-positive correlation, such as the Heston, lognormal SABR and exponential Ornstein--Uhlenbeck models. The proof combines a time-reversed coupling of bridges with the shape of the first-passage hazard rate. If the dependence is arbitrary, the bound is the exit probability of a Brownian motion from an interval, which extends a classical martingale inequality to processes with drift. For one-touch options the last bound is enforced by a semi-static hedge with a log contract, and we show how upper and lower bounds tighten as call prices are added. In a small sample of quoted one-touch contracts on Bitcoin, all but one price lie below the bound that needs no assumption on dependence. An illustration with the S\&P 500 and the VIX examines the cost and residual risk of the hedge.
+
+\medskip\noindent\textbf{Keywords:} drawdown; first-passage time; stochastic volatility; leverage effect; one-touch option; robust hedging
+
+\noindent\textbf{JEL classification:} C41, G13, G17\qquad\textbf{MSC 2020:} 60G40, 60E15, 91G20
+\end{abstract}
+
+\section{Introduction}
+How likely is a market to regain its previous peak within two years? If the log-price is a Brownian motion with drift, the recovery time is a first-passage time with an inverse Gaussian law and the answer is explicit. Volatility, however, is random and depends on the price, and usually only its average level can be stated with any confidence. This paper asks what the average alone implies.
+
+We fix the log-distance $d$ to the peak and the expected integrated variance $\bar v$ over the horizon, and maximise the recovery probability over volatility processes. The answer depends on what is assumed about the link between volatility and price.
+
+\emph{Independence.} The problem reduces to comparing $\E F(V)$ with $F(\E V)$, where $F$ is the first-passage distribution as a function of variance. Jensen's inequality does not apply directly, because $F$ is convex for small and concave for large variance. We show that $F$ lies below its tangent at $\bar v$ exactly when $\bar v$ exceeds a threshold, which is at most $c^*d^2$ with $c^*\approx0.7055$ whatever the drift per unit of variance (Theorem~\ref{thm:V}). Above the threshold constant volatility gives the highest probability. For a drift in calendar time there is an analogous threshold if the drift alone would not close the gap, and constant volatility is never extremal if the drift alone would carry the price beyond the peak (Theorem~\ref{thm:C}). A bound on the variance of integrated variance also gives a lower bound (Proposition~\ref{prop:two}).
+
+\emph{Leverage.} In equity markets volatility rises when prices fall. One might expect constant volatility to remain an upper bound, since variance is then spent on paths far from the peak. This is false: volatility that dies out after recovery is also negatively related to the price, and it saves variance that no longer matters. If variance is counted until recovery, this effect disappears, and constant volatility is again extremal above a threshold (Theorem~\ref{thm:L}). The condition is that, among paths that have not yet recovered, those with a higher price are more likely to have used up their variance. We prove it for local volatility decreasing in the price, multiplied by any independent factor, and for one-factor stochastic volatility models with non-positive correlation, including the Heston, lognormal SABR and exponential Ornstein--Uhlenbeck models. The result also gives a sharp bound in terms of $\bar v$.
+
+\emph{Arbitrary dependence.} Without any restriction the extremal volatility process lets variance accumulate until the price either recovers or falls to a certain level, and is zero afterwards (Theorem~\ref{thm:D}). Without drift this is a classical inequality of \citet{Mar}; we extend it to a drift proportional to variance.
+
+For one-touch options the last bound follows from a hedge that holds the asset and a log contract and trades once, at the barrier (Theorem~\ref{thm:hedge}). More generally, we show that for any convex set of information on the terminal law, the best bound is obtained by inserting the highest admissible call prices in the classical formula (Theorem~\ref{thm:red}). This links our bound to the one that uses all call prices, and shows how much each additional quote is worth. The same argument gives lower bounds, which are trivial for a log contract alone but not when calls are added. We compare the bounds with quoted one-touch contracts on Bitcoin, illustrate the cost and the risk of the hedge with the S\&P 500 and the VIX, which serves as a quoted log contract, and examine the size of the effects in simulated models. An appendix applies the results for calendar drift to drawdowns in 34 equity markets.
+
+\paragraph{Related literature.} On drawdowns of diffusions and L\'evy processes see \citet{MI} for the maximum drawdown, \citet{ZH} for the speed of crashes, \citet{LLZ15,LLZ17} for frequency and duration, and \citet{Mah} for duration as a risk measure. \citet{RSB} study the length and depth of the last drawdown of a Brownian motion with drift, and \citet{Flint} recovery probabilities by depth and horizon. First passage under random volatility has been computed in specific models \citep{MP}, for continuous time changes through Laplace transforms \citep{HS}, and for barrier options under a stochastic clock, with an expansion in the correlation \citep{Gui2}; \citet{EHS} compute barrier prices in several models with independent volatility, and \citet{Gui} perturbs a deterministic clock. These papers compute the probability for a given law of volatility and do not compare laws. The reduction to an average over integrated variance is that of \citet{HW}, who relate option mispricing to curvature in variance. The closest predecessor of Theorem~\ref{thm:V} is \citet{HH}. They write the price of a passport option under independent volatility as an average of lookback prices over integrated variance, observe numerically that these prices are convex for small and concave for large variance, and infer by a local use of Jensen's inequality that the Black--Scholes model overprices when volatility is high. We study the probability of reaching a level instead of a lookback price, and replace local concavity by a comparison with the tangent. This gives an explicit threshold and a sharp bound that hold for every law of volatility with the given mean. They leave correlated volatility, the subject of Section~\ref{sec:L}, to further work.
+
+The problem without independence is one of controlling a diffusion to a goal, as in \citet{PS}, and in finite time \citet{SW}, here with a budget for the expected variance; the proof uses a Lagrange multiplier, as in the maximal inequalities with a time cost of \citet{GP}. \citet{DS} bound the expected maximum of a martingale by its expected quadratic variation, whereas we bound the probability of reaching a level. In the driftless case our bound is the one-sided Kolmogorov inequality of \citet{Mar}; \citet{GS} show that sharp Chebyshev inequalities carry over to martingales in general. New in Theorem~\ref{thm:D} are the drift and the extremal volatility process. \citet{DSa} consider a drift proportional to conditional variance, but without a limit on total variance. The hedge for one-touch options follows the construction of \citet{BHR}, extended by \citet{HL} to several maturities, in which a European claim is held from the outset and a forward is sold when the barrier is reached. They use call options; we replace the call by a log contract, which gives an explicit optimal hedge and shows that the bound is attained. \citet{HK} and \citet{CL} treat the converse problem of hedging variance swaps and options on variance. \citet{Hob} surveys this approach. We have not found earlier statements of the thresholds in Theorems~\ref{thm:V} and~\ref{thm:C}, of a comparison result for barrier probabilities under leverage, or of the bound on a one-touch option given a log contract.
+
+When call prices are known for all strikes, robust bounds for one-touch, double-touch and double no-touch options are available \citep{BHR,CO1,CO2}, also with daily monitoring and finitely many strikes \citep{Zha}, and they are tighter than ours because they use more information. Under independence and zero carry, option prices even determine barrier claims exactly: these can be replicated through put--call symmetry \citep{PCS}, also when the payoff depends on realised variance \citep{CLL}. Our bounds are intended for situations in which only an average variance is available, as in forecasting, or when a variance swap is quoted but liquid options near the barrier are not.
+
+\section{Setting}\label{sec:set}
+Let $X$ be a log-price, $\bar x$ the log of its previous peak, and $d=\bar x-X_0>0$. The recovery time is $R=\inf\{u>0:X_u\ge\bar x\}$. Write $\Phi,\varphi$ for the standard normal distribution function and density. For $v>0$ and $m\in\R$ let
+\begin{equation}F_m(v)=\Phi\Big(\frac{mv-d}{\sqrt v}\Big)+e^{2md}\,\Phi\Big(\frac{-mv-d}{\sqrt v}\Big),\qquad F_m(0)=0,\label{eq:F}\end{equation}
+which is the probability that $mt+B_t$, with $B$ standard Brownian, reaches $d$ by time $v$. Its density is the (possibly defective) inverse Gaussian density \citep{FC}
+\begin{equation}f_m(v)=\frac{d}{\sqrt{2\pi v^3}}\exp\Big(-\frac{(d-mv)^2}{2v}\Big).\label{eq:f}\end{equation}
+With constant drift $\nu$ and volatility $\sigma$ per unit of time, $\P(R\le h)=F_{\nu/\sigma^2}(\sigma^2h)$. We consider two ways of introducing random volatility.
+\begin{itemize}[itemsep=1pt,topsep=3pt]
+\item[(V)] \emph{Drift proportional to variance.} $X_u=X_0+mV_u+\int_0^u\sigma_s\dd W_s$ with $V_u=\int_0^u\sigma_s^2\dd s$, where $W$ is a Brownian motion, $\sigma\ge0$ is progressively measurable and $\E V_h<\infty$. The case $m=0$ is driftless; $m=-\frac12$ makes $e^X$ a local martingale; $m=\lambda-\frac12$ corresponds to an expected return of $\lambda$ per unit of variance, as in one of the models of \citet{Mer}.
+\item[(C)] \emph{Calendar drift.} $X_u=X_0+\nu u+\vartheta W_u$, where $\vartheta>0$ is random, independent of $W$ and constant over the horizon; $V_h=\vartheta^2h$.
+\end{itemize}
+Throughout, $\bar v=\E V_h$. Volatility is independent of $W$ in Section~\ref{sec:bounds}, negatively related to the price in Section~\ref{sec:L}, and arbitrary in Section~\ref{sec:dep}. Longer proofs are in the appendix.
+
+\section{Volatility independent of price shocks}\label{sec:bounds}
+\subsection{A tangent-line lemma}
+\begin{lemma}\label{lem:tan}Let $G:[0,\infty)\to[0,1]$ with $G(0)=0$ be continuous and strictly increasing, and $C^2$ on $(0,\infty)$. Suppose there is $v^*>0$ such that $G(v)-vG'(v)$ is negative on $(0,v^*)$ and positive on $(v^*,\infty)$, and $G''<0$ on $(v^*,\infty)$. Then for every random variable $V\ge0$ with $\E V=\bar v\in(0,\infty)$,
+\begin{equation}\E G(V)\le\widehat G(\bar v):=\begin{cases}\bar v\,G(v^*)/v^*,&\bar v<v^*,\\ G(\bar v),&\bar v\ge v^*.\end{cases}\label{eq:env}\end{equation}
+The bound is attained. For $\bar v>v^*$ it is attained only by $V=\bar v$ almost surely; for $\bar v<v^*$ it is attained by $V\in\{0,v^*\}$, and $\widehat G(\bar v)>G(\bar v)$.\end{lemma}
+\begin{proof}Since $(G(v)/v)'=(vG'(v)-G(v))/v^2$, the ratio $G(v)/v$ increases strictly on $(0,v^*)$ and decreases strictly on $(v^*,\infty)$. Hence
+\begin{equation}G(v)\le vG(v^*)/v^*\quad\text{for all }v\ge0,\text{ with equality only at }0\text{ and }v^*.\label{eq:ray}\end{equation}
+Taking expectations in \eqref{eq:ray} proves the case $\bar v<v^*$, including attainment and strictness. (The same line gives the bound at $\bar v=v^*$.)
+
+Let $\bar v>v^*$ and let $\ell(v)=G(\bar v)+G'(\bar v)(v-\bar v)$. Strict concavity on $[v^*,\infty)$ gives $\ell\ge G$ there, with equality only at $\bar v$. At zero, $\ell(0)=G(\bar v)-\bar vG'(\bar v)>0$. For $v\in[0,v^*]$, linearity of $\ell$ and \eqref{eq:ray} give
+\[\ell(v)=\Big(1-\frac v{v^*}\Big)\ell(0)+\frac v{v^*}\ell(v^*)>\frac v{v^*}G(v^*)\ge G(v)\]
+if $v<v^*$, and $\ell(v^*)>G(v^*)$. So $\ell\ge G$ on $[0,\infty)$ with equality only at $\bar v$, and $\E G(V)\le\ell(\bar v)=G(\bar v)$ with equality only if $V=\bar v$ almost surely.\end{proof}
+In other words $\widehat G$ is the smallest concave majorant of $G$, which is the general answer to a moment problem with one prescribed mean \citep{Kem}; what is specific here is that it departs from $G$ only below $v^*$. The matching lower bound is trivial: when $V$ is close to zero with probability close to one, $\E G(V)$ can be made arbitrarily small for any $\bar v$.
+
+\subsection{Drift proportional to variance}
+\begin{theorem}\label{thm:V}Let volatility follow (V) with $\sigma$ independent of $W$. For every horizon $h$, with $\bar v=\E V_h<\infty$,
+\[\P(R\le h)\le\widehat F_m(\bar v),\]
+where $\widehat F_m$ is given by \eqref{eq:env} with $G=F_m$ and $v^*=v^*_m$ the unique solution of $F_m(v)=vf_m(v)$. Moreover:
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item $v^*_m=d^2\psi(|m|d)$ for a function $\psi$ that is strictly decreasing on $[0,\infty)$;
+\item $\psi(0)=c^*=1/x_*^2\approx0.7055$, where $x_*\approx1.1906$ is the unique positive root of $2(1-\Phi(x))=x\varphi(x)$;
+\item the bound cannot be improved: for each $\bar v$ it is a supremum over processes $\sigma$ that satisfy (V) and are independent of $W$.
+\end{enumerate}\end{theorem}
+\begin{corollary}\label{cor:V}Under (V), if $\E V_h\ge c^*d^2$, then for every drift coefficient $m$ and every volatility process independent of $W$,
+\[\P(R\le h)\le F_m(\E V_h),\]
+with equality only if $V_h$ is almost surely constant. The constant $c^*$ is the smallest with this property for all $m$.\end{corollary}
+\begin{proof}[Proof of Theorem~\ref{thm:V}]\emph{Mixing.} Condition on the path of $\sigma$. By independence $u\mapsto\int_0^u\sigma_s\dd W_s$ is then a Gaussian process with independent increments and variance $V_u$, so $X-X_0$ has the law of $mV_u+B_{V_u}$. As $u\mapsto V_u$ is continuous, nondecreasing and starts at zero, the path up to $h$ runs through the same values as $mt+B_t$ up to $t=V_h$. Hence $\P(R\le h\mid\sigma)=F_m(V_h)$ and $\P(R\le h)=\E F_m(V_h)$.
+
+\emph{Threshold.} From \eqref{eq:f}, for $s\in(0,1)$,
+\begin{equation}\frac{F_m(v)}{vf_m(v)}=\int_0^1\frac{f_m(sv)}{f_m(v)}\dd s=\int_0^1s^{-3/2}\exp\Big\{-\frac{d^2}{2v}\Big(\frac1s-1\Big)+\frac{m^2v}2(1-s)\Big\}\dd s.\label{eq:ratio}\end{equation}
+The terms in $md$ cancel. For each $s$ the integrand is strictly increasing in $v$, so the ratio is strictly increasing; it tends to $0$ as $v\to0$ and to a limit no smaller than $\int_0^1s^{-3/2}\dd s=\infty$ as $v\to\infty$. Therefore $F_m-vf_m$ changes sign exactly once, from negative to positive, at some $v_m^*$.
+
+\emph{Concavity.} From \eqref{eq:f}, $(\ln f_m)'(v)=(d^2-3v-m^2v^2)/(2v^2)$, so $f_m$ increases strictly up to a mode and decreases strictly afterwards. If $v$ does not exceed the mode then $F_m(v)=\int_0^vf_m<vf_m(v)$. Hence $v_m^*$ lies beyond the mode and $F_m''=f_m'<0$ on $(v^*_m,\infty)$. Lemma~\ref{lem:tan} applies with $G=F_m$.
+
+\emph{(i)--(ii).} The substitution $v=d^2w$ turns \eqref{eq:ratio} into a function of $w$ and $(md)^2$ which is strictly increasing in both; so the root $w=\psi(|m|d)$ is strictly decreasing in $|m|d$. For $m=0$ and $x=d/\sqrt v$, $F_0(v)=2(1-\Phi(x))$ and $vf_0(v)=x\varphi(x)$.
+
+\emph{(iii).} For $\bar v\ge v^*_m$ take $\sigma$ constant. For $\bar v<v^*_m$ take $\sigma_s^2\equiv v_m^*/h$ with probability $q$ and $\sigma_s^2\equiv\varepsilon$ otherwise, where $q$ is chosen so that $\E V_h=\bar v$, and let $\varepsilon\downarrow0$.\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:V}]$\E V_h\ge c^*d^2\ge v_m^*$ by (i)--(ii). If $m\neq0$ the inequality $c^*d^2>v_m^*$ is strict and Lemma~\ref{lem:tan} gives the equality case. If $m=0$ and $\E V_h=c^*d^2$ exactly, equality in \eqref{eq:ray} forces $V_h\in\{0,v^*\}$, and $\E V_h=v^*$ then gives $V_h=v^*$. For $m=0$ and $\bar v<c^*d^2$, Theorem~\ref{thm:V}(iii) provides a process with $\P(R\le h)>F_0(\bar v)$.\end{proof}
+With monthly volatility of $5\%$ and a drawdown of $16\%$ ($d=0.174$), the condition $\bar v\ge c^*d^2$ reads $h\ge8.6$ months. Figure~\ref{fig:thm}(a) shows the bound for $m=0$. A direct use of Jensen's inequality would require $V_h$ to exceed the mode of $f_m$ almost surely, which is a condition on the whole law of volatility. The published prices of \citet{EHS} illustrate the theorem: with zero correlation and the same average volatility, their knock-out digital is worth more under the Heston and Stein--Stein models than under Black--Scholes, so the barrier is reached less often.
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig3a.pdf}\caption{(a) Recovery probability in the driftless case: constant volatility and the sharp upper bounds under independence, leverage and arbitrary dependence. (b) Thresholds $v^*/d^2$ of Theorems~\ref{thm:V} and~\ref{thm:C}.}\label{fig:thm}\end{figure}
+
+\subsection{Calendar drift}
+With $a=\nu h$, the probability of recovery within $h$ under (C) given $V_h=v$ is
+\begin{equation}P_a(v)=\Phi\Big(\frac{a-d}{\sqrt v}\Big)+e^{2ad/v}\,\Phi\Big(-\frac{a+d}{\sqrt v}\Big).\label{eq:P}\end{equation}
+\begin{theorem}\label{thm:C}Let volatility follow (C), with $a=\nu h$ and $\bar v=\E V_h<\infty$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item If $a<d$, then $\P(R\le h)\le\widehat P_a(\bar v)$, where $\widehat P_a$ is given by \eqref{eq:env} with $G=P_a$ and $v^*=d^2\chi(a/d)$. The bound cannot be improved. The function $\chi$ is strictly decreasing on $[-1,1)$, with $\chi(-1)\approx2.211$ and $\chi(0)=c^*$, and $\chi(\alpha)\le\max\{2|\alpha|,\,|\alpha|+2+1/|\alpha|\}$ for $\alpha<-1$.
+\item If $a=d$, then $\P(R\le h)\le P_a(\bar v)$ for every $\bar v>0$.
+\item If $a>d$, then for every $\bar v>0$ the supremum of $\P(R\le h)$ is $1$, while $P_a(\bar v)<1$.
+\end{enumerate}
+In particular, for $0\le\nu h\le d$ constant volatility is extremal as soon as $\bar v\ge c^*d^2$.\end{theorem}
+The proof is in Appendix~\ref{app:C}. When the drift is negative and the horizon is long, the threshold is close to $2|\nu|hd$, that is, to an expected variance of $2|\nu|d$ per unit of time. A long horizon therefore does not by itself make constant volatility extremal.
+
+\subsection{A lower bound}
+Without further information the lower bound is zero. It becomes informative if the dispersion of integrated variance is known.
+\begin{proposition}\label{prop:two}Let $G=F_m$ under the assumptions of Theorem~\ref{thm:V}, or $G=P_a$ under those of Theorem~\ref{thm:C}(i), and let $\bar v>v^*$. Then
+\begin{equation}G(\bar v)-C\,\Var(V_h)\le\P(R\le h)\le G(\bar v),\quad C=\sup_{v\ge0,\,v\ne\bar v}\frac{G(\bar v)+G'(\bar v)(v-\bar v)-G(v)}{(v-\bar v)^2}<\infty,\label{eq:two}\end{equation}
+and no smaller constant can replace $C$.\end{proposition}
+\begin{proof}By the proof of Lemma~\ref{lem:tan} the numerator is positive for $v\neq\bar v$. The quotient tends to $-G''(\bar v)/2$ as $v\to\bar v$ and to zero as $v\to\infty$, so $C$ is finite. The inequality follows by taking expectations. For $v_1\neq\bar v$ let $V_h$ equal $v_1$ with probability $p$ and $(\bar v-pv_1)/(1-p)$ otherwise. As $p\to0$, $\{G(\bar v)-\E G(V_h)\}/\Var(V_h)$ tends to the quotient at $v_1$.\end{proof}
+For $m=0$ and $\bar v=2d^2$, $C\bar v^2=0.317$. If the coefficient of variation of $V_h$ is $0.3$, the recovery probability lies between $0.451$ and $0.480$; for log-normal $V_h$ it is $0.468$. The constant $C$ is the best one for all values of $\Var(V_h)$ together; for this particular value the exact lower bound is $0.453$.
+
+\section{Volatility that falls when the price rises}\label{sec:L}
+\subsection{The condition}
+By time change, $X_u-X_0=Y_{V_u}$ with $Y_t=mt+B_t$ and $B$ a Brownian motion. Let $\tau=\inf\{t:Y_t\ge d\}$. Then recovery within $h$ is the event $\{\tau\le V_h\}$, and $V_{R\wedge h}=\tau\wedge V_h$ is the variance accumulated until recovery. We assume that there is a random element $U$, independent of $B$, such that $\{V_h\le t\}\in\sigma(U)\vee\sigma(Y_s,s\le t)$ for all $t$, and say that volatility satisfies condition (L) if
+\begin{equation}y\mapsto\P(V_h\le t\mid Y_t=y,\ \tau>t)\ \text{ is non-decreasing on }(-\infty,d)\text{ for every }t>0.\label{eq:L}\end{equation}
+In words, continue every path in the clock $V$ beyond the end of the horizon. Among the continued paths that have not reached the peak by the clock time $t$, the higher the price, the more likely it is that the variance of the horizon has already been used up. Volatility that is independent of $W$ satisfies (L) trivially.
+\begin{proposition}\label{prop:L}For paths starting at the same point write $y\preceq y'$ if $y'-y$ is non-negative and non-decreasing in time. Condition (L) holds in the following cases.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $V_h=\mathcal V(Y,U)$, where $\mathcal V(y,\cdot)\ge\mathcal V(y',\cdot)$ whenever $y\preceq y'$.
+\item $\sigma_u=\theta_u\,\ell(X_u)$, where $\ell>0$ is non-increasing and $\theta$ is a positive process independent of $W$.
+\item Volatility is driven by one factor whose shocks have correlation $\rho\le0$ with $W$, as in the following models, where $Z=\rho W+\sqrt{1-\rho^2}W'$ with $W'$ independent of $W$, the initial value may be random but is independent of $(W,W')$, and all other parameters are positive:
+\begin{align*}&\text{lognormal SABR \citep{SABR}:}&&\dd\sigma_u=\alpha\sigma_u\dd Z_u;\\&\text{\citet{Hes}:}&&\sigma_u^2=\upsilon_u,\quad\dd\upsilon_u=\kappa(\bar\upsilon-\upsilon_u)\dd u+\alpha\sqrt{\upsilon_u}\dd Z_u;\\&\text{exponential Ornstein--Uhlenbeck:}&&\dd\ln\sigma_u=\kappa(\mu-\ln\sigma_u)\dd u+\alpha\dd Z_u.\end{align*}
+\end{enumerate}\end{proposition}
+The proof is in Appendix~\ref{app:L}. Part (a) rests on a coupling. Given $Y_t=y$ and $\tau>t$, the distance to the peak is a three-dimensional Bessel bridge. Run backwards in time from the same shocks, two such bridges with different starting points approach each other. Read forwards, the path that ends higher has larger increments throughout. Couplings that preserve the order of such bridges are well known \citep{CH}; here the increments are ordered as well. In (c) these larger increments push the volatility factor down at every moment, and mean reversion cannot undo this because it only acts on the difference that they have created. The argument in (c) applies to other one-factor models under the regularity conditions stated in the appendix. Case (b) includes the natural specification for drawdowns, in which volatility is a non-decreasing function of the current depth.
+
+\subsection{The bound}
+Let $c_m(w)=\E[\tau\wedge w]=\int_0^w\{1-F_m(t)\}\dd t$ be the expected variance until recovery when volatility is constant and the total variance is $w$, and let $\lambda_m=f_m/(1-F_m)$ be the hazard rate of $\tau$.
+\begin{theorem}\label{thm:L}If $md<2$, there is a unique $w^*_m>0$ with $F_m(w)=\lambda_m(w)c_m(w)$. In this case define
+\[\widetilde F_m(x)=\begin{cases}x\,F_m(w_m^*)/c_m(w_m^*),&x<c_m(w_m^*),\\F_m\big(c_m^{-1}(x)\big),&c_m(w^*_m)\le x<c_m(\infty),\\F_m(\infty),&x\ge c_m(\infty).\end{cases}\]
+If $md\ge2$, define $\widetilde F_m(x)=\min\{mx/d,1\}$. If volatility satisfies (L), then
+\begin{equation}\P(R\le h)\le\widetilde F_m(\E V_{R\wedge h})\le\widetilde F_m(\bar v).\label{eq:Lb}\end{equation}
+Both bounds are sharp in the class (L).\end{theorem}
+For $m=0$, $w_0^*=0.917\,d^2$ and $c_0(w_0^*)=0.792\,d^2$. The first inequality says that, for $md<2$ and among models satisfying (L) with the same expected variance until recovery, constant volatility gives the highest recovery probability once that variance exceeds $c_m(w^*_m)$. In terms of total variance it does not (Proposition~\ref{prop:ce}). For $md\ge2$, when the drift is strong relative to the depth, there is no threshold and the bound is linear; in equity applications $md$ is well below one.
+\begin{proposition}\label{prop:ce}Let $md<2$. For every $w>w_m^*$ and $\varepsilon>0$ there is a non-increasing local volatility function with $\P(R\le h)=F_m(w)$ and $\bar v<c_m(w)+\varepsilon$. Since $c_m(w)<w$, for small $\varepsilon$ this gives $\P(R\le h)>F_m(\bar v)$.\end{proposition}
+\begin{proof}Take $\sigma(x)=\sqrt{w/h}$ for $x<\bar x$ and $\sigma(x)=\delta$ for $x\ge\bar x$, with $\delta$ small. Before recovery volatility is constant, so $\P(R\le h)=F_m(w)$, and $\bar v\to\E[\tau\wedge w]=c_m(w)$ as $\delta\downarrow0$, because after recovery the horizon ends at the latest when the process has spent variance $\delta^2h$ above $\bar x$. In the clock $V$ this happens at a time that tends to zero as $\delta\downarrow0$, since Brownian motion enters $(\bar x,\infty)$ immediately, and the variance added is bounded by $w+\delta^2h$.\end{proof}
+The idea of the proof of Theorem~\ref{thm:L} is as follows. Under (L) the paths that have used up their variance by a given point of the clock $V$ are more often the high ones, that is, those most likely to recover soon. Stopping them loses more than stopping an average path, and continuing the others gains less. As the current price summarises the prospects of a path, the comparison with the average path is a covariance inequality for two monotone functions of $Y_t$. It leads to a one-dimensional problem in which the rate of gain is the hazard rate $\lambda_m$. This rate increases and then decreases, which gives the threshold. The argument needs the sign of the dependence: with volatility increasing in the price the bound can fail (Section~\ref{sec:sim}).
+
+\section{Arbitrary dependence}\label{sec:dep}
+We now let $\sigma$ depend on the past of the price in any way. For $z\in\R$ let
+\begin{equation}g_m(z)=\frac1m\Big(z-\frac{1-e^{-2mz}}{2m}\Big)\ (m\neq0),\qquad g_0(z)=z^2.\label{eq:g}\end{equation}
+Then $\frac12g_m''+mg_m'=1$, $g_m(0)=g_m'(0)=0$, and $g_m$ is convex and non-negative.
+\begin{theorem}\label{thm:D}Under (V), with no assumption on the dependence between $\sigma$ and $W$,
+\begin{equation}\P(R\le h)\le\min\Big\{1,\ \inf_{b\ge0}\frac{g_m(b)+\bar v}{g_m(b+d)}\Big\}.\label{eq:D}\end{equation}
+The bound is attained for every $m\in\R$ and $\bar v>0$. If $m\le0$, or if $m>0$ and $\bar v<d/m$, it equals the probability that $Y_t=mt+B_t$ leaves $(-b,d)$ at $d$, where $b$ is chosen so that the expected exit time is $\bar v$. For $m=0$ it equals $\bar v/(\bar v+d^2)$. If $m>0$ and $\bar v\ge d/m$ it equals $1$.\end{theorem}
+\begin{proof}Take $X_0=0$, $b\ge0$, $\lambda=1/g_m(b+d)$, and $u(x)=\lambda g_m(x+b)$ for $x\ge-b$, $u(x)=0$ for $x<-b$. Then $u$ is $C^1$ with piecewise continuous second derivative, $u\ge0$, $u(d)=1$, $u'$ is bounded on $(-\infty,d]$, and $\frac12u''+mu'\le\lambda$ except at $-b$. Let $\theta=R\wedge h$. The set $\{s:X_s=-b\}$ has measure zero with respect to $\dd V_s$ by the occupation time formula, so It\^o's formula applies and gives
+\[\1_{\{R\le h\}}\le u(X_\theta)\le u(0)+\lambda V_\theta+\int_0^\theta u'(X_s)\sigma_s\dd W_s.\]
+The stochastic integral is a square-integrable martingale because $\E V_h<\infty$. Taking expectations gives $\P(R\le h)\le u(0)+\lambda\bar v$, which is \eqref{eq:D}.
+
+\emph{Attainment.} Let $\tau_b$ be the exit time of $Y$ from $(-b,d)$. $\E\tau_b$ is continuous and increasing in $b$, vanishes at $b=0$, and tends to $\infty$ if $m\le0$ and to $\E\tau_\infty=d/m$ if $m>0$. In the first two cases choose $b$ with $\E\tau_b=\bar v$. On $(-b,d)$ equality holds in $\frac12u''+mu'=\lambda$, and $u(Y_{\tau_b})=\1_{\{Y_{\tau_b}=d\}}$, so $\P(Y_{\tau_b}=d)=u(0)+\lambda\bar v$, which is the ratio in \eqref{eq:D} at this $b$. It is therefore both an upper bound and attainable, hence equal to the infimum. In the last case, $Y$ reaches $d$ almost surely with expected time $d/m\le\bar v$. To realise a stopping time $\tau$ as $V_h$, use the clock $c(s)=s/(h-s)$, $0\le s<h$, and $X_s=Y_{c(s)\wedge\tau}$, which is (V) with $\sigma_s^2=c'(s)\1_{\{c(s)<\tau\}}$ and $W_s=\int_0^sc'(r)^{-1/2}\dd B_{c(r)}$. (If $\bar v>d/m$, variance added after $d$ is reached raises $\E V_h$ to $\bar v$.)
+
+For $m=0$ the exit probability is $b/(b+d)$ and $\E\tau_b=bd$, so $b=\bar v/d$.\end{proof}
+For $m=0$ the value $\bar v/(\bar v+d^2)$ is the bound of \citet{Mar}. The extremal volatility stops once the price has fallen by $b$: variance is not spent on paths that are unlikely to recover. This is the opposite of what is observed in equity markets, where volatility rises after losses. Figure~\ref{fig:thm}(a) compares the bounds. For $m=0$ and $\bar v=d^2$ they are $0.317$ under independence, $0.367$ under (L) and $0.5$ in general; for $\bar v=4d^2$ they are $0.617$, $0.745$ and $0.8$. The theorem concerns a drift proportional to variance; the corresponding problem for a calendar drift is open.
+
+\section{One-touch options}\label{sec:ot}
+\subsection{Bounds from a log contract}
+A one-touch option pays one unit at $T$ if the price $S$ reaches $K>S_0$ by $T$. Assume zero carry, and let expectations be taken under a pricing measure for which $S$ is a positive martingale with right-continuous paths and $\E|\ln S_T|<\infty$. Let $\bar v=-2\,\E\ln(S_T/S_0)$ be twice the forward value of a short log contract. If $S$ is continuous, $\bar v$ is the fair total variance of a variance swap. Let $d=\ln(K/S_0)$.
+\begin{corollary}\label{cor:ot}If $S$ is continuous and volatility is independent of the price shocks, the one-touch price is at most $\widehat F_{-1/2}(\bar v)$. When $\bar v\ge d^2\psi(d/2)$, and in particular when $\bar v\ge c^*d^2$, this is the Black--Scholes one-touch price at the variance-swap volatility.\end{corollary}
+This is Theorem~\ref{thm:V} with $m=-\frac12$. Under (L) the bound is $\widetilde F_{-1/2}(\bar v)$ by Theorem~\ref{thm:L}; if a knock-out variance swap with barrier $K$ is quoted, its fair strike $\E V_{R\wedge T}$ can be used instead of $\bar v$ and gives a tighter bound. Without either assumption, Theorem~\ref{thm:D} applies with $g_{-1/2}(z)=2(e^z-1-z)$, and in this case the bound can be enforced by trading. The hedge below has the structure of that of \citet{BHR}, with the convex function $H_L$ in place of a call payoff.
+\begin{theorem}\label{thm:hedge}For $0<L<K$ let
+\[H_L(s)=\frac{s/L-1-\ln(s/L)}{K/L-1-\ln(K/L)},\qquad s>0.\]
+Holding the European claim $H_L(S_T)$, which consists of the asset, cash and a short log contract, and selling $H_L'(S_\tau)$ units of the asset forward at the first time $\tau$ at which $S\ge K$, superreplicates the one-touch option, whether or not $S$ has jumps. Hence its price is at most
+\begin{equation}\inf_{0<L\le S_0}\frac{S_0/L-1-\ln(S_0/L)+\bar v/2}{K/L-1-\ln(K/L)}=\frac{S_0-L^*}{K-L^*},\label{eq:hedge}\end{equation}
+where $L^*\in(0,S_0)$ solves $\bar v=-2\{p\ln(K/S_0)+(1-p)\ln(L^*/S_0)\}$ with $p=(S_0-L^*)/(K-L^*)$. The bound is attained by a continuous martingale.\end{theorem}
+\begin{proof}$H_L$ is convex and non-negative, with minimum $0$ at $L$ and $H_L(K)=1$, and it increases on $[L,\infty)$. If the barrier is not reached the final payoff is $H_L(S_T)\ge0$. If it is reached at $\tau$, the payoff is $H_L(S_T)-H_L'(S_\tau)(S_T-S_\tau)\ge H_L(S_\tau)\ge1$ by convexity. As $H_L'$ is bounded on $[K,\infty)$, the forward position is integrable and has expectation zero. The cost is $\E H_L(S_T)$, the ratio in \eqref{eq:hedge}. With $L=S_0e^{-b}$ this ratio is that of \eqref{eq:D} for $m=-\frac12$, and Theorem~\ref{thm:D} identifies the infimum with the probability that $S$ leaves $(L^*,K)$ at $K$, which is $(S_0-L^*)/(K-L^*)$ because $S$ is a martingale; the equation for $L^*$ states that $-2\,\E\ln(S_\tau/S_0)=\bar v$.\end{proof}
+\subsection{Adding call prices}
+When call prices $C(\zeta)=\E(S_T-\zeta)^+$ are known for all strikes, the best upper bound for the one-touch price is $\inf_{\zeta<K}C(\zeta)/(K-\zeta)$ \citep{BHR,Hob}. For finitely many strikes and no other information, the infimum over the listed strikes is the best bound \citep{Zha}. The next result covers general convex information, such as a log contract with or without calls.
+\begin{theorem}\label{thm:red}Let $\mathcal M$ be a non-empty convex set of laws on $(0,\infty)$ with mean $S_0<K$, representing what is known about $S_T$, and let $\overline C(\zeta)=\sup_{\mu\in\mathcal M}\int(s-\zeta)^+\mu(\dd s)$. If $\overline C(K)>0$, the supremum of the one-touch price over all martingales with right-continuous paths, $S_0$ given and $S_T\sim\mu\in\mathcal M$ is
+\begin{equation}\inf_{0\le\zeta<K}\frac{\overline C(\zeta)}{K-\zeta}.\label{eq:red}\end{equation}
+The infimum of the one-touch price over the martingales with continuous paths among these is
+\begin{equation}\max_{0\le\zeta\le S_0}\ \inf_{\mu\in\mathcal M}\Big\{\mu([K,\infty))+\frac{\int(s-K)^+\mu(\dd s)-\int(\zeta-s)^+\mu(\dd s)}{K-\zeta}\Big\}.\label{eq:low}\end{equation}\end{theorem}
+\begin{proof}For $\mu\in\mathcal M$ let $\phi(\mu,\zeta)=\int(s-\zeta)^+\mu(\dd s)/(K-\zeta)$. By the result just quoted, the supremum is $\sup_\mu\inf_{\zeta<K}\phi(\mu,\zeta)\le\inf_{\zeta<K}\sup_\mu\phi(\mu,\zeta)$, and the right side is \eqref{eq:red}; call it $p$. Note that $p\le\overline C(0)/K<1$. For the converse fix $\delta\in(0,1)$ and $\mu_1\in\mathcal M$ with $q:=\int(s-K)^+\mu_1(\dd s)>0$. As $\phi(\mu_1,\zeta)\ge q/(K-\zeta)$, there is $\varepsilon>0$ with $\delta\phi(\mu_1,\zeta)\ge1$ for $\zeta\in(K-\varepsilon,K)$. Give $\mathcal M$ the weakest topology for which the maps $\mu\mapsto\int(s-\zeta)^+\mu(\dd s)$ are continuous. On $\mathcal M\times[0,K-\varepsilon]$ the function $\phi$ is affine in $\mu$ and continuous and quasi-convex in $\zeta$, being the ratio of a convex function and a positive affine one, and $[0,K-\varepsilon]$ is compact. The minimax theorem of \citet{Sion} gives $\mu_2\in\mathcal M$ with $\phi(\mu_2,\zeta)\ge p-\delta$ for all $\zeta\le K-\varepsilon$. Then $\mu=(1-\delta)\mu_2+\delta\mu_1\in\mathcal M$ satisfies $\inf_{\zeta<K}\phi(\mu,\zeta)\ge(1-\delta)(p-\delta)$, and $\delta\downarrow0$ completes the proof of \eqref{eq:red}.
+
+For the second part let $\kappa(\mu,\zeta)$ be the expression in braces in \eqref{eq:low}, let $S$ be a continuous martingale with $S_T\sim\mu$, and let $H$ be the event that $K$ is reached. For $\zeta<K$,
+\[\1_H\ge\1_{\{S_T\ge K\}}+\frac{(S_T-K)^+-(\zeta-S_T)^+}{K-\zeta}-\1_H\frac{S_T-K}{K-\zeta},\]
+as one checks separately for $S_T\ge K$, $\zeta\le S_T<K$ and $S_T<\zeta$. The last term has expectation zero because $S$ equals $K$ when the barrier is reached, so $\P(H)\ge\kappa(\mu,\zeta)$. For given $\mu$ the bound $\sup_{\zeta<K}\kappa(\mu,\zeta)$ is attained \citep{BHR,Hob}. Since $\int(\zeta-s)^+\mu(\dd s)\ge\int(K-s)^+\mu(\dd s)-(K-\zeta)$ and $\int(s-K)^+\mu(\dd s)-\int(K-s)^+\mu(\dd s)=S_0-K$, the quotient in \eqref{eq:low} is at most $1-(K-S_0)/(K-\zeta)<0$ for $\zeta>S_0$, whereas it is non-negative at $\zeta=0$. So the supremum is over the compact set $[0,S_0]$. On $\mathcal M\times[0,S_0]$, $\kappa$ is affine in $\mu$ and continuous and quasi-concave in $\zeta$, and Sion's theorem, with a topology that also makes $\mu\mapsto\mu([K,\infty))$ continuous, gives $\inf_\mu\max_\zeta\kappa=\max_\zeta\inf_\mu\kappa$.\end{proof}
+The hedge has a corresponding form: hold $1/(K-\zeta)$ units of the cheapest portfolio of quoted instruments that dominates a call with strike $\zeta$, and sell the asset forward when the barrier is reached. With a log contract alone, \eqref{eq:red} reduces to \eqref{eq:hedge}. With a log contract and finitely many calls, both \eqref{eq:red} and \eqref{eq:low} are linear programmes.
+\begin{table}[H]\centering\caption{Upper bounds for the one-touch price when the log contract is quoted at $20\%$ volatility. BS: Black--Scholes price at $20\%$. Ind.: Corollary~\ref{cor:ot}. Lev.: Theorem~\ref{thm:L} with $\bar v$. Log: Theorem~\ref{thm:hedge}. The next columns add to the log contract one call ($\zeta/S_0=1$) or three calls ($0.9$, $1$, $1.1$), and the last uses calls at all strikes; calls are priced at $20\%$ volatility.}\label{tab:ot}\small
+\begin{tabular}{llcccccccc}\toprule & & & \multicolumn{2}{c}{Assumption on volatility} & \multicolumn{4}{c}{No assumption}\\\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+$K/S_0$ & $T$ & BS & Ind. & Lev. & Log & $+1$ call & $+3$ calls & All calls\\\midrule
+1.05 & 1/4 & 0.610 & 0.610 & 0.730 & 0.784 & 0.781 & 0.714 & 0.689\\
+ & 1 & 0.787 & 0.787 & 0.895 & 0.913 & 0.892 & 0.880 & 0.847\\
+1.10 & 1/4 & 0.324 & 0.324 & 0.374 & 0.499 & 0.399 & 0.399 & 0.388\\
+ & 1 & 0.603 & 0.603 & 0.715 & 0.768 & 0.763 & 0.679 & 0.679\\
+1.20 & 1/4 & 0.062 & 0.091 & 0.101 & 0.214 & 0.199 & 0.095 & 0.079\\
+ & 1 & 0.330 & 0.330 & 0.379 & 0.496 & 0.398 & 0.398 & 0.392\\\bottomrule\end{tabular}\end{table}
+Table~\ref{tab:ot} shows the value of information. The log contract alone gives a bound that is 7 to 14 percentage points above the one from all calls. One at-the-money call removes most of the difference in some cases and almost none in others, depending on how close its strike is to the optimal one. Three calls bring the bound to within about three points of the limit. The bounds under independence and leverage are not comparable with those from calls, because they use an assumption on the dynamics in place of the smile. The column for leverage uses the total variance $\bar v$, for which the bound is higher than under independence.
+\begin{table}[H]\centering\caption{Lower bounds for the one-touch price of a continuous martingale, from \eqref{eq:low}, with the inputs of Table~\ref{tab:ot}. Six calls: strikes $0.8$, $0.9$, $1$, $1.1$, $1.3$ and $K$ (five for $K=1.1$).}\label{tab:low}\small
+\begin{tabular}{llcccccc}\toprule $K/S_0$ & $T$ & Log & $+1$ call & $+3$ calls & $+6$ calls & All calls & BS\\\midrule
+1.05 & 1/4 & 0.000 & 0.012 & 0.088 & 0.312 & 0.391 & 0.610\\
+ & 1 & 0.000 & 0.288 & 0.316 & 0.512 & 0.556 & 0.787\\
+1.10 & 1/4 & 0.000 & 0.000 & 0.069 & 0.077 & 0.189 & 0.324\\
+ & 1 & 0.000 & 0.026 & 0.224 & 0.268 & 0.388 & 0.603\\
+1.20 & 1/4 & 0.000 & 0.000 & 0.000 & 0.016 & 0.034 & 0.062\\
+ & 1 & 0.000 & 0.000 & 0.010 & 0.147 & 0.194 & 0.330\\\bottomrule\end{tabular}\end{table}
+Lower bounds need more information (Table~\ref{tab:low}). A log contract alone gives nothing, because the price may stay almost constant with high probability. With six calls the lower bound is between roughly a quarter and two thirds of the Black--Scholes price, and even with all calls the interval between the two bounds is wide.
+
+\section{How large are the effects?}\label{sec:size}
+\subsection{Three stochastic volatility models}\label{sec:sim}
+We simulate the one-touch probability in three models with $m=-\frac12$ and an initial or average volatility of about $20\%$: the lognormal SABR model with $\alpha=1$; log-volatility following an Ornstein--Uhlenbeck process with standard deviation $0.5$ and mean reversion rate $2$; and the Heston model with mean reversion rate $2$, long-run variance $0.04$ and volatility of variance $0.5$. The correlation $\rho$ between price and volatility shocks is $-0.7$ or $+0.7$. The barrier is $K/S_0=1.10$. We use 200,000 paths with 5,040 steps a year and the continuity correction of \citet{BGK}.
+\begin{table}[H]\centering\caption{Simulated probability of reaching $K=1.1S_0$ and bounds computed from the simulated $\E V_{R\wedge T}$ and $\bar v$. Monte Carlo standard errors are at most $0.0012$. Bold: bound violated.}\label{tab:sim}\small
+\begin{tabular}{lccccccc}\toprule & & & & Constant & \multicolumn{2}{c}{Leverage bound with} & Any\\\cmidrule(lr){6-7}
+Model & $\rho$ & $T$ & Simulated & volatility at $\bar v$ & $\E V_{R\wedge T}$ & $\bar v$ & dependence\\\midrule
+SABR & $-0.7$ & 1/4 & 0.280 & 0.354 & 0.389 & 0.411 & 0.529\\
+ & & 1 & 0.574 & 0.681 & 0.752 & 0.794 & 0.829\\
+ & $+0.7$ & 1/4 & 0.331 & 0.353 & \textbf{0.288} & 0.411 & 0.528\\
+ & & 1 & 0.536 & 0.681 & \textbf{0.507} & 0.794 & 0.829\\
+Exp-OU & $-0.7$ & 1/4 & 0.208 & 0.324 & 0.331 & 0.374 & 0.498\\
+ & & 1 & 0.541 & 0.603 & 0.645 & 0.715 & 0.768\\
+ & $+0.7$ & 1/4 & 0.270 & 0.324 & \textbf{0.253} & 0.373 & 0.498\\
+ & & 1 & 0.536 & 0.603 & \textbf{0.518} & 0.714 & 0.767\\
+Heston & $-0.7$ & 1/4 & 0.228 & 0.324 & 0.356 & 0.374 & 0.498\\
+ & & 1 & 0.550 & 0.603 & 0.654 & 0.714 & 0.767\\
+ & $+0.7$ & 1/4 & 0.321 & 0.324 & \textbf{0.265} & 0.374 & 0.499\\
+ & & 1 & 0.548 & 0.603 & \textbf{0.510} & 0.714 & 0.767\\\bottomrule\end{tabular}\end{table}
+With negative correlation both leverage bounds hold in Table~\ref{tab:sim}, as Theorem~\ref{thm:L} requires. As an independent check of Proposition~\ref{prop:L}(c) we estimated the probability in \eqref{eq:L} for the last two models, for $\rho\in\{-1,-0.7,-0.3\}$ and mean reversion rates of $1$, $2$ and $8$, in twelve groups of $Y_t$, for three values of $t$ and four horizons, from 150,000 paths in each case. Among the 2,376 comparisons of neighbouring groups there was no decrease beyond sampling noise. We also tested Theorem~\ref{thm:L} on a random walk, for which the best rule among all those satisfying the discrete form of (L) solves a linear programme. For $md\in\{-0.5,0,1,3\}$ its value agreed with the discrete form of the bound to within $10^{-6}$. With positive correlation the bound based on $\E V_{R\wedge T}$ is violated in every case, so the sign condition in Theorem~\ref{thm:L} cannot be dropped. In all twelve cases the probability is below its value under constant volatility at $\bar v$. Proposition~\ref{prop:ce} shows that this is not a general property.
+
+\subsection{Quoted one-touch contracts on Bitcoin}\label{sec:btc}
+Contracts of the form ``Will Bitcoin reach (dip to) $K$ by date $T$?'' on the prediction market Polymarket pay one dollar if the price of Bitcoin touches $K$ before $T$.\footnote{The monthly contracts of November 2025, for example, were settled on the highs and lows of one-minute candles on the exchange Binance (event ``What price will Bitcoin hit in November 2025?'', polymarket.com/event/what-price-will-bitcoin-hit-in-november-2025, retrieved October 2026).} They are one-touch options with public prices. \citet{DeS} matches such prices with the Bitcoin price and with DVOL, the 30-day implied volatility index of the options exchange Deribit, which is constructed like the VIX. The complete data set is not public, but a sample is; it contains 40 quotes of this type between April 2024 and May 2026. We use the 39 with at least one day to maturity (19 upper and 20 lower barriers, 38 contracts, median maturity 22 days). We set $\bar v=\mathrm{DVOL}^2T$, ignore interest, and treat lower barriers through $1/S$, that is, with $d=\ln(S_0/K)$ and $m=\frac12$. The purpose is to compare the bounds with prices at which such contracts are quoted, not to test a model.
+\begin{table}[H]\centering\caption{Quoted one-touch contracts on Bitcoin and model values. The last column gives the mean of quote minus constant-volatility value in percentage points, with a 95\% interval from resampling calendar months, and in parentheses the number of quotes below the constant-volatility value.}\label{tab:btc}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccccl}\toprule & & & & Constant & Bound, & Bound, & Quote minus\\Region & Barrier & $n$ & Quote & volatility & independent & log contract & constant volatility\\\midrule
+$\bar v\ge c^*d^2$ & upper & 6 & 0.566 & 0.563 & 0.563 & 0.718 & $+0.2$ [$-4.8$, $5.9$] (3)\\
+ & lower & 10 & 0.457 & 0.554 & 0.554 & 0.752 & $-9.6$ [$-12.5$, $-6.0$] (10)\\
+$\bar v<c^*d^2$ & upper & 13 & 0.029 & 0.019 & 0.042 & 0.107 & $+1.0$ [$0.0$, $2.0$] (1)\\
+ & lower & 10 & 0.070 & 0.045 & 0.077 & 0.172 & $+2.5$ [$0.5$, $5.0$] (1)\\\bottomrule\end{tabular}\end{table}
+The bound from the log contract, which holds for any dependence, is exceeded once, by $0.002$, for a contract with almost a year to maturity, for which a 30-day index is a poor measure of $\bar v$. The bound under independence is exceeded by seven of the 39 quotes, and an eighth equals it to three decimals.
+
+If volatility were independent of the price, quotes above the threshold would be below the constant-volatility value for both types of barrier. This is so for all ten lower barriers but only for three of the six upper ones (Table~\ref{tab:btc}). Such an asymmetry points to the skew of the return distribution, to expected returns or to risk premia, and not to the effect in Theorem~\ref{thm:V} alone. Below the threshold, independence allows quotes on either side of the constant-volatility value. Quotes above it, as observed, also arise if bettors overprice unlikely events.
+
+The numbers also show why the payoff matters for the benchmark. On average the quotes exceed the terminal probability $\P(S_T\ge K)$ (or $\P(S_T\le K)$), the benchmark used in the source, by $10.6$ points, but differ from the constant-volatility one-touch value by only $-1.5$ points. The averages reported for the complete data set, 10,323 observations of 584 contracts, are consistent with this \citep{DeS}. The mean quote is $1.82$ times the mean terminal probability for lower barriers ($0.148$ and $0.081$) and $2.12$ times for upper barriers ($0.187$ and $0.088$), and the reflection principle gives a factor of two for $m=0$.
+
+The sample is small and was selected by its author for illustration. DVOL is a daily value, bid--ask spreads are not recorded, maturities differ from 30 days, and quotes from the same month are not independent.
+
+\subsection{An illustration with the S\&P 500 and the VIX}\label{sec:vix}
+The square of the VIX is, up to discretisation, the price of a 30-day log contract on the S\&P 500, so $\bar v=\mathrm{VIX}^2\times30/365$ is quoted every day. On the first trading day of each month from February 1990 to November 2026 we consider one-touch options with a maturity of 30 calendar days, a barrier at $k\sqrt{\bar v}$ above the log-price for $k=0.5,1,1.5,2$, and a barrier at the previous all-time high when the index is below it. The barrier is monitored at daily closes. We ignore interest and dividends, whose net effect over 30 days is small, and use index levels in place of a tradable forward. There are no quotes for one-touch options on the index in our data, so the comparison concerns hedging, not pricing.
+
+By Theorem~\ref{thm:hedge} the hedge covers the payoff on every path, so its gain before costs cannot be negative and the data are not a test of the theorem. The questions are what the protection costs and how much of it survives trading costs. We consider a seller who charges the bound \eqref{eq:hedge} and holds the hedge, and a seller who hedges delta at each close, with Black--Scholes values at the VIX. The delta hedger charges either the Black--Scholes price corrected for daily monitoring or the same bound as the robust seller. Trades in the index cost 5 basis points. In a second variant the robust seller also pays one volatility point above the VIX for the log contract, without passing it on.
+\begin{table}[H]\centering\caption{One-touch options on the S\&P 500, 30 days, 1990--2026, per unit of payoff. Loss: share of options with a negative gain.}\label{tab:vix}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}\toprule & \multicolumn{4}{c}{Barrier at $k\sqrt{\bar v}$} & Previous\\\cmidrule(lr){2-5}
+ & $k=0.5$ & $k=1$ & $k=1.5$ & $k=2$ & high\\\midrule
+Number of options & 442 & 442 & 442 & 442 & 405\\
+Frequency of touch & 0.484 & 0.106 & 0.014 & 0.002 & 0.306\\
+Black--Scholes price & 0.608 & 0.309 & 0.128 & 0.043 & 0.374\\
+\quad corrected for daily monitoring & 0.521 & 0.251 & 0.099 & 0.031 & 0.324\\
+Leverage bound & 0.731 & 0.355 & 0.158 & 0.088 & 0.432\\
+Robust bound (log contract) & 0.787 & 0.486 & 0.297 & 0.191 & 0.486\\\midrule
+\multicolumn{6}{l}{\emph{Robust hedge, price: robust bound}}\\
+Mean gain & 0.273 & 0.322 & 0.222 & 0.138 & 0.179\\
+Loss; worst & 5\%; $-0.021$ & 5\%; $-0.019$ & 7\%; $-0.004$ & 7\%; $-0.002$ & 5\%; $-0.013$\\
+\quad with one volatility point & 13\%; $-0.048$ & 17\%; $-0.065$ & 20\%; $-0.043$ & 24\%; $-0.030$ & 18\%; $-0.041$\\
+\multicolumn{6}{l}{\emph{Delta hedge, price: robust bound}}\\
+Mean gain & 0.316 & 0.392 & 0.283 & 0.190 & 0.200\\
+Loss; worst & 4\%; $-0.664$ & 2\%; $-0.493$ & 0\%; $0.010$ & 0\%; $0.087$ & 3\%; $-0.348$\\
+\multicolumn{6}{l}{\emph{Delta hedge, price: corrected Black--Scholes}}\\
+Mean gain & 0.050 & 0.158 & 0.085 & 0.030 & 0.038\\
+Loss; worst & 51\%; $-0.933$ & 31\%; $-0.730$ & 30\%; $-0.187$ & 31\%; $-0.072$ & 42\%; $-0.537$\\\bottomrule\end{tabular}\end{table}
+Table~\ref{tab:vix} shows a clear trade-off. The robust bound exceeds the corrected Black--Scholes price by 16 to 27 percentage points. For that price the robust hedge limits the worst loss to about two hundredths of the payoff with index trading costs, and to less than seven hundredths if the log contract is also bought one point too expensive. Delta hedging at the same price earns more on average and loses less often, but its worst losses are 35 to 66\% of the payoff for near barriers. For distant barriers ($k\ge1.5$) the bound is so far above the Black--Scholes price that delta hedging never loses in the sample, and the robust hedge has no advantage.
+
+The last column concerns the question of the introduction. In months that start below the previous high, the index regained it within 30 days in $31\%$ of cases. Table~\ref{tab:peak} groups them by $\bar v/d^2$. The frequency of recovery is close to the constant-volatility value corrected for daily monitoring, and below all the bounds. The comparison mixes two measures, since the VIX includes a variance risk premium: realised variance was on average $71\%$ of $\bar v$ in this sample. It is a check of orders of magnitude.
+\begin{table}[H]\centering\caption{Recovery of the previous high of the S\&P 500 within 30 days, by ratio of implied variance to squared depth.}\label{tab:peak}\small
+\begin{tabular}{lcccccc}\toprule $\bar v/d^2$ & $<0.05$ & $0.05$--$0.2$ & $0.2$--$0.71$ & $0.71$--$2$ & $2$--$8$ & $>8$\\\midrule
+Number of months & 72 & 61 & 58 & 46 & 64 & 104\\
+Frequency of recovery & 0.000 & 0.000 & 0.052 & 0.261 & 0.531 & 0.721\\
+Constant volatility & 0.000 & 0.004 & 0.105 & 0.357 & 0.600 & 0.870\\
+\quad corrected for daily monitoring & 0.000 & 0.002 & 0.081 & 0.294 & 0.514 & 0.769\\
+Leverage bound & 0.009 & 0.035 & 0.140 & 0.417 & 0.718 & 0.953\\
+Robust bound & 0.024 & 0.086 & 0.264 & 0.535 & 0.776 & 0.962\\\bottomrule\end{tabular}\end{table}
+
+\section{Conclusion}
+What the average variance implies about recovery from a drawdown depends on how volatility is linked to the price. Under independence constant volatility is extremal above an explicit threshold. Under leverage it is extremal, above a second threshold, if variance is counted until recovery; counted over the whole horizon, the sharp bound is higher. Without assumptions the bound is an exit probability, and for one-touch options it can be enforced with a log contract and one trade.
+
+Several questions remain open. Under leverage and under arbitrary dependence we treat a drift proportional to variance; for a calendar drift the clock and the price interact, and we have results only for independent volatility that is constant over the horizon. Models with several volatility factors or rough volatility are not covered by our sufficient conditions for (L). On the empirical side, a larger sample of quoted one-touch contracts, with implied volatilities matched in maturity, would allow a joint test of independence and of the variance measure, which requires quotes above the threshold to be below the constant-volatility value.
+
+\section*{Declarations}
+\noindent\textbf{Use of generative AI.} [To be completed truthfully by the author before submission. Draft:] The author used Claude (Anthropic; models Claude Sonnet 5.5 and Claude Opus 5.6) between [dates] to formulate and prove results, write the simulation and analysis code, search the literature and draft the text. The author has verified [state exactly what was verified and how] and takes full responsibility for the content.
+
+\noindent\textbf{Data and code.} Index and VIX data are from public sources (Yahoo Finance, DNSE). The Bitcoin quotes are from the public data sample of De Stefano (2026), released under the MIT licence. Code will be made available at [repository].
+
+\noindent\textbf{Disclosure statement.} [The author reports no conflict of interest.] \quad\textbf{Funding.} [None / details.]
+
+\appendix
+\section{Proof of Theorem~\ref{thm:C}}\label{app:C}
+Let $\mathcal R(y)=\Phi(-y)/\varphi(y)=\int_0^\infty e^{-yt-t^2/2}\dd t$ be the Mills ratio, $\alpha=a/d$, $x=d/\sqrt v$ and $y_\pm=(1\pm\alpha)x$. Then
+\begin{equation}\mathcal R'(y)=y\mathcal R(y)-1<0,\qquad0<\mathcal R''(y)=\mathcal R(y)+y\mathcal R'(y)\le\mathcal R(y)\ \ (y\ge0),\label{eq:R}\end{equation}
+and $\mathcal R''$ is decreasing. We also use, for $y>0$,
+\begin{equation}\frac1{y^2+3}\le1-y\mathcal R(y)\le\frac1{y^2+1}.\label{eq:mills}\end{equation}
+The upper bound is due to \citet{Gor}. For the lower bound let $r(y)=(y^2+2)/(y^3+3y)$; then $r'-yr+1=-6/\{y^2(y^2+3)^2\}<0$, so $\{(r-\mathcal R)e^{-y^2/2}\}'<0$, and since this function vanishes at infinity, $r>\mathcal R$.
+
+Since $e^{2ad/v}\varphi(y_+)=\varphi(y_-)$, we have $P_a=\varphi(y_-)\{\mathcal R(y_-)+\mathcal R(y_+)\}$ and
+\begin{equation}vP_a'(v)=\varphi(y_-)\{x-2\alpha x^2\mathcal R(y_+)\},\qquad P_a(v)-vP_a'(v)=\varphi(y_-)K_\alpha(x),\label{eq:dP}\end{equation}
+\begin{equation}K_\alpha(x)=\mathcal R(y_-)+(1+2\alpha x^2)\mathcal R(y_+)-x.\label{eq:K}\end{equation}
+
+\emph{Step 1: $P_a$ is increasing for $|\alpha|\le1$.} For $\alpha\le0$ this is clear from \eqref{eq:dP}. For $\alpha>0$, $\mathcal R(y_+)<1/y_+$ gives $2\alpha x\mathcal R(y_+)<2\alpha/(1+\alpha)\le1$.
+
+\emph{Step 2: $K_\alpha'<0$ for $|\alpha|\le1$.} We have
+\[K_\alpha'(x)=(1-\alpha)\mathcal R'(y_-)-1+H,\quad H=4\alpha x\mathcal R(y_+)+(1+\alpha)(1+2\alpha x^2)\mathcal R'(y_+),\]
+where the first term is non-positive. Write $y=y_+$ and $q=y\mathcal R(y)$. For $\alpha>0$ put $\beta=\alpha/(1+\alpha)\le\frac12$, so that $H=\beta\{4q-2y^2(1-q)\}-(1+\alpha)(1-q)$. By \eqref{eq:mills}, $1/(y^2+3)\le1-q$, and since $4q-2y^2(1-q)$ increases with $q$,
+\[H\le\beta\,\frac{2y^2+8}{y^2+3}-\frac{1+\alpha}{y^2+3}=2\beta+\frac{2\beta-1-\alpha}{y^2+3}<2\beta\le1.\]
+For $\alpha=0$, $H=\mathcal R'(x)<0$. For $-1<\alpha<0$, by \eqref{eq:mills},
+\[H\le-4|\alpha|x\mathcal R(y)+2|\alpha|(1+\alpha)x^2(1-q)\le-4|\alpha|x\mathcal R(y)+2|\alpha|x\,\frac{y}{y^2+1}\le-2|\alpha|x\mathcal R(y)<0,\]
+and for $\alpha=-1$, $H=-4x\mathcal R(0)<0$. In all cases $K_\alpha'<0$.
+
+\emph{Step 3: proof of (i) for $a\ge-d$.} $K_\alpha(0+)=2\mathcal R(0)>0$. If $0\le\alpha<1$, then $K_\alpha(x)\le o(1)-x(1-\alpha)/(1+\alpha)$ as $x\to\infty$ because $\mathcal R(y_+)<1/y_+$; if $-1\le\alpha<0$, then $K_\alpha(x)\le2\mathcal R(0)-x$. So $K_\alpha$ has a unique root $x_\alpha$, and $P_a-vP_a'$ is negative for $v<v^*:=d^2/x_\alpha^2$ and positive for $v>v^*$. The derivative of $\varphi(y_-)K_\alpha(x)$ in $x$ is $\varphi(y_-)\{K_\alpha'-(1-\alpha)^2xK_\alpha\}$, which is negative where $K_\alpha>0$. Hence $P_a-vP_a'$ increases with $v$ on $(v^*,\infty)$; its derivative is $-vP_a''$, so $P_a''<0$ there. Also $P_a(0+)=0$ as $a<d$. Lemma~\ref{lem:tan} applies, and the bound is approached as in Theorem~\ref{thm:V}(iii).
+
+\emph{Step 4: monotonicity of $\chi$.} For fixed $x$,
+\[\tfrac1x\,\partial_\alpha K_\alpha(x)=-\mathcal R'(y_-)+(1+2\alpha x^2)\mathcal R'(y_+)+2x\mathcal R(y_+).\]
+Let $0<\alpha<1$. By convexity $-\mathcal R'(y_-)>-\mathcal R'(y_+)$, so, with $x=y/(1+\alpha)$, the right side exceeds $\frac2{1+\alpha}\{q-\beta y^2(1-q)\}$. By \eqref{eq:mills} $y^2(1-q)\le y^2/(y^2+1)\le q$, so this is positive. For $\alpha=0$ the right side is $2x\mathcal R(x)$. Let $-1\le\alpha<0$. As $\mathcal R''$ is decreasing and $y_--y_+=2|\alpha|x$, \eqref{eq:R} gives $\mathcal R'(y_-)-\mathcal R'(y_+)\le2|\alpha|x\mathcal R(y_+)$, so the right side is at least $2(1-|\alpha|)x\mathcal R(y_+)+2|\alpha|x^2|\mathcal R'(y_+)|>0$. Thus $K_\alpha(x)$ increases with $\alpha$, $x_\alpha$ increases, and $\chi(\alpha)=1/x_\alpha^2$ decreases. For $\alpha=0$, $\varphi(x)K_0(x)=2(1-\Phi(x))-x\varphi(x)$, so $\chi(0)=c^*$.
+
+\emph{Step 5: proof of (ii).} By \eqref{eq:mills}, $K_1(x)\ge(1+2x^2)\frac{2x}{4x^2+1}-x=\frac{x}{4x^2+1}>0$. With Step 2, the argument of Step 3 shows $P_a''<0$ on $(0,\infty)$, and Jensen's inequality applies because $V_h>0$.
+
+\emph{Step 6: proof of (iii).} By \eqref{eq:P}, $P_a(v)\to1$ both as $v\to0$ and as $v\to\infty$. Let $V_h$ take the value $M$ with probability $p$ and $1/M$ otherwise, with mean $\bar v$. As $M\to\infty$, $\E P_a(V_h)\to1$. On the other hand $P_a(\bar v)<1$, since with positive probability $a\,s+\sqrt{\bar v}\,W_s<d$ for all $s\le1$.
+
+\emph{Step 7: $a<-d$.} Put $\beta=|\alpha|>1$, $b=\beta+1$, $c=\beta-1$, and let $u=x=d/\sqrt v$. With $\mathcal T(z)=\Phi(z)/\varphi(z)$, \eqref{eq:P} reads $P_a=\varphi(bu)\{\mathcal R(bu)+\mathcal T(cu)\}=:\mathcal H(u)$, and
+\[-\mathcal H'(u)=\varphi(bu)\{2+4\beta u\,\mathcal T(cu)\}.\]
+Hence $P_a$ increases with $v$. We show that the hazard rate $r=-\mathcal H'/\mathcal H$ is increasing in $u$. Writing $\mathcal R,\mathcal T$ for $\mathcal R(bu),\mathcal T(cu)$ and using $\mathcal T'(z)=1+z\mathcal T(z)$ and $c^2-b^2=-4\beta$, we find that $r'\mathcal H^2/\varphi(bu)^2$ equals
+\[4+16\beta u\mathcal T+4\beta\mathcal T^2+4\beta\mathcal R\mathcal T(1-4\beta u^2)-ku(\mathcal R+\mathcal T),\qquad k=2+8\beta-2\beta^2.\]
+As $u\mathcal R<1/b$, we have $16\beta^2u^2\mathcal R\mathcal T<16\beta^2u\mathcal T/b$, so the expression exceeds
+\[4\beta\mathcal T(\mathcal R+\mathcal T)+\Big\{4-ku\mathcal R\Big\}+u\mathcal T\Big\{\frac{16\beta}{\beta+1}-k\Big\}.\]
+If $k\le0$ this is positive. If $k>0$, then $ku\mathcal R<k/(\beta+1)<4$, because $4(\beta+1)-k=2(\beta-1)^2>0$, and $16\beta-k(\beta+1)=2(\beta-1)^3>0$. So $r'>0$. Now $P_a-vP_a'=\mathcal H+\frac u2\mathcal H'=\mathcal H\{1-\frac12ur(u)\}$, and $ur(u)$ increases from $0$ to $\infty$. Therefore $P_a-vP_a'$ changes sign once, at some $v^*$, and for $v>v^*$ it is the product of two positive factors that increase with $v$, so that $P_a''<0$. Lemma~\ref{lem:tan} applies.
+
+For the bound on $\chi$, $ur(u)$ is a weighted average, with weights proportional to $\mathcal T$ and $\mathcal R$, of $4\beta u^2$ and $2u/\mathcal R(bu)$. By \eqref{eq:mills}, $1/\mathcal R(y)\le y+1/y$, so the second term is at most $2bu^2+2/b$. Both are at most $2$ if $1/u^2\ge\max\{2\beta,\,b^2/\beta\}$, and $b^2/\beta=\beta+2+1/\beta$.\hfill$\square$
+
+\section{Proofs of Proposition~\ref{prop:L} and Theorem~\ref{thm:L}}\label{app:L}
+We write $F,f,\lambda,c$ for $F_m,f_m,\lambda_m,c_m$, and $V$ for $V_h$. Recall that $c'=1-F$.
+\begin{lemma}\label{lem:cpl}Let $t>0$ and $y<y'<d$. The laws of $(Y_s)_{s\le t}$ given $\{Y_t=y,\tau>t\}$ and given $\{Y_t=y',\tau>t\}$ can be coupled so that the first path $\preceq$ the second almost surely.\end{lemma}
+\begin{proof}Given $\{Y_t=y,\tau>t\}$, $\xi_s=d-Y_s$ is a three-dimensional Bessel bridge from $d$ to $\eta=d-y$, whatever the value of $m$. Its time reversal $\hat\xi_s=\xi_{t-s}$ is the bridge from $\eta$ to $d$, which solves
+\[\dd\hat\xi_s=q_{t-s}(\hat\xi_s)\dd s+\dd\beta_s,\qquad q_r(\xi)=\frac dr\coth\frac{\xi d}r-\frac\xi r,\]
+for $s<t$. Let $\hat\xi'$ be the bridge from $\eta'=d-y'<\eta$ to $d$ driven by the same Brownian motion $\beta$. As $q_r$ is strictly decreasing, $D=\hat\xi-\hat\xi'$ satisfies $\dot D_s=q_{t-s}(\hat\xi_s)-q_{t-s}(\hat\xi'_s)<0$ as long as $D>0$. By uniqueness $D$ does not reach zero before $t$. So $D$ is positive and decreasing on $[0,t)$ and vanishes at $t$. In the original direction of time the difference $\xi_s-\xi'_s=Y'_s-Y_s$ increases from $0$ to $y'-y$.\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:L}](a) By Lemma~\ref{lem:cpl}, with $U$ independent of the coupled paths, and with both paths continued after $t$ by the same increments, $V_h$ is not larger on the path that ends higher.
+
+(b) From $\dd V_u=\theta_u^2\ell(X_0+Y_{V_u})^2\dd u$ we get $\int_0^{V_h}\ell(X_0+Y_t)^{-2}\dd t=\int_0^h\theta_u^2\dd u$. The integrand on the left is non-decreasing in $Y$, so $V_h$ is non-increasing in $Y$ and (a) applies.
+
+(c) In the clock $V$, in which $\dd u=\hat\sigma_t^{-2}\dd t$, let $\hat Z=\rho B+\sqrt{1-\rho^2}B'$ with $B'$ a Brownian motion independent of $B$. A multiple $\hat g$ of $\hat\sigma$ or $\hat\sigma^2$ satisfies
+\begin{equation}\hat g_t=g_0+\int_0^t\beta(\hat g_s)\dd s+\hat Z_t,\label{eq:fac}\end{equation}
+with $\hat g=\hat\sigma/\alpha$ and $\beta=0$ for the SABR model; $\hat g=\hat\upsilon/\alpha$ and $\beta(\hat\upsilon/\alpha)=\kappa(\bar\upsilon-\hat\upsilon)/(\alpha\hat\upsilon)$ for the Heston model; and $\hat g=\hat\sigma/\alpha$ and $\beta(\hat\sigma/\alpha)=\{\kappa(\mu-\ln\hat\sigma)+\frac12\alpha^2\}/(\alpha\hat\sigma)$ for the exponential Ornstein--Uhlenbeck model. In the last case $\hat g$ stays in $(0,\infty)$, where $\beta$ is locally Lipschitz. In the Heston case $\beta$ is decreasing, and \eqref{eq:fac} is, up to a constant drift, the equation of a Bessel process of dimension $1+2\kappa\bar\upsilon/\alpha^2>1$, which holds with $\int_0^t\hat\upsilon_s^{-1}\dd s<\infty$ also if zero is reached. In the SABR case we consider $\hat g$ until it reaches zero, which happens after $V_h$ because $\int\hat\sigma_t^{-2}\dd t$ diverges there.
+
+Fix $B'$ and $g_0$, and let $Y\preceq Y'$. As $B_t=Y_t-mt$ and $\rho\le0$, the difference of the two drivers, $\rho(Y'-Y)$, is non-increasing. Let $D=\hat g'-\hat g$, suppose $D_s>0$ for some $s$, and let $r$ be the last zero of $D$ before $s$. Then
+\[D_s\le\int_r^s\{\beta(\hat g'_q)-\beta(\hat g_q)\}\dd q.\]
+If $\beta$ is non-increasing, the right side is at most zero; if $\beta$ is locally Lipschitz, Gronwall's lemma gives $D_s\le0$. Both contradict $D_s>0$. So $\hat\sigma'\le\hat\sigma$, and since $\int_0^{V_h}\hat\sigma_t^{-2}\dd t=h$, $V_h$ is not larger for $Y'$ than for $Y$. This is the assumption in (a). The same comparison with $Y=Y'$ gives pathwise uniqueness in \eqref{eq:fac}, so $\hat g$ is adapted to $(Y,B',g_0)$ and $\{V_h\le t\}$ is measurable as required in Section~\ref{sec:L}. As \eqref{eq:fac} holds for almost all paths, the monotonicity in \eqref{eq:L} is obtained for almost every $y$, which suffices because the conditional probability has a monotone version. The argument applies to every model in which volatility is an increasing function of a factor that satisfies \eqref{eq:fac} in the clock $V$ with one of the two properties of $\beta$.\end{proof}
+\begin{lemma}\label{lem:haz}$\lambda$ is strictly increasing on $(0,t_0)$ and strictly decreasing on $(t_0,\infty)$ for some $t_0>0$. If $md<2$, $F-\lambda c$ has a unique zero $w^*$ on $(0,\infty)$, $w^*>t_0$, and $F>\lambda c$ on $(w^*,\infty)$.\end{lemma}
+\begin{proof}Let $r=1/\lambda$ and $\eta=-f'/f=\frac3{2t}+\frac{m^2}2-\frac{d^2}{2t^2}$. Then $r'=r\eta-1$, and at a zero of $r'$, $r''=r\eta'$. Since $\eta'>0$ for $t<\frac23d^2$ and $\eta'<0$ for $t>\frac23d^2$, critical points of $r$ are strict minima before $\frac23d^2$ and strict maxima after it (at $\frac23d^2$ itself, $r'=r''=0$ and $r'''=r\eta''<0$, so $r'$ does not change sign from negative to positive there). As $r(0+)=\infty$, $r$ decreases at first. If it had no critical point, $\lambda$ would increase on $(0,\infty)$; if it had more than one, the second would be a maximum, after which $r$ would decrease for ever. Both are impossible. For $m\le0$, $\lambda(t)\to0$ as $t\to\infty$. For $m>0$, $\lambda(t)\to m^2/2$, so a finally decreasing $r$ would satisfy $r>2/m^2$, whereas $r'\le0$ means $r\le1/\eta<2/m^2$ for $t>\frac13d^2$. So $r$ has exactly one critical point $t_0$, a minimum.
+
+Next, $(F-\lambda c)'=f-\lambda(1-F)-\lambda'c=-\lambda'c$. So $F-\lambda c$ starts at zero, decreases on $(0,t_0)$ and increases on $(t_0,\infty)$. Its limit at infinity is $1$ if $m=0$, because $\lambda\sim1/(2t)$ and $c=O(\sqrt t)$; it is $e^{2md}$ if $m<0$, because $\lambda$ decays exponentially and $c=O(t)$; and it is $1-\frac{m^2}2\cdot\frac dm=1-\frac{md}2$ if $m>0$. It is positive if $md<2$.\end{proof}
+\begin{lemma}\label{lem:fkg}Let (L) hold, and let $n(t)=\P(V\le t\mid\tau>t)$. For $0\le t<t'$,
+\begin{align}\P(V\le t<\tau\le t')&\ge n(t)\{F(t')-F(t)\},\label{eq:a}\\\P(V>t,\ t<\tau\le t')&\le\{1-n(t)\}\{F(t')-F(t)\}.\label{eq:b}\end{align}\end{lemma}
+\begin{proof}The two statements are equivalent, and for $t=0$ there is equality because $\{V=0\}$ is independent of $B$. Let $t>0$. By the Markov property of $Y$ and the independence of $U$, given $Y_t$ and $\tau>t$ the events $\{V\le t\}$ and $\{\tau\le t'\}$ are independent. Their conditional probabilities are non-decreasing functions of $Y_t$, the first by (L) and the second because it is the probability that $Y$ covers the distance $d-Y_t$ within $t'-t$. Two non-decreasing functions of one random variable have non-negative covariance, so $\P(V\le t,\tau\le t'\mid\tau>t)\ge n(t)\,\P(\tau\le t'\mid\tau>t)$. Multiplying by $\P(\tau>t)$ gives \eqref{eq:a}.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:L}]Let first $md<2$. Fix $w\ge w^*$ and let $\ell=\lambda(w)$. We show that
+\begin{equation}\P(\tau\le V)-F(w)\le\ell\,\{\E[\tau\wedge V]-c(w)\}.\label{eq:lag}\end{equation}
+Let $N(t)=\P(V\le t<\tau)=n(t)\{1-F(t)\}$ and $D(t)=\P(V<\tau\le t)$. Then
+\begin{align*}\P(\tau\le V)-F(w)&=\P(w<\tau\le V)-D(w),\\\E[\tau\wedge V]-c(w)&=\int_w^\infty\P(V>t,\tau>t)\dd t-\int_0^wN(t)\dd t.\end{align*}
+\emph{Beyond $w$.} By \eqref{eq:b}, summed over a partition of $(w,\infty)$ that is refined, and since $\lambda\le\ell$ on $(w,\infty)$,
+\[\P(w<\tau\le V)\le\int_w^\infty\{1-n(t)\}f(t)\dd t=\int_w^\infty\P(V>t,\tau>t)\lambda(t)\dd t\le\ell\int_w^\infty\P(V>t,\tau>t)\dd t.\]
+\emph{Before $w$.} It remains to show that $D(w)\ge\ell\int_0^wN\dd t$. We have $N=Q-D$, where $Q(t)=\P(V\le t,V<\tau)$ is non-decreasing. So $N$ and $n$ have bounded variation on $[0,w]$, and $\dd N=(1-F)\dd n-nf\dd t$ gives
+\[\dd D=\dd Q-(1-F)\dd n+nf\dd t\ge nf\dd t-(1-F)\dd n.\]
+By \eqref{eq:a} also $\dd D\ge nf\dd t$. Hence, with $\dd n=\dd n^+-\dd n^-$ the Jordan decomposition, $\dd D\ge nf\dd t+(1-F)\dd n^-$. Let
+\[\gamma(t)=\ell\{c(w)-c(t)\}-\{F(w)-F(t)\},\qquad\gamma'=(1-F)(\lambda-\ell),\qquad\gamma(w)=0.\]
+Since $\lambda(w)=\ell$ and $w>t_0$, $\lambda-\ell$ is negative and then positive on $(0,w)$, so $\gamma$ decreases and then increases to zero; as $\gamma(0)=\ell c(w)-F(w)\le0$ by Lemma~\ref{lem:haz}, $\gamma\le0$ on $[0,w]$. Integrating by parts,
+\begin{align*}D(w)-\ell\int_0^wN\dd t&\ge\int_0^wn\gamma'\dd t+\int_{(0,w]}(1-F)\dd n^-\\&=-n(0)\gamma(0)-\int_{(0,w]}\gamma\dd n^++\int_{(0,w]}(\gamma+1-F)\dd n^-.\end{align*}
+The first two terms are non-negative because $\gamma\le0$, and the third because $\gamma+1-F=\ell\{c(w)-c\}+1-F(w)\ge0$. This proves \eqref{eq:lag}.
+
+\emph{Conclusion.} Let $x=\E[\tau\wedge V]=\E V_{R\wedge h}$. If $c(w^*)\le x<c(\infty)$, take $w=c^{-1}(x)$ in \eqref{eq:lag}. If $x<c(w^*)$, take $w=w^*$, for which $F(w^*)=\ell c(w^*)$, and obtain $\P(R\le h)\le\ell x$. If $x\ge c(\infty)$ there is nothing to prove. The second inequality in \eqref{eq:Lb} holds because $\widetilde F$ is non-decreasing and $V_{R\wedge h}\le V_h$.
+
+\emph{Sharpness.} For $x\ge c(w^*)$ constant volatility attains the first bound, and Proposition~\ref{prop:ce} shows that the second is approached. For $x<c(w^*)$ multiply the volatility of these examples with $w=w^*$ by an independent factor that equals one with probability $x/c(w^*)$ and is close to zero otherwise; the product satisfies (L) by Proposition~\ref{prop:L}(b).
+
+\emph{The case $md\ge2$.} Now $\tau<\infty$ almost surely, $c(\infty)=\E\tau=d/m$, and $\lambda$ increases from $0$ and then decreases to $m^2/2$. Let $\ell=m/d\le m^2/2$. Then $\lambda-\ell$ changes sign once, from negative to positive, and
+\[\gamma(t)=\ell\{c(\infty)-c(t)\}-\{1-F(t)\}\]
+satisfies $\gamma(0)=\gamma(\infty)=0$ and $\gamma'=(1-F)(\lambda-\ell)$, so $\gamma\le0$, while $\gamma+1-F\ge0$. The argument before $w$, with $w=\infty$, gives $\P(V<\tau)\ge\ell\int_0^\infty N\dd t=\ell\{d/m-\E[\tau\wedge V]\}=1-\ell\,\E[\tau\wedge V]$, that is, $\P(\tau\le V)\le mx/d$. The bound is approached by a constant volatility that is very large with probability $mx/d$ and close to zero otherwise, combined with a volatility close to zero after recovery.\end{proof}
+
+\section{Forecasts of recovery in 34 equity markets}\label{app:M}
+We apply Theorem~\ref{thm:C} to forecasts of recovery for the main equity indices of 23 developed and 11 emerging markets, in local currency, through 21 December 2026.\footnote{Daily closing values from Yahoo Finance and, for Vietnam, DNSE. Emerging markets: Brazil (from 1995), China, Greece, India, Indonesia, Korea, Malaysia, Mexico, South Africa, Taiwan, Vietnam. Turkey is excluded because of very high inflation.} A drawdown starts at the first month-end at which an index is at least $15\%$ below its highest close of the preceding 24 months, and ends when that high is regained. Forecasts are made at every month-end in a drawdown from 2000 on, for horizons of 12, 24, 36 and 60 months, which gives 25,440 forecasts from 123 drawdowns.
+
+Parameters are re-estimated each year from past returns only: a drift for each market by partial pooling of mean log returns, and the expected variance from a regression of log volatility over the next 36 months on past volatility. The constant-volatility forecast is $P_a(h\E\sigma^2)$. The random-volatility forecast averages $P_a$ over a log-normal $\sigma$ with the same $\E\sigma^2$ and a dispersion of $0.27$--$0.34$, estimated from the residuals of the volatility regression at a 24-month horizon net of sampling noise. All estimated drifts are positive. Both forecasts use the continuity correction, which adds $2\%$ to the depth in the median case and $10\%$ at the 95th percentile.
+\begin{table}[H]\centering\caption{Out-of-sample forecasts, 2000--2026. Gain: percentage reduction in Brier score relative to constant volatility, with a 95\% interval from resampling 84-month calendar blocks. Shift: the same for constant-volatility forecasts lowered by a uniform amount equal to the average effect of random volatility in the region.}\label{tab:test}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccccc}\toprule & & \multicolumn{3}{c}{Mean probability} & \multicolumn{2}{c}{Brier score} & \multicolumn{2}{c}{Gain (\%)}\\\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Region & $n$ & Outcome & Const. & Random & Const. & Random & Random & Shift\\\midrule
+$\nu h<d$, $\bar v\ge c^*d^2$ & 8,123 & 0.443 & 0.564 & 0.532 & 0.2431 & 0.2361 & 2.9 [0.2, 5.4] & 2.7\\
+$\nu h\ge d$, $\bar v\ge c^*d^2$ & 5,540 & 0.725 & 0.846 & 0.844 & 0.2049 & 0.2052 & $-0.1$ [$-0.7$, 0.5] & 0.2\\
+$\bar v<c^*d^2$ & 11,777 & 0.083 & 0.136 & 0.125 & 0.0745 & 0.0719 & 3.5 [0.3, 8.7] & 1.5\\\bottomrule\end{tabular}\end{table}
+In the first region of Table~\ref{tab:test} Theorem~\ref{thm:C} requires random volatility to lower every forecast. The average reduction is $3.1$ percentage points. At dispersions estimated from equity indices, the effect of random volatility on recovery probabilities is therefore of the order of three points when $\nu h<d$, and close to zero when the drift dominates.
+
+The outcomes do not provide a test of the theory. Constant-volatility forecasts are too high by about 12 points in the first region, so any reduction improves the Brier score, and a uniform shift does nearly as well as the model-based correction. The difference in gain is $0.2$ percentage points with an interval of $[-0.2,0.4]$, and the two gains are close at each horizon (4.3 and 3.9\% at 12 months, 3.3 and 3.3\% at 24, 2.1 and 2.1\% at 36, 1.6 and 1.5\% at 60). The intervals rest on five calendar blocks and are descriptive. Random volatility accounts for about a quarter of the excess; the remainder must have other sources, such as error in the drift.
+
+\paragraph{An example.}
+On 21 December 2026 the Vietnamese index stood $16.0\%$ below its peak of May 2026 ($d=0.175$). With $\nu=0.5\%$ and $\sqrt{\E\sigma^2}=5.4\%$ a month, constant volatility gives recovery probabilities of 0.44, 0.64, 0.74 and 0.84 at 12, 24, 36 and 60 months. With log-normal volatility of dispersion $0.34$ and the same expected variance they are 0.39, 0.61, 0.73 and 0.85. The corresponding values of $\nu h/d$ are $0.34$, $0.69$, $1.03$ and $1.72$. Random volatility lowers the probability by about five points at one year, and the effect has vanished by five years, when the drift alone would have closed the gap. Uncertainty about the drift is much larger than either effect: replacing $\nu$ by zero gives 0.33, 0.49, 0.57 and 0.66. These figures illustrate the theorems and are not a forecast on which to base investment decisions.
+
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem[Broadie et al.(1997)]{BGK} Broadie, M., Glasserman, P. and Kou, S. (1997). A continuity correction for discrete barrier options. \emph{Mathematical Finance} 7(4), 325--349. doi:10.1111/1467-9965.00035.
+\bibitem[Brown et al.(2001)]{BHR} Brown, H., Hobson, D. and Rogers, L.C.G. (2001). Robust hedging of barrier options. \emph{Mathematical Finance} 11(3), 285--314. doi:10.1111/1467-9965.00116.
+\bibitem[Carr and Lee(2009)]{PCS} Carr, P. and Lee, R. (2009). Put--call symmetry: extensions and applications. \emph{Mathematical Finance} 19(4), 523--560. doi:10.1111/j.1467-9965.2009.00379.x.
+\bibitem[Carr and Lee(2010)]{CL} Carr, P. and Lee, R. (2010). Hedging variance options on continuous semimartingales. \emph{Finance and Stochastics} 14(2), 179--207. doi:10.1007/s00780-009-0110-3.
+\bibitem[Carr et al.(2021)]{CLL} Carr, P., Lee, R. and Lorig, M. (2021). Semi-robust replication of barrier-style claims on price and volatility. \emph{Applied Mathematical Finance} 28(6), 534--559. doi:10.1080/1350486X.2022.2110130.
+\bibitem[Corwin and Hammond(2014)]{CH} Corwin, I. and Hammond, A. (2014). Brownian Gibbs property for Airy line ensembles. \emph{Inventiones Mathematicae} 195(2), 441--508. doi:10.1007/s00222-013-0462-3.
+\bibitem[Cox and Ob\l\'oj(2011a)]{CO1} Cox, A.M.G. and Ob\l\'oj, J. (2011a). Robust hedging of double touch barrier options. \emph{SIAM Journal on Financial Mathematics} 2(1), 141--182. doi:10.1137/090777487.
+\bibitem[Cox and Ob\l\'oj(2011b)]{CO2} Cox, A.M.G. and Ob\l\'oj, J. (2011b). Robust pricing and hedging of double no-touch options. \emph{Finance and Stochastics} 15(3), 573--605. doi:10.1007/s00780-011-0154-z.
+\bibitem[De Stefano(2026)]{DeS} De Stefano, G. (2026). Cross-market mispricing in Bitcoin prediction markets: evidence from Polymarket, Kalshi, and Deribit. MSc thesis, Luiss Guido Carli University. Data sample: github.com/giannandreadestefano/btc-prediction-market-efficiency.
+\bibitem[Dubins and Savage(1965)]{DSa} Dubins, L.E. and Savage, L.J. (1965). A Tchebycheff-like inequality for stochastic processes. \emph{Proceedings of the National Academy of Sciences} 53(2), 274--275. doi:10.1073/pnas.53.2.274.
+\bibitem[Dubins and Schwarz(1988)]{DS} Dubins, L.E. and Schwarz, G. (1988). A sharp inequality for sub-martingales and stopping-times. \emph{Ast\'erisque} 157--158, 129--145.
+\bibitem[Escobar et al.(2014)]{EHS} Escobar, M., Hieber, P. and Scherer, M. (2014). Efficiently pricing double barrier derivatives in stochastic volatility models. \emph{Review of Derivatives Research} 17(2), 191--216. doi:10.1007/s11147-013-9094-4.
+\bibitem[Flint et al.(2026)]{Flint} Flint, E., Chikurunhe, F. and van Schaik, L. (2026). Understanding drawdowns: evidence, models and decision rules. SSRN working paper. doi:10.2139/ssrn.7685787.
+\bibitem[Folks and Chhikara(1978)]{FC} Folks, J.L. and Chhikara, R.S. (1978). The inverse Gaussian distribution and its statistical application---a review. \emph{Journal of the Royal Statistical Society, Series B} 40(3), 263--275. doi:10.1111/j.2517-6161.1978.tb01039.x.
+\bibitem[Gilat and Sudderth(1976)]{GS} Gilat, D. and Sudderth, W.D. (1976). Generalized Kolmogorov inequalities for martingales. \emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete} 36(1), 67--73. doi:10.1007/BF00533209.
+\bibitem[Gordon(1941)]{Gor} Gordon, R.D. (1941). Values of Mills' ratio of area to bounding ordinate and of the normal probability integral for large values of the argument. \emph{Annals of Mathematical Statistics} 12(3), 364--366. doi:10.1214/aoms/1177731721.
+\bibitem[Graversen and Peskir(1998)]{GP} Graversen, S.E. and Peskir, G. (1998). Optimal stopping and maximal inequalities for geometric Brownian motion. \emph{Journal of Applied Probability} 35(4), 856--872. doi:10.1239/jap/1032438381.
+\bibitem[Guillaume(2026a)]{Gui} Guillaume, T. (2026a). Boundary non-crossing probabilities as functionals of the deterministic variance clock. \emph{Axioms} 15(5), 321. doi:10.3390/axioms15050321.
+\bibitem[Guillaume(2026b)]{Gui2} Guillaume, T. (2026b). Extrema, barrier options, and semi-analytic leverage corrections in stochastic-clock volatility models. arXiv:2605.06677.
+\bibitem[Hagan et al.(2002)]{SABR} Hagan, P.S., Kumar, D., Lesniewski, A.S. and Woodward, D.E. (2002). Managing smile risk. \emph{Wilmott Magazine}, September, 84--108.
+\bibitem[Henderson and Hobson(2001)]{HH} Henderson, V. and Hobson, D. (2001). Passport options with stochastic volatility. \emph{Applied Mathematical Finance} 8(2), 97--118. doi:10.1080/13504860110068863.
+\bibitem[Henry-Labord\`ere et al.(2016)]{HL} Henry-Labord\`ere, P., Ob\l\'oj, J., Spoida, P. and Touzi, N. (2016). The maximum maximum of a martingale with given $\mathbf{n}$ marginals. \emph{Annals of Applied Probability} 26(1), 1--44. doi:10.1214/14-AAP1084.
+\bibitem[Heston(1993)]{Hes} Heston, S.L. (1993). A closed-form solution for options with stochastic volatility with applications to bond and currency options. \emph{Review of Financial Studies} 6(2), 327--343. doi:10.1093/rfs/6.2.327.
+\bibitem[Hieber and Scherer(2012)]{HS} Hieber, P. and Scherer, M. (2012). A note on first-passage times of continuously time-changed Brownian motion. \emph{Statistics \& Probability Letters} 82(1), 165--172. doi:10.1016/j.spl.2011.09.018.
+\bibitem[Hobson(2011)]{Hob} Hobson, D. (2011). The Skorokhod embedding problem and model-independent bounds for option prices. In \emph{Paris--Princeton Lectures on Mathematical Finance 2010}, Lecture Notes in Mathematics 2003, 267--318. Springer. doi:10.1007/978-3-642-14660-2\_4.
+\bibitem[Hobson and Klimmek(2012)]{HK} Hobson, D. and Klimmek, M. (2012). Model-independent hedging strategies for variance swaps. \emph{Finance and Stochastics} 16(4), 611--649. doi:10.1007/s00780-012-0190-3.
+\bibitem[Hull and White(1987)]{HW} Hull, J. and White, A. (1987). The pricing of options on assets with stochastic volatilities. \emph{Journal of Finance} 42(2), 281--300. doi:10.1111/j.1540-6261.1987.tb02568.x.
+\bibitem[Kemperman(1968)]{Kem} Kemperman, J.H.B. (1968). The general moment problem, a geometric approach. \emph{Annals of Mathematical Statistics} 39(1), 93--122. doi:10.1214/aoms/1177698508.
+\bibitem[Landriault et al.(2015)]{LLZ15} Landriault, D., Li, B. and Zhang, H. (2015). On the frequency of drawdowns for Brownian motion processes. \emph{Journal of Applied Probability} 52(1), 191--208. doi:10.1239/jap/1429282615.
+\bibitem[Landriault et al.(2017)]{LLZ17} Landriault, D., Li, B. and Zhang, H. (2017). On magnitude, asymptotics and duration of drawdowns for L\'evy models. \emph{Bernoulli} 23(1), 432--458. doi:10.3150/15-BEJ748.
+\bibitem[Magdon-Ismail et al.(2004)]{MI} Magdon-Ismail, M., Atiya, A.F., Pratap, A. and Abu-Mostafa, Y.S. (2004). On the maximum drawdown of a Brownian motion. \emph{Journal of Applied Probability} 41(1), 147--161. doi:10.1239/jap/1077134674.
+\bibitem[Mahmoud(2017)]{Mah} Mahmoud, O. (2017). The temporal dimension of risk. \emph{Journal of Risk} 19(3), 57--83.
+\bibitem[Marshall(1960)]{Mar} Marshall, A.W. (1960). A one-sided analog of Kolmogorov's inequality. \emph{Annals of Mathematical Statistics} 31(2), 483--487. doi:10.1214/aoms/1177705912.
+\bibitem[Masoliver and Perell\'o(2009)]{MP} Masoliver, J. and Perell\'o, J. (2009). First-passage and risk evaluation under stochastic volatility. \emph{Physical Review E} 80(1), 016108. doi:10.1103/PhysRevE.80.016108.
+\bibitem[Merton(1980)]{Mer} Merton, R.C. (1980). On estimating the expected return on the market: an exploratory investigation. \emph{Journal of Financial Economics} 8(4), 323--361. doi:10.1016/0304-405X(80)90007-0.
+\bibitem[Pestien and Sudderth(1985)]{PS} Pestien, V.C. and Sudderth, W.D. (1985). Continuous-time red and black: how to control a diffusion to a goal. \emph{Mathematics of Operations Research} 10(4), 599--611. doi:10.1287/moor.10.4.599.
+\bibitem[Rej et al.(2018)]{RSB} Rej, A., Seager, P. and Bouchaud, J.-P. (2018). You are in a drawdown. When should you start worrying? \emph{Wilmott} 2018(93), 56--59. doi:10.1002/wilm.10646.
+\bibitem[Sion(1958)]{Sion} Sion, M. (1958). On general minimax theorems. \emph{Pacific Journal of Mathematics} 8(1), 171--176. doi:10.2140/pjm.1958.8.171.
+\bibitem[Sudderth and Weerasinghe(1989)]{SW} Sudderth, W.D. and Weerasinghe, A. (1989). Controlling a process to a goal in finite time. \emph{Mathematics of Operations Research} 14(3), 400--409. doi:10.1287/moor.14.3.400.
+\bibitem[Zhang and Hadjiliadis(2012)]{ZH} Zhang, H. and Hadjiliadis, O. (2012). Drawdowns and the speed of market crash. \emph{Methodology and Computing in Applied Probability} 14(3), 739--752. doi:10.1007/s11009-011-9262-7.
+\bibitem[Zhang(2026)]{Zha} Zhang, W. (2026). Model-free barrier hedges under daily execution and finite strikes. arXiv:2612.31083.
+\end{thebibliography}
+\end{document}
