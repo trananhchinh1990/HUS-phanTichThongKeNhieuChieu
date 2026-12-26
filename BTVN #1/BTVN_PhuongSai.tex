@@ -1,0 +1,204 @@
+% Biên dịch bằng XeLaTeX
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,geometry,array,parskip}
+\geometry{margin=2.3cm}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\buoc}[1]{\par\textbf{Bước #1.}\ }
+\begin{document}
+
+\begin{center}
+{\large\bfseries BÀI TẬP VỀ NHÀ}\\[2pt]
+Môn: Phân tích thống kê nhiều chiều\\[6pt]
+Học viên: Trần Anh Chính\\
+\emph{Soạn thảo bài tập với sự hỗ trợ của Claude AI}
+\end{center}
+
+\textbf{Quy ước.} Tài liệu [4] là: R.~A.~Johnson, D.~W.~Wichern, \emph{Applied Multivariate Statistical Analysis}, 6th ed., viết tắt là J\&W. Tài liệu [3] là: T.~W.~Anderson, \emph{An Introduction to Multivariate Statistical Analysis}. ``PDF'' là số trang trong file, ``tr.'' là số trang in trên sách.
+
+\section*{Câu 1}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
+Trình bày các tìm hiểu của bạn về phương sai của véc-tơ ngẫu nhiên.
+\end{minipage}}
+
+\medskip{\centering\textbf{Bài làm.}\par}
+
+\textbf{Định nghĩa} (J\&W, PDF 46, tr.~69). Cho véc tơ ngẫu nhiên $X'=[X_1,\dots,X_p]$ có $\mu=\E(X)$. Ma trận phương sai, hiệp phương sai của $X$ là
+\[\Sigma=\E(X-\mu)(X-\mu)'.\]
+\textbf{Dạng ma trận} (công thức (2-31), PDF 47, tr.~70):
+\[\Sigma=\Cov(X)=\begin{bmatrix}\sigma_{11}&\sigma_{12}&\cdots&\sigma_{1p}\\ \sigma_{21}&\sigma_{22}&\cdots&\sigma_{2p}\\ \vdots&\vdots&\ddots&\vdots\\ \sigma_{p1}&\sigma_{p2}&\cdots&\sigma_{pp}\end{bmatrix},\qquad \sigma_{ik}=\E(X_i-\mu_i)(X_k-\mu_k).\]
+Từ đó ta nhận thấy:
+\begin{itemize}
+\item Phần tử trên đường chéo $\sigma_{ii}$ là phương sai của $X_i$.
+\item Phần tử ngoài đường chéo $\sigma_{ik}$ là hiệp phương sai của $X_i$ và $X_k$.
+\item $\sigma_{ik}=\sigma_{ki}$ nên $\Sigma$ là ma trận đối xứng.
+\end{itemize}
+
+\section*{Câu 2}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
+Cho phân phối của véc-tơ $X$ 2 chiều $X=(X_1\ X_2)$ như trong hình vẽ đính kèm (baitap1.jpg). Hãy tính:\\
+a) $\mathrm{var}(X_1\mid X_2)$\\
+b) $\mathrm{var}(X_2\mid X_1)$\\
+c) $\mathrm{var}(X)$
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|cc|c|}
+\hline
+$X_1\backslash X_2$ & 0 & 1 & $p_1(x_1)$\\ \hline
+$-1$ & 0,24 & 0,06 & 0,3\\
+0 & 0,16 & 0,14 & 0,3\\
+1 & 0,40 & 0,00 & 0,4\\ \hline
+$p_2(x_2)$ & 0,8 & 0,2 & 1\\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}}
+
+\medskip{\centering\textbf{Bài làm.}\par}
+
+\subsection*{a) Tính $\Var(X_1\mid X_2)$}
+Ta cố định giá trị của $X_2$, lấy từng cột chia cho tổng cột, rồi dùng công thức
+\[\Var(X_1\mid X_2=b)=\E(X_1^2\mid X_2=b)-\big[\E(X_1\mid X_2=b)\big]^2.\]
+
+\textbf{Trường hợp $X_2=0$.}
+\buoc{1} Xác suất có điều kiện:
+\begin{align*}
+P(X_1=-1\mid X_2=0)&=\frac{0{,}24}{0{,}8}=0{,}3, \\
+P(X_1=0\mid X_2=0)&=\frac{0{,}16}{0{,}8}=0{,}2, \\
+P(X_1=1\mid X_2=0)&=\frac{0{,}40}{0{,}8}=0{,}5.
+\end{align*}
+Tổng $0{,}3+0{,}2+0{,}5=1$.
+\buoc{2} $\E(X_1\mid X_2=0)=(-1)(0{,}3)+0(0{,}2)+1(0{,}5)=0{,}2$.
+\buoc{3} $\E(X_1^2\mid X_2=0)=(-1)^2(0{,}3)+0^2(0{,}2)+1^2(0{,}5)=0{,}8$.
+\buoc{4} $\Var(X_1\mid X_2=0)=0{,}8-(0{,}2)^2=\mathbf{0{,}76}$.
+
+\textbf{Trường hợp $X_2=1$.}
+\buoc{1} Xác suất có điều kiện:
+\begin{align*}
+P(X_1=-1\mid X_2=1)&=\frac{0{,}06}{0{,}2}=0{,}3, \\
+P(X_1=0\mid X_2=1)&=\frac{0{,}14}{0{,}2}=0{,}7, \\
+P(X_1=1\mid X_2=1)&=\frac{0}{0{,}2}=0.
+\end{align*}
+\buoc{2} $\E(X_1\mid X_2=1)=(-1)(0{,}3)+0(0{,}7)+1(0)=-0{,}3$.
+\buoc{3} $\E(X_1^2\mid X_2=1)=1(0{,}3)+0(0{,}7)+1(0)=0{,}3$.
+\buoc{4} $\Var(X_1\mid X_2=1)=0{,}3-(-0{,}3)^2=\mathbf{0{,}21}$.
+
+\textbf{Kết luận:}
+\[\Var(X_1\mid X_2)=\begin{cases}0{,}76&\text{khi }X_2=0\ (\text{xác suất }0{,}8),\\0{,}21&\text{khi }X_2=1\ (\text{xác suất }0{,}2).\end{cases}\]
+
+\subsection*{b) Tính $\Var(X_2\mid X_1)$}
+Ta cố định giá trị của $X_1$, lấy từng hàng chia cho tổng hàng. Đặt $p=P(X_2=1\mid X_1=a)$. Vì $X_2$ chỉ nhận 0 hoặc 1 nên $X_2^2=X_2$, do đó
+\[\E(X_2\mid X_1=a)=\E(X_2^2\mid X_1=a)=p,\qquad \Var(X_2\mid X_1=a)=p-p^2.\]
+
+\textbf{Trường hợp $X_1=-1$.}
+\[P(X_2=0\mid X_1=-1)=\frac{0{,}24}{0{,}3}=\frac45,\qquad p=\frac{0{,}06}{0{,}3}=\frac15,\]
+\[\Var(X_2\mid X_1=-1)=\frac15-\frac1{25}=\frac4{25}=\mathbf{0{,}16}.\]
+
+\textbf{Trường hợp $X_1=0$.}
+\[P(X_2=0\mid X_1=0)=\frac{0{,}16}{0{,}3}=\frac8{15},\qquad p=\frac{0{,}14}{0{,}3}=\frac7{15},\]
+\[\Var(X_2\mid X_1=0)=\frac7{15}-\frac{49}{225}=\frac{105-49}{225}=\mathbf{\frac{56}{225}}\approx 0{,}249.\]
+
+\textbf{Trường hợp $X_1=1$.}
+\[P(X_2=0\mid X_1=1)=\frac{0{,}40}{0{,}4}=1,\qquad p=\frac{0}{0{,}4}=0,\qquad \Var(X_2\mid X_1=1)=\mathbf{0}.\]
+
+\textbf{Kết luận:}
+\[\Var(X_2\mid X_1)=\begin{cases}0{,}16&\text{khi }X_1=-1\ (\text{xác suất }0{,}3),\\56/225&\text{khi }X_1=0\ (\text{xác suất }0{,}3),\\0&\text{khi }X_1=1\ (\text{xác suất }0{,}4).\end{cases}\]
+
+\subsection*{c) Tính $\Var(X)$}
+\buoc{1} Kỳ vọng:
+\[\mu_1=(-1)(0{,}3)+0(0{,}3)+1(0{,}4)=0{,}1,\qquad \mu_2=0(0{,}8)+1(0{,}2)=0{,}2.\]
+\buoc{2} Phương sai của $X_1$:
+\[\E(X_1^2)=1(0{,}3)+0(0{,}3)+1(0{,}4)=0{,}7,\qquad \sigma_{11}=0{,}7-(0{,}1)^2=0{,}69.\]
+\buoc{3} Phương sai của $X_2$:
+\[\E(X_2^2)=0(0{,}8)+1(0{,}2)=0{,}2,\qquad \sigma_{22}=0{,}2-(0{,}2)^2=0{,}16.\]
+\buoc{4} Hiệp phương sai. Theo định nghĩa (tổng lấy trên mọi ô của bảng xác suất đồng thời):
+\[\sigma_{12}=\E\big[(X_1-\mu_1)(X_2-\mu_2)\big]=\sum_{x_1}\sum_{x_2}(x_1-\mu_1)(x_2-\mu_2)\,p(x_1,x_2),\]
+với $\mu_1=0{,}1$ và $\mu_2=0{,}2$. Ta có bảng tính cho từng ô:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$(x_1,x_2)$ & $x_1-\mu_1$ & $x_2-\mu_2$ & $p(x_1,x_2)$ & Tích ba số\\ \hline
+$(-1,0)$ & $-1{,}1$ & $-0{,}2$ & $0{,}24$ & $0{,}0528$\\ \hline
+$(-1,1)$ & $-1{,}1$ & $0{,}8$ & $0{,}06$ & $-0{,}0528$\\ \hline
+$(0,0)$ & $-0{,}1$ & $-0{,}2$ & $0{,}16$ & $0{,}0032$\\ \hline
+$(0,1)$ & $-0{,}1$ & $0{,}8$ & $0{,}14$ & $-0{,}0112$\\ \hline
+$(1,0)$ & $0{,}9$ & $-0{,}2$ & $0{,}40$ & $-0{,}0720$\\ \hline
+$(1,1)$ & $0{,}9$ & $0{,}8$ & $0{,}00$ & $0$\\ \hline
+\multicolumn{4}{|r|}{Tổng $=\sigma_{12}$} & $-0{,}08$\\ \hline
+\end{tabular}
+\end{center}
+Kiểm tra bằng công thức rút gọn $\sigma_{12}=\E(X_1X_2)-\mu_1\mu_2$. Tích $x_1x_2$ chỉ khác 0 ở ô $(-1,1)$ và $(1,1)$:
+\[\E(X_1X_2)=(-1)(1)(0{,}06)+(1)(1)(0)=-0{,}06,\]
+\[\sigma_{12}=\sigma_{21}=-0{,}06-(0{,}1)(0{,}2)=-0{,}08.\]
+Hai cách cho cùng kết quả.
+\buoc{5} Vậy
+\[\boxed{\Var(X)=\Sigma=\begin{bmatrix}0{,}69&-0{,}08\\-0{,}08&0{,}16\end{bmatrix}}\]
+Kết quả trùng với Ví dụ 2.13 (J\&W, PDF 47, tr.~70--71).
+
+\section*{Câu 3}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
+Khi nào thì tồn tại nghịch đảo của phương sai của véc-tơ ngẫu nhiên? Ý nghĩa của ma trận nghịch đảo này là gì?
+\end{minipage}}
+
+\medskip{\centering\textbf{Bài làm.}\par}
+
+\textbf{Theo đại số tuyến tính.} $\Sigma^{-1}$ tồn tại khi $\Sigma$ không suy biến, tức là $\Sigma x=0$ chỉ xảy ra khi $x=0$ (Định nghĩa 2A.26, J\&W, PDF 59, tr.~95). Điều này tương đương với: $|\Sigma|\neq0$, hạng của $\Sigma$ bằng số cột, các cột độc lập tuyến tính. Khi đó có duy nhất ma trận $B=\Sigma^{-1}$ sao cho $\Sigma B=B\Sigma=I$ (Result 2A.7, Định nghĩa 2A.27).
+
+\textbf{Theo thống kê.} Với mọi véc-tơ hằng $a$, ta có (J\&W, PDF 50, tr.~76, công thức (2-43), sách dùng chữ $c$ thay cho $a$):
+\[\Var(a'X)=a'\Sigma a.\]
+\textbf{Chiều thứ nhất.} Nếu có $a\neq0$ sao cho $a'X$ là hằng số thì $a'\Sigma a=\Var(a'X)=0$. Hơn nữa
+\[\Sigma a=\E\big[(X-\mu)\,(X-\mu)'a\big]=0,\quad\text{vì }(X-\mu)'a=0 \text{ với xác suất 1.}\]
+Do đó $\Sigma$ suy biến, không có nghịch đảo (xem thêm Anderson [3], mục 2.4, PDF 48, tr.~30, công thức (34)--(35)).
+
+\textbf{Chiều ngược lại.} Theo Anderson [3] (PDF 48--49, tr.~30--31, công thức (36)--(41)), nếu $\Sigma$ có hạng $r<p$ thì với xác suất 1, $X$ biểu diễn được qua $r$ biến ngẫu nhiên, tức là giữa các thành phần của $X$ có ràng buộc tuyến tính.
+
+Vậy ta nhận thấy: $\Sigma^{-1}$ tồn tại khi và chỉ khi các biến không có ràng buộc tuyến tính, mỗi biến mang thông tin riêng. Điều này không có nghĩa là các biến độc lập xác suất.
+
+\textbf{Ý nghĩa.} Theo J\&W (PDF 44, tr.~64), nếu $A$ là ma trận đối xứng xác định dương thì $(x-\mu)'A(x-\mu)$ là bình phương một khoảng cách từ $x$ đến $\mu$. Phần này không cần giả thiết phân phối chuẩn. Khi $\Sigma$ có nghịch đảo, lấy $A=\Sigma^{-1}$, ta có:
+\[d^2=(x-\mu)'\,\Sigma^{-1}(x-\mu).\]
+Với hai biến, đặt $z_i=(x_i-\mu_i)/\sqrt{\sigma_{ii}}$, từ công thức nghịch đảo ma trận $2\times2$ ta được
+\[d^2=\frac{z_1^2+z_2^2-2\rho_{12}\,z_1z_2}{1-\rho_{12}^2}.\]
+Như vậy khoảng cách này tính theo đơn vị độ lệch chuẩn và có tính đến tương quan. Ví dụ với số liệu ở câu 2, cùng lệch $0{,}5$ so với trung bình: lệch ở $X_1$ cho $d^2\approx0{,}385$, lệch ở $X_2$ cho $d^2\approx1{,}659$, vì $X_2$ dao động ít hơn.
+
+Vì $X$ ở đây là biến rời rạc, ta chỉ dùng $d^2$ để so sánh độ xa gần, không dùng các kết luận xác suất của phân phối chuẩn (J\&W, chương 4).
+
+\section*{Câu 4}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
+Áp dụng kiến thức vừa tìm hiểu được để tìm nghịch đảo của $\mathrm{var}(X)$ và giải thích kết quả.
+\end{minipage}}
+
+\medskip{\centering\textbf{Bài làm.}\par}
+
+\textbf{Trang tài liệu sử dụng:} J\&W, PDF 59 (tr.~94--95), Phụ lục 2A. Trang này gồm: quy tắc tính định thức cấp 3; định nghĩa hạng (2A.25); ma trận không suy biến (2A.26); ma trận nghịch đảo (2A.27); và công thức tính nghịch đảo (Result 2A.8).
+
+\textbf{Công thức} (Result 2A.8(a), tr.~95): với $A=\begin{bmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{bmatrix}$ thì
+\[A^{-1}=\frac{1}{|A|}\begin{bmatrix}a_{22}&-a_{12}\\-a_{21}&a_{11}\end{bmatrix},\qquad |A|=a_{11}a_{22}-a_{12}a_{21}\quad(\text{PDF 58, tr.~93}).\]
+
+\buoc{1} Xác định các phần tử: $a_{11}=0{,}69$, $a_{12}=a_{21}=-0{,}08$, $a_{22}=0{,}16$.
+\buoc{2} Tính định thức:
+\[|\Sigma|=(0{,}69)(0{,}16)-(-0{,}08)(-0{,}08)=0{,}1104-0{,}0064=0{,}104\neq0.\]
+Vậy $\Sigma$ có nghịch đảo.
+\buoc{3} Đổi chỗ hai phần tử trên đường chéo chính, đổi dấu hai phần tử còn lại, rồi chia cho định thức:
+\[\Sigma^{-1}=\frac{1}{0{,}104}\begin{bmatrix}0{,}16&0{,}08\\0{,}08&0{,}69\end{bmatrix}=\begin{bmatrix}20/13&10/13\\10/13&345/52\end{bmatrix}\approx\begin{bmatrix}1{,}538&0{,}769\\0{,}769&6{,}635\end{bmatrix}.\]
+\buoc{4} Thử lại, nhân hàng với cột:
+\begin{align*}
+(1,1):&\quad 0{,}69\cdot\tfrac{20}{13}-0{,}08\cdot\tfrac{10}{13}=\tfrac{13{,}8-0{,}8}{13}=1,\\
+(1,2):&\quad 0{,}69\cdot\tfrac{10}{13}-0{,}08\cdot\tfrac{345}{52}=\tfrac{27{,}6-27{,}6}{52}=0,\\
+(2,1):&\quad -0{,}08\cdot\tfrac{20}{13}+0{,}16\cdot\tfrac{10}{13}=\tfrac{-1{,}6+1{,}6}{13}=0,\\
+(2,2):&\quad -0{,}08\cdot\tfrac{10}{13}+0{,}16\cdot\tfrac{345}{52}=\tfrac{-3{,}2+55{,}2}{52}=1.
+\end{align*}
+Vậy $\Sigma\,\Sigma^{-1}=I$.
+
+\textbf{Giải thích kết quả.} Gọi $\omega_{ij}$ là các phần tử của $\Sigma^{-1}$.
+\begin{itemize}
+\item $|\Sigma|=0{,}104\neq0$: $X_1$ và $X_2$ không bị ràng buộc tuyến tính, mỗi biến có thông tin riêng.
+\item $1/\omega_{11}=13/20=0{,}65$: sau khi dự đoán $X_1$ theo $X_2$ bằng công thức bậc nhất, phần dao động còn lại là $0{,}65$, so với $\sigma_{11}=0{,}69$.
+\item $1/\omega_{22}=52/345\approx0{,}151$: tương tự, $X_2$ còn dao động $0{,}151$, so với $\sigma_{22}=0{,}16$.
+\item Hai biến giúp dự đoán nhau rất ít. Hệ số tương quan
+\[\rho=\frac{-0{,}08}{\sqrt{0{,}69\cdot0{,}16}}\approx-0{,}241,\]
+tức là tương quan âm và yếu.
+\end{itemize}
+\end{document}
